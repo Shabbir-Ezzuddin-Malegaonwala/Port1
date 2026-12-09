@@ -80,7 +80,7 @@ export function Navbar() {
             className="text-sm tracking-[0.18em] uppercase"
             style={{ fontFamily: "var(--font-space-mono)" }}
           >
-            SEM Corp.
+            {profile.initials}
           </span>
         </Link>
 

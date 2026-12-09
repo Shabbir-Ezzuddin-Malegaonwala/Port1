@@ -9,7 +9,7 @@ import { achievements, education, languages } from "@/content/career";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "The story behind SEM Corp: AI products, automation and data intelligence that remove repetitive work and deliver measurable outcomes.",
+    "My story: AI products, automation and data intelligence that remove repetitive work and deliver measurable outcomes.",
 };
 
 const PRINCIPLES = [

@@ -151,7 +151,7 @@ export const achievements = [
       "Built a data-driven product prototype and presented it to a national judging panel inside 24 hours.",
   },
   {
-    title: "Founder, SEM Corp",
+    title: "Independent practice",
     detail:
       "Building AI agents, automation and software products that remove repetitive work for real businesses.",
   },

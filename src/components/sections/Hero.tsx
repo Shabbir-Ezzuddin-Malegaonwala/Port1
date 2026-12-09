@@ -14,7 +14,7 @@ export function Hero() {
     <section className="relative mx-auto max-w-6xl px-6 pb-20 pt-32 sm:px-10 md:pb-28 md:pt-40">
       {/* Telemetry register above the hero. */}
       <div className="animate-rise mb-10 flex items-center gap-4 border-b border-hairline pb-4">
-        <span className="hud text-gold">SEM Corp.</span>
+        <span className="hud text-gold">{profile.initials}</span>
         <span className="hud hidden sm:inline">
           {`Ref // AI-ENG · ${profile.location}`}
         </span>
