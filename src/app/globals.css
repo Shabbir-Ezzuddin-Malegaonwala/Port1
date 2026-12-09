@@ -640,6 +640,30 @@ body {
   background-blend-mode: soft-light, normal;
 }
 
+/*
+ * Wash for WorkCard's cover photo. Unlike .cover-photo-overlay above (pure
+ * decoration on the case-study banner, so a fixed navy tint is fine), this
+ * card has title/kicker/summary/stack text sitting directly on the photo,
+ * and that text's color flips with --ink: near-white in dark theme,
+ * near-black in light theme. A fixed dark tint would crush contrast for the
+ * near-black text light theme gets, so this wash tracks --canvas instead
+ * (same adaptive trick as the plain .cover-0..4 washes) and sits closer to
+ * opaque so the photo reads as texture behind the text rather than
+ * competing with it.
+ */
+.cover-card-overlay {
+  background-image:
+    radial-gradient(
+      ellipse at 15% 10%,
+      rgb(var(--gold-rgb) / 0.14),
+      transparent 50%
+    ),
+    linear-gradient(
+      color-mix(in srgb, var(--canvas) 82%, transparent),
+      color-mix(in srgb, var(--canvas) 82%, transparent)
+    );
+}
+
 /* Lenis */
 html.lenis,
 html.lenis body {

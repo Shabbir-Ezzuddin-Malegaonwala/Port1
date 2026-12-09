@@ -1,9 +1,10 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { motion } from "framer-motion";
-import { coverClassName } from "@/lib/cover";
+import { coverImagePath } from "@/lib/cover";
 import type { CaseStudy } from "@/lib/types";
 
 /** .tilt (CSS) owns the 3D hover depth; whileTap only adds a press-down
@@ -20,8 +21,17 @@ export function WorkCard({ study }: { study: CaseStudy }) {
     >
       <div
         aria-hidden
-        className={`pointer-events-none absolute inset-0 -z-10 ${coverClassName(study.slug)}`}
-      />
+        className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
+      >
+        <Image
+          src={coverImagePath(study.slug)}
+          alt=""
+          fill
+          sizes="(min-width: 1024px) 50vw, 100vw"
+          className="object-cover grayscale contrast-[0.92] brightness-[1.12]"
+        />
+        <div className="cover-card-overlay absolute inset-0" />
+      </div>
 
       {/* Wraps rather than forcing the card wide: some statuses are long. */}
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
