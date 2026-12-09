@@ -647,20 +647,27 @@ body {
 
 /*
  * Duotone wash for the case-study photo banner (see coverImagePath in
- * src/lib/cover.ts): multiplies the site's navy/gold palette over the
- * grayscale photo beneath it so a stock photograph reads as part of the
- * Cinematic Night system rather than a raw image.
+ * src/lib/cover.ts). Uses fixed navy rgba values (not var(--canvas)/
+ * var(--overlay), which swing near-black in dark theme and near-white in
+ * light theme) so the wash stays a consistent translucent tint over the
+ * photo in both themes instead of crushing it to black or barely tinting
+ * it. The gold glow blends via soft-light so it adds warmth without
+ * darkening the image further.
  */
 .cover-photo-overlay {
   background-image:
     radial-gradient(
       ellipse at 14% 18%,
-      rgb(var(--gold-rgb) / 0.4),
+      rgb(var(--gold-rgb) / 0.35),
       transparent 55%
     ),
-    linear-gradient(135deg, var(--canvas) 0%, var(--overlay) 55%, var(--canvas) 100%);
-  background-blend-mode: overlay, normal;
-  mix-blend-mode: multiply;
+    linear-gradient(
+      135deg,
+      rgba(6, 9, 19, 0.45) 0%,
+      rgba(17, 25, 44, 0.3) 55%,
+      rgba(6, 9, 19, 0.4) 100%
+    );
+  background-blend-mode: soft-light, normal;
 }
 
 /* Lenis */

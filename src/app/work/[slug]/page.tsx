@@ -74,7 +74,7 @@ export default async function CaseStudyPage({
             alt=""
             fill
             sizes="(min-width: 1024px) 896px, 100vw"
-            className="object-cover grayscale contrast-[1.05]"
+            className="object-cover grayscale contrast-[0.92] brightness-[1.12]"
             priority
           />
           <div className="cover-photo-overlay absolute inset-0" />
