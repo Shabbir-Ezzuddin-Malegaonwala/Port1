@@ -478,7 +478,8 @@ body {
 }
 
 .tilt:hover {
-  transform: perspective(900px) translateY(-4px) rotateX(2.5deg) rotateY(-2.5deg);
+  transform: perspective(900px) translateY(-4px) rotateX(2.5deg)
+    rotateY(-2.5deg);
   box-shadow:
     0 30px 50px -16px rgb(2 4 8 / 0.75),
     0 10px 24px -10px rgb(2 4 8 / 0.5);
@@ -540,6 +541,107 @@ body {
 .cover-4 {
   background-image:
     linear-gradient(90deg, rgb(var(--gold-rgb) / 0.07), transparent 35%),
+    linear-gradient(to bottom, var(--overlay) 0%, var(--canvas) 100%);
+}
+
+/* ==========================================================================
+   Case-study cover banners — bolder standalone treatments for the
+   case-study page's landscape header banner. Same per-slug index as
+   .cover-0..cover-4 above (see coverBannerClassName in src/lib/cover.ts),
+   but layered richer since this reads as the page's own graphic rather
+   than a faint wash sitting behind text.
+   ========================================================================== */
+
+.cover-banner-0 {
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      color-mix(in srgb, var(--hairline-strong) 55%, transparent) 0px,
+      color-mix(in srgb, var(--hairline-strong) 55%, transparent) 1px,
+      transparent 1px,
+      transparent 34px
+    ),
+    radial-gradient(
+      ellipse at 12% 12%,
+      rgb(var(--gold-rgb) / 0.28),
+      transparent 55%
+    ),
+    linear-gradient(135deg, var(--overlay) 0%, var(--elevated) 75%);
+}
+
+.cover-banner-1 {
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--hairline-strong) 55%, transparent) 0px,
+      color-mix(in srgb, var(--hairline-strong) 55%, transparent) 1px,
+      transparent 1px,
+      transparent 34px
+    ),
+    radial-gradient(
+      circle at 88% 20%,
+      rgb(var(--gold-rgb) / 0.24),
+      transparent 50%
+    ),
+    linear-gradient(
+      160deg,
+      var(--canvas) 0%,
+      var(--overlay) 55%,
+      var(--elevated) 100%
+    );
+}
+
+.cover-banner-2 {
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      var(--overlay),
+      var(--overlay) 18px,
+      var(--elevated) 18px,
+      var(--elevated) 36px
+    ),
+    radial-gradient(
+      ellipse at 82% 88%,
+      rgb(var(--gold-rgb) / 0.22),
+      transparent 50%
+    ),
+    linear-gradient(var(--canvas), var(--canvas));
+}
+
+.cover-banner-3 {
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      color-mix(in srgb, var(--hairline-strong) 45%, transparent) 0px,
+      color-mix(in srgb, var(--hairline-strong) 45%, transparent) 1px,
+      transparent 1px,
+      transparent 34px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--hairline-strong) 45%, transparent) 0px,
+      color-mix(in srgb, var(--hairline-strong) 45%, transparent) 1px,
+      transparent 1px,
+      transparent 34px
+    ),
+    radial-gradient(
+      circle at 18% 85%,
+      rgb(var(--gold-rgb) / 0.26),
+      transparent 50%
+    ),
+    linear-gradient(var(--overlay), var(--overlay));
+}
+
+.cover-banner-4 {
+  background-image:
+    linear-gradient(90deg, rgb(var(--gold-rgb) / 0.22), transparent 45%),
+    repeating-linear-gradient(
+      0deg,
+      color-mix(in srgb, var(--hairline-strong) 55%, transparent) 0px,
+      color-mix(in srgb, var(--hairline-strong) 55%, transparent) 1px,
+      transparent 1px,
+      transparent 34px
+    ),
     linear-gradient(to bottom, var(--overlay) 0%, var(--canvas) 100%);
 }
 

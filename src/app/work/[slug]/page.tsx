@@ -6,7 +6,7 @@ import { ArchitectureDiagram } from "@/components/work/ArchitectureDiagram";
 import { Reveal } from "@/components/ui/Reveal";
 import { caseStudies, getCaseStudy } from "@/content/work";
 import { profile } from "@/content/profile";
-import { coverClassName } from "@/lib/cover";
+import { coverBannerClassName } from "@/lib/cover";
 
 export function generateStaticParams() {
   return caseStudies.map((c) => ({ slug: c.slug }));
@@ -65,11 +65,12 @@ export default async function CaseStudyPage({
         All work
       </Link>
 
-      <header className="relative mt-10 overflow-hidden">
-        <div
-          aria-hidden
-          className={`pointer-events-none absolute inset-0 -z-10 ${coverClassName(study.slug)}`}
-        />
+      {/* Cover banner: same cinematic frame language as the Hero portrait. */}
+      <div aria-hidden className="brackets panel lit relative mt-10 p-3">
+        <div className={`aspect-[3/1] ${coverBannerClassName(study.slug)}`} />
+      </div>
+
+      <header className="relative mt-8">
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
           <span className="hud text-gold">{study.index}</span>
           <span className="hud">{study.year}</span>

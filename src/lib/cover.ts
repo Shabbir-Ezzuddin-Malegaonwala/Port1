@@ -12,3 +12,12 @@ export function coverVariant(slug: string): number {
 export function coverClassName(slug: string): string {
   return `cover-${coverVariant(slug)}`;
 }
+
+/**
+ * Same per-slug index as coverClassName, but the bolder `.cover-banner-*`
+ * treatments built for the case-study page's standalone banner — kept
+ * separate so the home page's WorkCard wash is untouched.
+ */
+export function coverBannerClassName(slug: string): string {
+  return `cover-banner-${coverVariant(slug)}`;
+}
