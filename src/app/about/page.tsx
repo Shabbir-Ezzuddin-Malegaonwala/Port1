@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
+import { TapScale } from "@/components/ui/TapScale";
 import { profile } from "@/content/profile";
 import { achievements, education, languages } from "@/content/career";
 
@@ -185,19 +186,23 @@ export default function AboutPage() {
       </section>
 
       <Reveal className="mt-20 flex flex-wrap gap-3 border-t border-hairline pt-10">
-        <Link
-          href="/work"
-          className="group inline-flex items-center gap-2 bg-gold px-6 py-3 text-sm font-medium text-canvas transition-transform duration-200 hover:scale-[0.98]"
-        >
-          See the work
-          <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-        </Link>
-        <a
-          href={profile.ctaHref}
-          className="panel inline-flex items-center gap-2 bg-elevated px-6 py-3 text-sm font-medium transition-colors hover:bg-overlay"
-        >
-          {profile.ctaLabel}
-        </a>
+        <TapScale className="inline-block">
+          <Link
+            href="/work"
+            className="group inline-flex items-center gap-2 bg-gold px-6 py-3 text-sm font-medium text-canvas"
+          >
+            See the work
+            <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </Link>
+        </TapScale>
+        <TapScale className="inline-block">
+          <a
+            href={profile.ctaHref}
+            className="panel inline-flex items-center gap-2 bg-elevated px-6 py-3 text-sm font-medium transition-colors hover:bg-overlay"
+          >
+            {profile.ctaLabel}
+          </a>
+        </TapScale>
       </Reveal>
     </div>
   );

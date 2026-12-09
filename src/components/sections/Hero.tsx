@@ -22,6 +22,9 @@ import { profile } from "@/content/profile";
 /** Mirrors globals.css's --ease-reveal cubic-bezier(0.22, 1, 0.36, 1). */
 const EASE_REVEAL = [0.22, 1, 0.36, 1] as const;
 
+const MotionLink = motion.create(Link);
+const TAP_SCALE = { whileHover: { scale: 1.02 }, whileTap: { scale: 0.98 } };
+
 export function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
   const reduceMotion = useReducedMotion();
@@ -97,14 +100,18 @@ export function Hero() {
               variants={item}
               className="mt-10 flex flex-wrap items-center gap-3"
             >
-              <Link href="/work" className="btn-primary group">
+              <MotionLink
+                href="/work"
+                className="btn-primary group"
+                {...TAP_SCALE}
+              >
                 View the work
                 <ArrowUpRight className="size-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-              </Link>
+              </MotionLink>
 
-              <a href={profile.ctaHref} className="btn-ghost">
+              <motion.a href={profile.ctaHref} className="btn-ghost" {...TAP_SCALE}>
                 {profile.ctaLabel}
-              </a>
+              </motion.a>
 
               <div className="ml-1 flex items-center gap-1">
                 <a

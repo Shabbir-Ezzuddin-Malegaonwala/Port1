@@ -60,7 +60,14 @@ edit and nothing else.
 **Server components by default.** `"use client"` only on genuinely interactive leaves
 (ThemeToggle, StatusChip, CopyEmail, Navbar, Preloader, Reveal, SmoothScroll, Hero — the
 mount-triggered stagger and scroll-driven portrait parallax both need hooks — SelectedWork,
-and WorkCard, which calls `motion.create()` at module scope for its tap micro-interaction).
+WorkCard, which calls `motion.create()` at module scope for its tap micro-interaction, Footer
+and TapScale — both for their `whileHover`/`whileTap` CTAs).
+
+**`motion.*` JSX needs a client boundary too, not just hooks.** Accessing any `motion.div` /
+`motion.a` property triggers Framer Motion's client-only `createMotionComponent()`, so a plain
+server component rendering `<motion.a>` fails at build time exactly like it would with a stray
+hook. A page that must stay server (e.g. one exporting `metadata`, like `about/page.tsx`) has
+to delegate the animated element to a small "use client" wrapper (see `TapScale.tsx`) instead.
 
 ---
 

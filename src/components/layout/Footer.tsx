@@ -1,5 +1,8 @@
+"use client";
+
 import Link from "next/link";
 import { Mail } from "lucide-react";
+import { motion } from "framer-motion";
 import {
   GithubIcon,
   InstagramIcon,
@@ -23,13 +26,15 @@ export function Footer() {
               Let&apos;s build something
               <span className="accent"> that moves the business.</span>
             </p>
-            <a
+            <motion.a
               href={`mailto:${profile.email}`}
               className="mt-5 inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-gold"
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
             >
               <Mail className="size-4" />
               {profile.email}
-            </a>
+            </motion.a>
           </div>
 
           <div className="flex gap-16">
