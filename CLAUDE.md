@@ -58,7 +58,8 @@ Layers do not reach past each other. Adding a seventh case study is a `src/conte
 edit and nothing else.
 
 **Server components by default.** `"use client"` only on genuinely interactive leaves
-(ThemeToggle, StatusChip, CopyEmail, Navbar, Preloader, Reveal, SmoothScroll).
+(ThemeToggle, StatusChip, CopyEmail, Navbar, Preloader, Reveal, SmoothScroll, Hero — the
+mount-triggered stagger and scroll-driven portrait parallax both need hooks).
 
 ---
 

@@ -1,5 +1,15 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
+import { useRef } from "react";
+import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+  type Variants,
+} from "framer-motion";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import {
   GithubIcon,
@@ -9,104 +19,155 @@ import {
 import { StatusChip } from "@/components/ui/StatusChip";
 import { profile } from "@/content/profile";
 
+/** Mirrors globals.css's --ease-reveal cubic-bezier(0.22, 1, 0.36, 1). */
+const EASE_REVEAL = [0.22, 1, 0.36, 1] as const;
+
 export function Hero() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const reduceMotion = useReducedMotion();
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end start"],
+  });
+  const portraitY = useTransform(
+    scrollYProgress,
+    [0, 1],
+    reduceMotion ? [0, 0] : [0, -30],
+  );
+
+  const container: Variants = {
+    hidden: {},
+    visible: { transition: { staggerChildren: reduceMotion ? 0 : 0.1 } },
+  };
+  const item: Variants = {
+    hidden: reduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: reduceMotion ? 0 : 0.7, ease: EASE_REVEAL },
+    },
+  };
+
   return (
-    <section className="relative mx-auto max-w-6xl px-6 pb-20 pt-32 sm:px-10 md:pb-28 md:pt-40">
-      {/* Telemetry register above the hero. */}
-      <div className="animate-rise mb-10 flex items-center gap-4 border-b border-hairline pb-4">
-        <span className="hud text-gold">{profile.initials}</span>
-        <span className="hud hidden sm:inline">
-          {`Ref // AI-ENG · ${profile.location}`}
-        </span>
-        <span className="rule flex-1" aria-hidden />
-        <span className="hud">01 / Index</span>
-      </div>
+    <section
+      ref={sectionRef}
+      className="relative mx-auto max-w-6xl px-6 pb-20 pt-32 sm:px-10 md:pb-28 md:pt-40"
+    >
+      <motion.div initial="hidden" animate="visible" variants={container}>
+        {/* Telemetry register above the hero. */}
+        <motion.div
+          variants={item}
+          className="mb-10 flex items-center gap-4 border-b border-hairline pb-4"
+        >
+          <span className="hud text-gold">{profile.initials}</span>
+          <span className="hud hidden sm:inline">
+            {`Ref // AI-ENG · ${profile.location}`}
+          </span>
+          <span className="rule flex-1" aria-hidden />
+          <span className="hud">01 / Index</span>
+        </motion.div>
 
-      <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
-        <div className="animate-rise">
-          <StatusChip />
+        <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
+          <div>
+            <motion.div variants={item}>
+              <StatusChip />
+            </motion.div>
 
-          <h1 className="display mt-8 text-[clamp(2.75rem,6.6vw,5.25rem)]">
-            <span className="block">AI systems that</span>
-            <span className="block">
-              run the <span className="accent">work.</span>
-            </span>
-          </h1>
+            <motion.h1
+              variants={item}
+              className="display mt-8 text-[clamp(2.75rem,6.6vw,5.25rem)]"
+            >
+              <span className="block">AI systems that</span>
+              <span className="block">
+                run the <span className="accent">work.</span>
+              </span>
+            </motion.h1>
 
-          <p className="mt-8 max-w-xl text-pretty leading-relaxed text-muted text-justify hyphens-auto">
-            AI agents, automation platforms and digital products that take
-            repetitive work off people&apos;s desks and turn it into outcomes.
-            Built to run in the real world.
-          </p>
+            <motion.p
+              variants={item}
+              className="mt-8 max-w-xl text-pretty leading-relaxed text-muted text-justify hyphens-auto"
+            >
+              AI agents, automation platforms and digital products that take
+              repetitive work off people&apos;s desks and turn it into
+              outcomes. Built to run in the real world.
+            </motion.p>
 
-          <div className="mt-10 flex flex-wrap items-center gap-3">
-            <Link href="/work" className="btn-primary group">
-              View the work
-              <ArrowUpRight className="size-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-            </Link>
+            <motion.div
+              variants={item}
+              className="mt-10 flex flex-wrap items-center gap-3"
+            >
+              <Link href="/work" className="btn-primary group">
+                View the work
+                <ArrowUpRight className="size-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              </Link>
 
-            <a href={profile.ctaHref} className="btn-ghost">
-              {profile.ctaLabel}
-            </a>
-
-            <div className="ml-1 flex items-center gap-1">
-              <a
-                href={profile.github}
-                target="_blank"
-                rel="noreferrer"
-                aria-label="GitHub"
-                className="grid size-10 place-items-center text-muted transition-colors hover:text-gold"
-              >
-                <GithubIcon className="size-4.5" />
+              <a href={profile.ctaHref} className="btn-ghost">
+                {profile.ctaLabel}
               </a>
-              <a
-                href={profile.linkedin}
-                target="_blank"
-                rel="noreferrer"
-                aria-label="LinkedIn"
-                className="grid size-10 place-items-center text-muted transition-colors hover:text-gold"
+
+              <div className="ml-1 flex items-center gap-1">
+                <a
+                  href={profile.github}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="GitHub"
+                  className="grid size-10 place-items-center text-muted transition-colors hover:text-gold"
+                >
+                  <GithubIcon className="size-4.5" />
+                </a>
+                <a
+                  href={profile.linkedin}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="LinkedIn"
+                  className="grid size-10 place-items-center text-muted transition-colors hover:text-gold"
+                >
+                  <LinkedinIcon className="size-4.5" />
+                </a>
+                <a
+                  href={profile.instagram}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="Instagram"
+                  className="grid size-10 place-items-center text-muted transition-colors hover:text-gold"
+                >
+                  <InstagramIcon className="size-4.5" />
+                </a>
+              </div>
+            </motion.div>
+          </div>
+
+          {/* Cinematic letterbox frame with engraved corner crosshairs. */}
+          <motion.div variants={item} className="relative">
+            <div className="brackets panel lit relative overflow-hidden p-3">
+              <motion.div
+                style={{ y: portraitY }}
+                className="relative aspect-video overflow-hidden"
               >
-                <LinkedinIcon className="size-4.5" />
-              </a>
-              <a
-                href={profile.instagram}
-                target="_blank"
-                rel="noreferrer"
-                aria-label="Instagram"
-                className="grid size-10 place-items-center text-muted transition-colors hover:text-gold"
-              >
-                <InstagramIcon className="size-4.5" />
-              </a>
+                <Image
+                  src="/hero-portrait-v2.webp"
+                  alt={`${profile.fullName}, ${profile.role}`}
+                  width={900}
+                  height={506}
+                  priority
+                  sizes="(max-width: 1024px) 92vw, 540px"
+                  className="h-full w-full scale-110 object-cover"
+                />
+                <div
+                  className="absolute inset-0 bg-gradient-to-t from-canvas/55 via-transparent to-transparent"
+                  aria-hidden
+                />
+              </motion.div>
             </div>
-          </div>
-        </div>
 
-        {/* Cinematic letterbox frame with engraved corner crosshairs. */}
-        <div className="animate-rise relative [animation-delay:180ms]">
-          <div className="brackets panel lit relative overflow-hidden p-3">
-            <div className="relative aspect-video overflow-hidden">
-              <Image
-                src="/hero-portrait-v2.webp"
-                alt={`${profile.fullName}, ${profile.role}`}
-                width={900}
-                height={506}
-                priority
-                sizes="(max-width: 1024px) 92vw, 540px"
-                className="h-full w-full object-cover"
-              />
-              <div
-                className="absolute inset-0 bg-gradient-to-t from-canvas/55 via-transparent to-transparent"
-                aria-hidden
-              />
+            <div className="mt-3 flex items-center justify-between">
+              <span className="hud">{profile.fullName}</span>
+              <span className="hud text-gold">Frame 01</span>
             </div>
-          </div>
-
-          <div className="mt-3 flex items-center justify-between">
-            <span className="hud">{profile.fullName}</span>
-            <span className="hud text-gold">Frame 01</span>
-          </div>
+          </motion.div>
         </div>
-      </div>
+      </motion.div>
 
       <div className="mt-20 flex items-center gap-4">
         <ArrowDown className="size-3.5 text-gold" aria-hidden />
