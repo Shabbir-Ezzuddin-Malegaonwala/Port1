@@ -392,20 +392,6 @@ body {
   animation: pulse-dot 2.6s var(--ease-reveal) infinite;
 }
 
-/* Scroll reveal. Class-driven so the no-JS fallback in layout can override. */
-.reveal {
-  opacity: 0;
-  transform: translateY(24px);
-  transition:
-    opacity 0.9s var(--ease-reveal),
-    transform 0.9s var(--ease-reveal);
-}
-
-.reveal-in {
-  opacity: 1;
-  transform: none;
-}
-
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -416,9 +402,9 @@ body {
     scroll-behavior: auto !important;
   }
 
-  .reveal {
-    opacity: 1;
-    transform: none;
+  .motion-reveal {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }
 

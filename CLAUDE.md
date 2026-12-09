@@ -39,7 +39,7 @@ Do not introduce colours, fonts, radii or shadows that are not already tokens th
 
 `.display` `.accent` `.hud` `.tabular` · `.panel` `.lit` `.brackets` `.radial-lift` ·
 `.rule` `.rule-fade` · `.btn-primary` `.btn-ghost` `.chip` `.link-rule` `.ledger-row` ·
-`.reveal` (+ `.reveal-in`)
+`Reveal` (Framer Motion scroll reveal, class marker `.motion-reveal`)
 
 ---
 
@@ -93,7 +93,8 @@ not published", "assessment").
   `components/ui/BrandIcons.tsx`.
 - **Changed an image but the browser shows the old one?** Next's optimizer and the browser
   both cache aggressively. Rename the file; it is faster than fighting the cache.
-- **`.reveal` must never be the only thing making content visible.** The `<noscript>` block in
+- **`.motion-reveal` must never be the only thing making content visible.** Framer Motion sets
+  its initial (hidden) state via inline style even during SSR, so the `<noscript>` block in
   `layout.tsx` forces it visible without JS. Keep it.
 
 ---

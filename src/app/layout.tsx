@@ -110,9 +110,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(PERSON_SCHEMA) }}
         />
-        {/* Without JS nothing can reveal itself, so show everything. */}
+        {/* Framer Motion sets initial state (opacity:0) via inline style even
+            during SSR. Without JS that never animates in, so force it visible. */}
         <noscript>
-          <style>{`.reveal{opacity:1!important;transform:none!important;filter:none!important}`}</style>
+          <style>{`.motion-reveal{opacity:1!important;transform:none!important;filter:none!important}`}</style>
         </noscript>
       </head>
       <body className="flex min-h-full flex-col">
