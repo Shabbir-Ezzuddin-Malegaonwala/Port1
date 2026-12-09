@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
@@ -6,7 +7,7 @@ import { ArchitectureDiagram } from "@/components/work/ArchitectureDiagram";
 import { Reveal } from "@/components/ui/Reveal";
 import { caseStudies, getCaseStudy } from "@/content/work";
 import { profile } from "@/content/profile";
-import { coverBannerClassName } from "@/lib/cover";
+import { coverImagePath } from "@/lib/cover";
 
 export function generateStaticParams() {
   return caseStudies.map((c) => ({ slug: c.slug }));
@@ -67,7 +68,17 @@ export default async function CaseStudyPage({
 
       {/* Cover banner: same cinematic frame language as the Hero portrait. */}
       <div aria-hidden className="brackets panel lit relative mt-10 p-3">
-        <div className={`aspect-[3/1] ${coverBannerClassName(study.slug)}`} />
+        <div className="relative aspect-[3/1] overflow-hidden">
+          <Image
+            src={coverImagePath(study.slug)}
+            alt=""
+            fill
+            sizes="(min-width: 1024px) 896px, 100vw"
+            className="object-cover grayscale contrast-[1.05]"
+            priority
+          />
+          <div className="cover-photo-overlay absolute inset-0" />
+        </div>
       </div>
 
       <header className="relative mt-8">

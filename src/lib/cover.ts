@@ -21,3 +21,8 @@ export function coverClassName(slug: string): string {
 export function coverBannerClassName(slug: string): string {
   return `cover-banner-${coverVariant(slug)}`;
 }
+
+/** Same per-slug index as coverBannerClassName, mapped to a real photograph. */
+export function coverImagePath(slug: string): string {
+  return `/covers/cover-${coverVariant(slug)}.jpg`;
+}
