@@ -17,7 +17,7 @@ export function AnimatedMetric({ target, suffix = "", className }: Props) {
   const ref = useRef<HTMLParagraphElement>(null);
   const inView = useInView(ref, { once: true, margin: "-60px" });
   const reduceMotion = useReducedMotion();
-  const [display, setDisplay] = useState(reduceMotion ? target : 0);
+  const [display, setDisplay] = useState(0);
 
   useEffect(() => {
     if (!inView || reduceMotion) return;
@@ -30,9 +30,11 @@ export function AnimatedMetric({ target, suffix = "", className }: Props) {
     return () => controls.stop();
   }, [inView, target, reduceMotion]);
 
+  const shown = reduceMotion && inView ? target : display;
+
   return (
     <p ref={ref} className={className}>
-      {display}
+      {shown}
       {suffix}
     </p>
   );

@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion, type Variants } from "framer-motion";
+import { motion, type Variants } from "framer-motion";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
@@ -28,9 +28,13 @@ const VARIANTS: Variants = {
 /**
  * Scroll reveal via Framer Motion's whileInView.
  *
- * `prefers-reduced-motion` is honoured twice: the `useReducedMotion` hook
- * below skips the animated state entirely, and the CSS media query in
- * globals.css is a backstop for anything that slips through.
+ * `prefers-reduced-motion` is honoured by the root `MotionConfig
+ * reducedMotion="user"` (see layout.tsx), which keeps this same element tree
+ * on server and client and just suppresses the transition, plus the CSS
+ * media query in globals.css as a backstop. Branching to a different element
+ * here would make the server and first client render structurally different
+ * and trigger a hydration mismatch, since the server can't know the client's
+ * actual media-query preference.
  */
 export function Reveal({
   children,
@@ -39,12 +43,6 @@ export function Reveal({
   as = "div",
 }: Props) {
   const MotionTag = MOTION_TAG[as];
-  const reduceMotion = useReducedMotion();
-
-  if (reduceMotion) {
-    const StaticTag = as;
-    return <StaticTag className={className}>{children}</StaticTag>;
-  }
 
   return (
     <MotionTag
