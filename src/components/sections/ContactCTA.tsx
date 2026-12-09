@@ -23,7 +23,7 @@ export function ContactCTA() {
 
         <div className="relative">
           <div className="flex items-center justify-center gap-4">
-            <span className="hud text-gold">07</span>
+            <span className="hud text-gold">08</span>
             <span className="hud">Contact</span>
           </div>
 

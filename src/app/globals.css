@@ -422,6 +422,127 @@ body {
   }
 }
 
+/* Continuous logo marquee: duplicated track, edge fade mask, pause on
+   hover/focus and on prefers-reduced-motion (handled by the rule above). */
+.marquee {
+  position: relative;
+  overflow: hidden;
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 8%,
+    black 92%,
+    transparent
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 8%,
+    black 92%,
+    transparent
+  );
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 36s linear infinite;
+}
+
+.marquee-reverse .marquee-track {
+  animation-direction: reverse;
+}
+
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* CSS-only depth: perspective lives inside the transform itself, so no
+   parent wrapper is needed. Fixed hover angle, not mouse-tracked. */
+.tilt {
+  transform-style: preserve-3d;
+  box-shadow: 0 4px 12px -6px rgb(2 4 8 / 0.4);
+  transition:
+    transform 0.4s var(--ease-reveal),
+    box-shadow 0.4s var(--ease-reveal);
+}
+
+.tilt:hover {
+  transform: perspective(900px) rotateX(2.5deg) rotateY(-2.5deg);
+  box-shadow:
+    0 30px 50px -16px rgb(2 4 8 / 0.75),
+    0 10px 24px -10px rgb(2 4 8 / 0.5);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tilt:hover {
+    transform: none;
+    box-shadow:
+      0 30px 50px -16px rgb(2 4 8 / 0.75),
+      0 10px 24px -10px rgb(2 4 8 / 0.5);
+  }
+}
+
+/* ==========================================================================
+   Case study covers — deterministic, per-slug background treatments.
+   Built only from the canvas/elevated/overlay/gold tokens above.
+   ========================================================================== */
+
+.cover-0 {
+  background-image:
+    radial-gradient(
+      ellipse at 12% 8%,
+      rgb(var(--gold-rgb) / 0.09),
+      transparent 55%
+    ),
+    linear-gradient(var(--elevated), var(--elevated));
+}
+
+.cover-1 {
+  background-image: linear-gradient(
+    135deg,
+    var(--overlay) 0%,
+    var(--elevated) 60%,
+    var(--canvas) 100%
+  );
+}
+
+.cover-2 {
+  background-image: repeating-linear-gradient(
+    45deg,
+    var(--elevated),
+    var(--elevated) 14px,
+    var(--overlay) 14px,
+    var(--overlay) 28px
+  );
+}
+
+.cover-3 {
+  background-image:
+    radial-gradient(
+      circle at 85% 85%,
+      rgb(var(--gold-rgb) / 0.1),
+      transparent 50%
+    ),
+    linear-gradient(var(--overlay), var(--overlay));
+}
+
+.cover-4 {
+  background-image:
+    linear-gradient(90deg, rgb(var(--gold-rgb) / 0.07), transparent 35%),
+    linear-gradient(to bottom, var(--overlay) 0%, var(--canvas) 100%);
+}
+
 /* Lenis */
 html.lenis,
 html.lenis body {

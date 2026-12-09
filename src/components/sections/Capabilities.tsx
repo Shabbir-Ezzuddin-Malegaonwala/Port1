@@ -18,7 +18,7 @@ export function Capabilities() {
           <Reveal
             key={c.index}
             delay={i * 0.08}
-            className="bg-elevated/60 p-7 md:p-8"
+            className="tilt bg-elevated/60 p-7 md:p-8"
           >
             <span className="hud text-gold">{c.index}</span>
             <h3 className="mt-4 text-xl font-semibold tracking-[-0.02em]">

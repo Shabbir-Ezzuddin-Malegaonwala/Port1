@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { coverClassName } from "@/lib/cover";
 import type { CaseStudy } from "@/lib/types";
 
 /** Grid span is owned by the parent; the card only fills what it is given. */
@@ -7,8 +8,13 @@ export function WorkCard({ study }: { study: CaseStudy }) {
   return (
     <Link
       href={`/work/${study.slug}`}
-      className="panel group relative flex h-full flex-col bg-elevated/60 p-7 transition-all duration-500 hover:-translate-y-1 hover:bg-elevated md:p-9"
+      className="panel tilt group relative flex h-full flex-col bg-elevated/60 p-7 transition-all duration-500 hover:-translate-y-1 hover:bg-elevated md:p-9"
     >
+      <div
+        aria-hidden
+        className={`pointer-events-none absolute inset-0 -z-10 ${coverClassName(study.slug)}`}
+      />
+
       {/* Wraps rather than forcing the card wide: some statuses are long. */}
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
         <span className="hud text-gold">{study.index}</span>

@@ -9,7 +9,7 @@ export function Recognition() {
   return (
     <section className="mx-auto max-w-6xl px-6 py-24 sm:px-10 md:py-32">
       <SectionHeader
-        index="06"
+        index="07"
         label="Recognition"
         title="Certified, and"
         accent="comfortable on a stage"
@@ -24,7 +24,7 @@ export function Recognition() {
                 key={c.name}
                 as="li"
                 delay={i * 0.06}
-                className="flex items-center gap-4 bg-elevated/60 px-6 py-5"
+                className="tilt flex items-center gap-4 bg-elevated/60 px-6 py-5"
               >
                 <BadgeCheck className="size-5 shrink-0 text-gold" aria-hidden />
                 <span>
