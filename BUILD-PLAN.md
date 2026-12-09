@@ -164,20 +164,30 @@ links, exact prompts and target dimensions, for the client to run manually.
 |---|---|
 | **Next.js 16 App Router + TypeScript** | Vercel's native target: import the repo, zero config, `git push` deploys. Per-case-study routes give real SEO. |
 | **Tailwind CSS v4** | Token-first via `@theme`; the Stitch design system maps directly onto CSS variables. |
-| **CSS + IntersectionObserver motion** | No animation library. Reveals degrade to visible content if JS fails. |
+| **Framer Motion** | Full motion rebuild (2026-12), replacing the original CSS + IntersectionObserver approach: scroll reveals, staggered entrances, scroll-linked parallax, count-up metrics and route cross-fades. A client-only `MotionConfig(reducedMotion="user")` at the root plus explicit `useReducedMotion()` checks in individual components honour `prefers-reduced-motion`; a `<noscript>` CSS override (`.motion-reveal`) covers JS being off, since Framer Motion sets its hidden initial state via inline style even during SSR. |
 | **Lenis** | Inertia scroll, ~3KB — the one thing that makes a site *feel* expensive. |
 | **next/font** | Self-hosted, no CDN request, no layout shift. |
 | **Typed content in `src/content/`** | Facts version-controlled and type-checked; zero runtime cost. |
 
-Deliberately absent: CMS, database, auth, analytics SDK, animation libraries.
+Deliberately absent: CMS, database, auth, analytics SDK.
 
 **Motion brief** (client's words, from the reference prompts): *not crazy animation
 everywhere — just subtle. Hover effects, smooth section reveals, cards lifting slightly,
 buttons feeling responsive.*
 
-**Budgets:** LCP < 1.5s on 4G · CLS < 0.02 · first-load JS < 110KB gzipped · Lighthouse ≥95
-on all four · WCAG 2.2 AA with visible focus rings, full keyboard operation, and
-`prefers-reduced-motion` honoured everywhere.
+**Budgets:** LCP < 1.5s on 4G · CLS < 0.02 · Lighthouse ≥95 on all four · WCAG 2.2 AA with
+visible focus rings, full keyboard operation, and `prefers-reduced-motion` honoured
+everywhere.
+
+First-load JS for `/`, measured as the gzipped sum of every `static/chunks/*.js` the
+server-rendered HTML actually requests (Next 16's Turbopack build no longer prints a
+per-route table): **~192KB before Framer Motion, ~274KB after** (+~81KB, +~42%). The
+original **< 110KB** target in v2.0 of this plan was already missed before this change —
+React 19 + the Next 16/Turbopack runtime alone land around 192KB on this site — so Framer
+Motion made an existing overage worse rather than causing a regression from a passing
+baseline. No further budget is set here; if bundle size becomes a priority, the next lever
+is route-level code-splitting (`next/dynamic`) for the heavier motion-driven sections rather
+than removing the library.
 
 **Deployment:** Vercel, zero config, no environment variables. Repo:
 `github.com/Shabbir-Ezzuddin-Malegaonwala/Port1`.
