@@ -3,6 +3,7 @@ import { Manrope, Newsreader, Space_Mono } from "next/font/google";
 import { MotionConfig } from "framer-motion";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { PageTransition } from "@/components/layout/PageTransition";
 import { Aurora } from "@/components/ui/Aurora";
 import { Preloader } from "@/components/ui/Preloader";
 import { SmoothScroll } from "@/components/ui/SmoothScroll";
@@ -137,7 +138,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
 
           <Navbar />
           <main id="main" className="flex-1">
-            {children}
+            <PageTransition>{children}</PageTransition>
           </main>
           <Footer />
         </MotionConfig>
