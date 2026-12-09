@@ -5,7 +5,7 @@ export const experience: ExperienceEntry[] = [
     company: "Rubikon Labs Pvt. Ltd.",
     href: "https://rubikonlabs.com/",
     role: "AI Engineer",
-    period: "Sep 2025 – Present",
+    period: "Jan 2025 – Dec 2026",
     location: "Dubai, UAE",
     summary:
       "Building the AI products and automation behind an enterprise agentic platform, from a sentence-to-workflow assistant to a cost programme that cut AI spend by 67%.",
