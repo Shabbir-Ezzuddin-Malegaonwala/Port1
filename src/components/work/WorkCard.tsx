@@ -1,13 +1,21 @@
+"use client";
+
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { motion } from "framer-motion";
 import { coverClassName } from "@/lib/cover";
 import type { CaseStudy } from "@/lib/types";
+
+/** .tilt (CSS) owns the 3D hover depth; whileTap only adds a press-down
+ * micro-interaction that CSS can't do cleanly on click. */
+const MotionLink = motion.create(Link);
 
 /** Grid span is owned by the parent; the card only fills what it is given. */
 export function WorkCard({ study }: { study: CaseStudy }) {
   return (
-    <Link
+    <MotionLink
       href={`/work/${study.slug}`}
+      whileTap={{ scale: 0.98 }}
       className="panel tilt group relative flex h-full flex-col bg-elevated/60 p-7 transition-all duration-500 hover:bg-elevated md:p-9"
     >
       <div
@@ -51,6 +59,6 @@ export function WorkCard({ study }: { study: CaseStudy }) {
         Read the case study
         <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
       </span>
-    </Link>
+    </MotionLink>
   );
 }

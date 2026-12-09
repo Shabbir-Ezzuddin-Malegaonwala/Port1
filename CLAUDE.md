@@ -59,7 +59,8 @@ edit and nothing else.
 
 **Server components by default.** `"use client"` only on genuinely interactive leaves
 (ThemeToggle, StatusChip, CopyEmail, Navbar, Preloader, Reveal, SmoothScroll, Hero — the
-mount-triggered stagger and scroll-driven portrait parallax both need hooks).
+mount-triggered stagger and scroll-driven portrait parallax both need hooks — SelectedWork,
+and WorkCard, which calls `motion.create()` at module scope for its tap micro-interaction).
 
 ---
 

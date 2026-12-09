@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Manrope, Newsreader, Space_Mono } from "next/font/google";
+import { MotionConfig } from "framer-motion";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Aurora } from "@/components/ui/Aurora";
@@ -117,23 +118,29 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </noscript>
       </head>
       <body className="flex min-h-full flex-col">
-        <Preloader />
-        <SmoothScroll />
-        <Aurora />
-        <div className="grain" aria-hidden />
+        {/* Global safety net: disables transform-based Framer Motion
+            animations (hover/tap scale, parallax) for prefers-reduced-motion
+            users, on top of the explicit useReducedMotion() checks in
+            individual components. */}
+        <MotionConfig reducedMotion="user">
+          <Preloader />
+          <SmoothScroll />
+          <Aurora />
+          <div className="grain" aria-hidden />
 
-        <a
-          href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[90] focus: focus:bg-gold focus:px-4 focus:py-2 focus:text-sm focus:text-canvas"
-        >
-          Skip to content
-        </a>
+          <a
+            href="#main"
+            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[90] focus: focus:bg-gold focus:px-4 focus:py-2 focus:text-sm focus:text-canvas"
+          >
+            Skip to content
+          </a>
 
-        <Navbar />
-        <main id="main" className="flex-1">
-          {children}
-        </main>
-        <Footer />
+          <Navbar />
+          <main id="main" className="flex-1">
+            {children}
+          </main>
+          <Footer />
+        </MotionConfig>
       </body>
     </html>
   );

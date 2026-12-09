@@ -1,5 +1,8 @@
+"use client";
+
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { motion, useReducedMotion, type Variants } from "framer-motion";
 import { SectionHeader } from "@/components/layout/SectionHeader";
 import { WorkCard } from "@/components/work/WorkCard";
 import { Reveal } from "@/components/ui/Reveal";
@@ -13,7 +16,25 @@ const SPAN: Record<CaseStudy["span"], string> = {
   half: "md:col-span-6",
 };
 
+/** Mirrors globals.css's --ease-reveal cubic-bezier(0.22, 1, 0.36, 1). */
+const EASE_REVEAL = [0.22, 1, 0.36, 1] as const;
+
 export function SelectedWork() {
+  const reduceMotion = useReducedMotion();
+
+  const container: Variants = {
+    hidden: {},
+    visible: { transition: { staggerChildren: reduceMotion ? 0 : 0.08 } },
+  };
+  const item: Variants = {
+    hidden: reduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: reduceMotion ? 0 : 0.7, ease: EASE_REVEAL },
+    },
+  };
+
   return (
     <section className="mx-auto max-w-6xl px-6 py-24 sm:px-10 md:py-32">
       <SectionHeader
@@ -24,17 +45,23 @@ export function SelectedWork() {
         lede="Real products, real users, real outcomes. Each case study shows the opportunity, what the product does, and the difference it made."
       />
 
-      <div className="grid gap-5 md:grid-cols-12">
-        {featuredWork.map((study, i) => (
-          <Reveal
+      <motion.div
+        className="grid gap-5 md:grid-cols-12"
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: "-60px" }}
+        variants={container}
+      >
+        {featuredWork.map((study) => (
+          <motion.div
             key={study.slug}
-            delay={i * 0.06}
+            variants={item}
             className={SPAN[study.span]}
           >
             <WorkCard study={study} />
-          </Reveal>
+          </motion.div>
         ))}
-      </div>
+      </motion.div>
 
       <Reveal delay={0.1}>
         <Link
