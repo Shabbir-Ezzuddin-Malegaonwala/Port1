@@ -3,19 +3,29 @@
 import { useEffect, useState } from "react";
 import { profile } from "@/content/profile";
 
+/** Dubai first, matching profile.location's "Dubai, UAE | Pune, India" order. */
+const CLOCK_ZONES = [
+  { timeZone: "Asia/Dubai", label: "DXB" },
+  { timeZone: "Asia/Kolkata", label: "IST" },
+] as const;
+
+function formatZoneTime(date: Date, timeZone: string) {
+  return new Intl.DateTimeFormat("en-GB", {
+    hour: "2-digit",
+    minute: "2-digit",
+    timeZone,
+  }).format(date);
+}
+
 /** Live local clock — the HUD detail that tells a visitor this is a real person's machine. */
 export function StatusChip() {
-  const [time, setTime] = useState<string | null>(null);
+  const [times, setTimes] = useState<string[] | null>(null);
 
   useEffect(() => {
-    const tick = () =>
-      setTime(
-        new Intl.DateTimeFormat("en-GB", {
-          hour: "2-digit",
-          minute: "2-digit",
-          timeZone: profile.timezone,
-        }).format(new Date()),
-      );
+    const tick = () => {
+      const now = new Date();
+      setTimes(CLOCK_ZONES.map((z) => formatZoneTime(now, z.timeZone)));
+    };
 
     tick();
     const id = setInterval(tick, 30_000);
@@ -30,8 +40,8 @@ export function StatusChip() {
         /
       </span>
       <span>{profile.location}</span>
-      {/* Clock is decoration: dropped on narrow screens, and aria-hidden because
- a ticking time read aloud is noise, not information. */}
+      {/* Clock pair is decoration: dropped on narrow screens as one unit (never
+ just one city), and aria-hidden because a ticking time read aloud is noise. */}
       <span className="hidden text-hairline-strong sm:inline" aria-hidden>
         /
       </span>
@@ -39,7 +49,9 @@ export function StatusChip() {
         className="tabular hidden text-[0.6875rem] tracking-normal sm:inline"
         aria-hidden
       >
-        {time ?? "--:--"} IST
+        {CLOCK_ZONES.map((z, i) => `${times?.[i] ?? "--:--"} ${z.label}`).join(
+          "  ",
+        )}
       </span>
     </div>
   );
