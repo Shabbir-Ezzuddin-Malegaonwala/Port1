@@ -9,20 +9,21 @@ export const profile = {
   initials: "S.M.",
   role: "AI Engineer",
   roleLong: "AI Engineer · AI Products · Automation",
-  location: "Pune (India) | Dubai (UAE)",
+  location: "Dubai, UAE | Pune, India",
   timezone: "Asia/Kolkata",
   available: true,
-  availabilityLine: "Available for new projects and consulting work",
+  availabilityLine:
+    "Open to full-time AI Engineer roles, and new projects and consulting work",
 
   headline: "AI systems that run the work.",
   subhead:
-    "I design and build AI agents, automation platforms and full-stack products that turn repetitive work into outcomes, live in production and built to scale.",
+    "I'm an AI Engineer and Claude specialist. I design and build AI agents, automation platforms and full-stack products that turn repetitive work into outcomes, live in production and built to scale.",
 
   /** Used for meta description and the about intro. Humanised, first person, no em-dashes. */
   bio: [
     "I build AI products and automation that remove repetitive work and give people their time back. My path ran through a Bachelor's in Computer Applications, a Master's at MIT World Peace University, and into AI and automation as a discipline.",
     "I learned by owning the full data lifecycle: scraping, cleaning, feature engineering, modelling, and turning the results into decisions for people who do not read code. That set my standard. A model in a notebook is a starting point; a system in production is the deliverable.",
-    "Today I am an AI Engineer at Rubikon Labs, building on an enterprise agentic AI platform. My focus is making models answer correctly, cheaply and consistently at scale. Getting an agent to respond once is a demo; keeping it reliable, fast and cost-efficient under real demand is the engineering I own.",
+    "Today I am an AI Engineer at Rubikon Labs, building on an enterprise agentic AI platform with Claude at the core. My focus is making models answer correctly, cheaply and consistently at scale. Getting an agent to respond once is a demo; keeping it reliable, fast and cost-efficient under real demand is the engineering I own.",
     "Outside the day job, I run SEM Corp, the same mission in product form: AI agents, automation and software that take repetitive work off people's desks. One touch or one voice, and the result simply appears.",
   ],
 
@@ -97,7 +98,8 @@ export const capabilities: Capability[] = [
       "Market and competitor intelligence from scattered sources",
       "Valuation, pricing and forecasting models with explainable outputs",
       "Document, voice and image data turned into structured records",
-      "Reporting that shows the evidence behind every number",
+      "Power BI and Tableau dashboards that put the evidence behind every number in front of decision-makers",
+      "Deployed on AWS, GCP and Azure, containerised with Docker",
     ],
   },
 ];
