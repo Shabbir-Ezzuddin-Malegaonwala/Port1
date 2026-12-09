@@ -8,7 +8,7 @@ export function WorkCard({ study }: { study: CaseStudy }) {
   return (
     <Link
       href={`/work/${study.slug}`}
-      className="panel tilt group relative flex h-full flex-col bg-elevated/60 p-7 transition-all duration-500 hover:-translate-y-1 hover:bg-elevated md:p-9"
+      className="panel tilt group relative flex h-full flex-col bg-elevated/60 p-7 transition-all duration-500 hover:bg-elevated md:p-9"
     >
       <div
         aria-hidden

@@ -478,7 +478,7 @@ body {
 }
 
 .tilt:hover {
-  transform: perspective(900px) rotateX(2.5deg) rotateY(-2.5deg);
+  transform: perspective(900px) translateY(-4px) rotateX(2.5deg) rotateY(-2.5deg);
   box-shadow:
     0 30px 50px -16px rgb(2 4 8 / 0.75),
     0 10px 24px -10px rgb(2 4 8 / 0.5);
