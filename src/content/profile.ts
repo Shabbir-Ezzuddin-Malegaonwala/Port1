@@ -6,7 +6,7 @@ export const profile = {
   legalName: "Shabbir Shk.Ezzuddin Malegaonwala",
   firstName: "Shabbir",
   accentName: "Malegaonwala",
-  initials: "S.M.",
+  initials: "SEM",
   role: "AI Engineer",
   roleLong: "AI Engineer · AI Products · Automation",
   location: "Dubai, UAE | Pune, India",
