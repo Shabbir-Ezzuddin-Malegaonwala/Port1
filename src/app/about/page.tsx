@@ -147,41 +147,41 @@ export default function AboutPage() {
           <span className="rule-fade flex-1" aria-hidden />
         </div>
 
-        <div className="mt-10 grid gap-px overflow-hidden rounded-[var(--radius-card)] border border-hairline bg-hairline md:grid-cols-2">
+        <div className="mt-10 grid gap-6 md:grid-cols-2">
           {education.map((e, i) => (
             <Reveal
               key={e.degree}
               delay={i * 0.06}
-              className="bg-elevated/60 p-7"
+              className="panel flex flex-col gap-6 bg-elevated/60 p-7 sm:flex-row sm:items-center"
             >
-              <div className="flex items-start justify-between gap-4">
+              {e.logo && (
+                <span className="grid size-24 shrink-0 place-items-center self-start rounded-[var(--radius-card)] bg-white p-3 sm:self-center">
+                  <Image
+                    src={e.logo}
+                    alt=""
+                    width={96}
+                    height={96}
+                    className="h-full w-full object-contain"
+                  />
+                </span>
+              )}
+              <div>
                 <span className="hud">{e.period}</span>
-                {e.logo && (
-                  <span className="grid size-10 shrink-0 place-items-center rounded-full bg-white p-1.5">
-                    <Image
-                      src={e.logo}
-                      alt=""
-                      width={32}
-                      height={32}
-                      className="h-full w-full object-contain"
-                    />
-                  </span>
-                )}
+                <h3 className="mt-2 text-xl font-semibold leading-snug tracking-[-0.02em]">
+                  {e.degree}
+                </h3>
+                <a
+                  href={e.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="mt-1 inline-block text-sm text-gold transition-opacity hover:opacity-75"
+                >
+                  {e.school}
+                </a>
+                <p className="mt-4 text-sm leading-relaxed text-muted">
+                  {e.detail}
+                </p>
               </div>
-              <h3 className="mt-3 text-lg font-semibold leading-snug tracking-[-0.02em]">
-                {e.degree}
-              </h3>
-              <a
-                href={e.href}
-                target="_blank"
-                rel="noreferrer"
-                className="mt-1 inline-block text-sm text-gold transition-opacity hover:opacity-75"
-              >
-                {e.school}
-              </a>
-              <p className="mt-4 text-sm leading-relaxed text-muted">
-                {e.detail}
-              </p>
             </Reveal>
           ))}
         </div>
