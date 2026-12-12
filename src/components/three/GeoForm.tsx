@@ -39,7 +39,12 @@ export function GeoForm({ animate }: { animate: boolean }) {
         </mesh>
         <mesh scale={1.015}>
           <icosahedronGeometry args={[1.5, 1]} />
-          <meshBasicMaterial color="#84f718" wireframe transparent opacity={0.45} />
+          <meshBasicMaterial
+            color="#84f718"
+            wireframe
+            transparent
+            opacity={0.45}
+          />
         </mesh>
       </group>
     </Float>
