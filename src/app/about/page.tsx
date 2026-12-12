@@ -127,7 +127,10 @@ export default function AboutPage() {
             <ul className="mt-7 space-y-3">
               {achievements.map((a) => (
                 <li key={a.title} className="flex gap-3 text-sm text-muted">
-                  <span className="mt-2 size-1 shrink-0 rounded-full bg-gold" aria-hidden />
+                  <span
+                    className="mt-2 size-1 shrink-0 rounded-full bg-gold"
+                    aria-hidden
+                  />
                   <span>
                     <span className="text-ink/85">{a.title}.</span> {a.detail}
                   </span>

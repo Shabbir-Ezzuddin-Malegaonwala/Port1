@@ -101,7 +101,9 @@ export const certLogoItems: LogoItem[] = [
 export const educationLogoItems: LogoItem[] = [
   {
     name: "MIT World Peace University",
-    icon: <LogoBadge src="/logos/mitwpu.png" alt="MIT World Peace University" />,
+    icon: (
+      <LogoBadge src="/logos/mitwpu.png" alt="MIT World Peace University" />
+    ),
   },
   {
     name: "Tilak Maharashtra Vidyapeeth",

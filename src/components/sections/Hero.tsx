@@ -92,8 +92,8 @@ export function Hero() {
               className="mt-8 max-w-xl text-pretty leading-relaxed text-muted text-justify hyphens-auto"
             >
               AI agents, automation platforms and digital products that take
-              repetitive work off people&apos;s desks and turn it into
-              outcomes. Built to run in the real world.
+              repetitive work off people&apos;s desks and turn it into outcomes.
+              Built to run in the real world.
             </motion.p>
 
             <motion.div
@@ -109,7 +109,11 @@ export function Hero() {
                 <ArrowUpRight className="size-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
               </MotionLink>
 
-              <motion.a href={profile.ctaHref} className="btn-ghost" {...TAP_SCALE}>
+              <motion.a
+                href={profile.ctaHref}
+                className="btn-ghost"
+                {...TAP_SCALE}
+              >
                 {profile.ctaLabel}
               </motion.a>
 

@@ -68,8 +68,8 @@ export default function ContactPage() {
         </h1>
 
         <p className="mt-6 max-w-xl text-pretty text-lg leading-relaxed text-muted text-justify hyphens-auto">
-          I read every message and reply personally. Tell me the problem on
-          your plate and what a win looks like, and we can start from there.
+          I read every message and reply personally. Tell me the problem on your
+          plate and what a win looks like, and we can start from there.
         </p>
 
         <div className="mt-8">
@@ -144,7 +144,10 @@ export default function ContactPage() {
         <ul className="mt-8 space-y-3.5">
           {FIT.map((f, i) => (
             <Reveal key={f} as="li" delay={i * 0.05} className="flex gap-3.5">
-              <span className="mt-2.5 size-1 shrink-0 rounded-full bg-gold" aria-hidden />
+              <span
+                className="mt-2.5 size-1 shrink-0 rounded-full bg-gold"
+                aria-hidden
+              />
               <span className="text-pretty leading-relaxed text-ink/85">
                 {f}
               </span>

@@ -64,7 +64,11 @@ export default function OpengraphImage() {
           Malegaonwala
         </div>
         <div
-          style={{ color: "rgba(255,255,255,0.6)", fontSize: 30, marginTop: 28 }}
+          style={{
+            color: "rgba(255,255,255,0.6)",
+            fontSize: 30,
+            marginTop: 28,
+          }}
         >
           AI Engineer · AI Products · Automation
         </div>

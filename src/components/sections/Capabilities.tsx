@@ -32,7 +32,10 @@ export function Capabilities() {
                   key={p}
                   className="flex gap-3 text-sm leading-snug text-ink/80"
                 >
-                  <span className="mt-2 size-1 shrink-0 rounded-full bg-gold" aria-hidden />
+                  <span
+                    className="mt-2 size-1 shrink-0 rounded-full bg-gold"
+                    aria-hidden
+                  />
                   {p}
                 </li>
               ))}

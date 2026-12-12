@@ -36,12 +36,7 @@ const VARIANTS: Variants = {
  * and trigger a hydration mismatch, since the server can't know the client's
  * actual media-query preference.
  */
-export function Reveal({
-  children,
-  delay = 0,
-  className,
-  as = "div",
-}: Props) {
+export function Reveal({ children, delay = 0, className, as = "div" }: Props) {
   const MotionTag = MOTION_TAG[as];
 
   return (
