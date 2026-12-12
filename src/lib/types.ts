@@ -57,6 +57,22 @@ export type StackGroup = {
   items: string[];
 };
 
+export type Certification = {
+  name: string;
+  issuer: string;
+  link?: string;
+  logo?: string;
+};
+
+export type Education = {
+  degree: string;
+  school: string;
+  href: string;
+  period: string;
+  detail: string;
+  logo?: string;
+};
+
 export type Capability = {
   index: string;
   title: string;

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import {
@@ -11,6 +12,21 @@ import {
   PythonIcon,
   TypeScriptIcon,
 } from "@/components/ui/StackIcons";
+
+/** A cropped logo image, shown in the same circular white badge as Recognition's. */
+function LogoBadge({ src, alt }: { src: string; alt: string }) {
+  return (
+    <span className="grid size-7 place-items-center rounded-full bg-white p-1">
+      <Image
+        src={src}
+        alt={alt}
+        width={28}
+        height={28}
+        className="h-full w-full object-contain"
+      />
+    </span>
+  );
+}
 
 type LogoItem = {
   name: string;
@@ -54,10 +70,6 @@ export function LogoMarquee({ items, direction = "left", className }: Props) {
   );
 }
 
-/**
- * The one row wired up today. Two more (certifications, education) are
- * intended once logo image assets are supplied for them.
- */
 export const stackLogoItems: LogoItem[] = [
   { name: "Next.js", icon: <NextIcon className="size-7" /> },
   { name: "TypeScript", icon: <TypeScriptIcon className="size-7" /> },
@@ -68,4 +80,31 @@ export const stackLogoItems: LogoItem[] = [
   { name: "AWS", icon: <AwsIcon className="size-7" /> },
   { name: "LangChain", icon: <LangChainIcon className="size-7" /> },
   { name: "Claude", icon: <ClaudeIcon className="size-7" /> },
+];
+
+export const certLogoItems: LogoItem[] = [
+  {
+    name: "Google",
+    icon: <LogoBadge src="/logos/google.png" alt="Google" />,
+  },
+  { name: "IBM", icon: <LogoBadge src="/logos/ibm.png" alt="IBM" /> },
+  {
+    name: "Coursera",
+    icon: <LogoBadge src="/logos/coursera.png" alt="Coursera" />,
+  },
+  {
+    name: "I.T.Vedant",
+    icon: <LogoBadge src="/logos/itvedant.png" alt="I.T.Vedant" />,
+  },
+];
+
+export const educationLogoItems: LogoItem[] = [
+  {
+    name: "MIT World Peace University",
+    icon: <LogoBadge src="/logos/mitwpu.png" alt="MIT World Peace University" />,
+  },
+  {
+    name: "Tilak Maharashtra Vidyapeeth",
+    icon: <LogoBadge src="/logos/tmv.png" alt="Tilak Maharashtra Vidyapeeth" />,
+  },
 ];

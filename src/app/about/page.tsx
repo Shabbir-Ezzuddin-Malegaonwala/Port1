@@ -151,7 +151,20 @@ export default function AboutPage() {
               delay={i * 0.06}
               className="bg-elevated/60 p-7"
             >
-              <span className="hud">{e.period}</span>
+              <div className="flex items-start justify-between gap-4">
+                <span className="hud">{e.period}</span>
+                {e.logo && (
+                  <span className="grid size-10 shrink-0 place-items-center rounded-full bg-white p-1.5">
+                    <Image
+                      src={e.logo}
+                      alt=""
+                      width={32}
+                      height={32}
+                      className="h-full w-full object-contain"
+                    />
+                  </span>
+                )}
+              </div>
               <h3 className="mt-3 text-lg font-semibold leading-snug tracking-[-0.02em]">
                 {e.degree}
               </h3>

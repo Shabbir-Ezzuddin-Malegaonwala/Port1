@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Award, BadgeCheck, Mic } from "lucide-react";
 import { SectionHeader } from "@/components/layout/SectionHeader";
 import { Reveal } from "@/components/ui/Reveal";
@@ -19,20 +20,51 @@ export function Recognition() {
         <div>
           <p className="hud">Certifications</p>
           <ul className="mt-5 space-y-px overflow-hidden rounded-[var(--radius-card)] border border-hairline bg-hairline">
-            {certifications.map((c, i) => (
-              <Reveal
-                key={c.name}
-                as="li"
-                delay={i * 0.06}
-                className="tilt flex items-center gap-4 bg-elevated/60 px-6 py-5"
-              >
-                <BadgeCheck className="size-5 shrink-0 text-gold" aria-hidden />
-                <span>
-                  <span className="block text-sm font-medium">{c.name}</span>
-                  <span className="hud mt-0.5 block">{c.issuer}</span>
-                </span>
-              </Reveal>
-            ))}
+            {certifications.map((c, i) => {
+              const body = (
+                <>
+                  {c.logo && (
+                    <span className="grid size-10 shrink-0 place-items-center rounded-full bg-white p-1.5">
+                      <Image
+                        src={c.logo}
+                        alt=""
+                        width={32}
+                        height={32}
+                        className="h-full w-full object-contain"
+                      />
+                    </span>
+                  )}
+                  <span>
+                    <span className="block text-sm font-medium">{c.name}</span>
+                    <span className="hud mt-0.5 block">{c.issuer}</span>
+                  </span>
+                </>
+              );
+
+              return (
+                <Reveal
+                  key={c.name}
+                  as="li"
+                  delay={i * 0.06}
+                  className="tilt bg-elevated/60"
+                >
+                  {c.link ? (
+                    <a
+                      href={c.link}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="flex items-center gap-4 px-6 py-5 transition-colors hover:bg-overlay"
+                    >
+                      {body}
+                    </a>
+                  ) : (
+                    <div className="flex items-center gap-4 px-6 py-5">
+                      {body}
+                    </div>
+                  )}
+                </Reveal>
+              );
+            })}
           </ul>
 
           <p className="hud mt-10">Languages</p>
