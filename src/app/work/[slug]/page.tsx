@@ -7,7 +7,8 @@ import { ArchitectureDiagram } from "@/components/work/ArchitectureDiagram";
 import { Reveal } from "@/components/ui/Reveal";
 import { caseStudies, getCaseStudy } from "@/content/work";
 import { profile } from "@/content/profile";
-import { coverImagePath } from "@/lib/cover";
+import { coverImageClassName, coverImagePath } from "@/lib/cover";
+import { cn } from "@/lib/utils";
 
 export function generateStaticParams() {
   return caseStudies.map((c) => ({ slug: c.slug }));
@@ -73,7 +74,10 @@ export default async function CaseStudyPage({
             alt=""
             fill
             sizes="(min-width: 1024px) 896px, 100vw"
-            className="object-cover grayscale contrast-[0.92] brightness-[1.12]"
+            className={cn(
+              coverImageClassName(study.slug),
+              "grayscale contrast-[0.92] brightness-[1.12]",
+            )}
             priority
           />
           <div className="cover-photo-overlay absolute inset-0" />

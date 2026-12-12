@@ -1,28 +1,33 @@
-const COVER_VARIANT_COUNT = 5;
+/** Explicit per-case-study cover photo, hand-picked to match each product's subject. */
+const COVER_IMAGE_BY_SLUG: Record<string, string> = {
+  furat: "furat",
+  "jordan-valuation-engine": "jordan",
+  "dubai-operations-platform": "dubai-ops",
+  "sse-event-centralisation": "realtime-ai",
+  "llm-cost-optimisation": "ai-cost",
+  "workflow-builder-assistant": "workflow",
+  ingskills: "ingskills",
+  nexadesk: "nexadesk",
+  stockpilot: "stockpilot",
+  "buddyai-platform": "buddyai",
+  "resume-evidence-reconciliation": "hiring",
+  "loopr-finance-dashboard": "loopr",
+};
 
-/** Deterministic per-slug index into the `.cover-0`…`.cover-4` treatments. */
-export function coverVariant(slug: string): number {
-  let hash = 0;
-  for (let i = 0; i < slug.length; i++) {
-    hash = (hash * 31 + slug.charCodeAt(i)) | 0;
-  }
-  return Math.abs(hash) % COVER_VARIANT_COUNT;
-}
-
-export function coverClassName(slug: string): string {
-  return `cover-${coverVariant(slug)}`;
+export function coverImagePath(slug: string): string {
+  const file = COVER_IMAGE_BY_SLUG[slug];
+  return `/covers/themed/${file}.jpg`;
 }
 
 /**
- * Same per-slug index as coverClassName, but the bolder `.cover-banner-*`
- * treatments built for the case-study page's standalone banner — kept
- * separate so the home page's WorkCard wash is untouched.
+ * The dubai-ops photo is a real control-room shot with "esa" wall logos
+ * visible at the left/right edges of the frame — someone else's logo, used
+ * decoratively, not a literal depiction of the client's own control room.
+ * A tighter, centred crop (scaled up slightly beyond object-fit: cover's
+ * natural crop) keeps both edges out of frame instead of just one.
  */
-export function coverBannerClassName(slug: string): string {
-  return `cover-banner-${coverVariant(slug)}`;
-}
-
-/** Same per-slug index as coverBannerClassName, mapped to a real photograph. */
-export function coverImagePath(slug: string): string {
-  return `/covers/cover-${coverVariant(slug)}.jpg`;
+export function coverImageClassName(slug: string): string {
+  return slug === "dubai-operations-platform"
+    ? "object-cover object-center scale-125"
+    : "object-cover object-center";
 }

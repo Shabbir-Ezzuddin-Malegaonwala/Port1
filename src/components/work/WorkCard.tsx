@@ -4,7 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { motion } from "framer-motion";
-import { coverImagePath } from "@/lib/cover";
+import { coverImageClassName, coverImagePath } from "@/lib/cover";
+import { cn } from "@/lib/utils";
 import type { CaseStudy } from "@/lib/types";
 
 /** .tilt (CSS) owns the 3D hover depth; whileTap only adds a press-down
@@ -28,7 +29,10 @@ export function WorkCard({ study }: { study: CaseStudy }) {
           alt=""
           fill
           sizes="(min-width: 1024px) 50vw, 100vw"
-          className="object-cover grayscale contrast-[0.92] brightness-[1.12]"
+          className={cn(
+            coverImageClassName(study.slug),
+            "grayscale contrast-[0.92] brightness-[1.12]",
+          )}
         />
         <div className="cover-card-overlay absolute inset-0" />
       </div>
