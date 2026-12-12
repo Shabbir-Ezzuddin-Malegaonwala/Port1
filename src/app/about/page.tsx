@@ -216,6 +216,15 @@ export default function AboutPage() {
             {profile.ctaLabel}
           </a>
         </TapScale>
+        <TapScale className="inline-block">
+          <Link
+            href="/resume"
+            className="panel inline-flex items-center gap-2 bg-elevated px-6 py-3 text-sm font-medium transition-colors hover:bg-overlay"
+          >
+            View resume
+            <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </Link>
+        </TapScale>
       </Reveal>
     </div>
   );
