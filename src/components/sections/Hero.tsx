@@ -50,16 +50,27 @@ export function Hero() {
     reduceMotion ? [0, 0] : [0, -30],
   );
 
+  /**
+   * `hidden`/`visible` always render the same opacity/y values regardless of
+   * `useReducedMotion()` — that hook resolves differently between the server
+   * (always `null`) and the client's first paint (the real OS preference),
+   * so branching these variants on it reintroduces the hydration mismatch
+   * that PageTransition/Reveal/AnimatedMetric were fixed for (see their
+   * comments). The root `MotionConfig reducedMotion="user"` in layout.tsx
+   * still suppresses the `y` transform transition for reduced-motion users,
+   * and the `motion-reveal` class is the CSS backstop that forces the final
+   * opacity/transform so there's no flash of the hidden state either way.
+   */
   const container: Variants = {
     hidden: {},
-    visible: { transition: { staggerChildren: reduceMotion ? 0 : 0.1 } },
+    visible: { transition: { staggerChildren: 0.1 } },
   };
   const item: Variants = {
-    hidden: reduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 },
+    hidden: { opacity: 0, y: 24 },
     visible: {
       opacity: 1,
       y: 0,
-      transition: { duration: reduceMotion ? 0 : 0.7, ease: EASE_REVEAL },
+      transition: { duration: 0.7, ease: EASE_REVEAL },
     },
   };
 
@@ -84,7 +95,7 @@ export function Hero() {
         {/* Telemetry register above the hero. */}
         <motion.div
           variants={item}
-          className="mb-10 flex items-center gap-4 border-b border-hairline pb-4"
+          className="motion-reveal mb-10 flex items-center gap-4 border-b border-hairline pb-4"
         >
           <span className="hud text-gold">{profile.initials}</span>
           <span className="hud hidden sm:inline">
@@ -96,13 +107,13 @@ export function Hero() {
 
         <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
           <div>
-            <motion.div variants={item}>
+            <motion.div variants={item} className="motion-reveal">
               <StatusChip />
             </motion.div>
 
             <motion.h1
               variants={item}
-              className="display mt-8 text-[clamp(2.75rem,6.6vw,5.25rem)]"
+              className="motion-reveal display mt-8 text-[clamp(2.75rem,6.6vw,5.25rem)]"
             >
               <span className="block">AI systems that</span>
               <span className="block">
@@ -112,7 +123,7 @@ export function Hero() {
 
             <motion.p
               variants={item}
-              className="mt-8 max-w-xl text-pretty leading-relaxed text-muted text-justify hyphens-auto"
+              className="motion-reveal mt-8 max-w-xl text-pretty leading-relaxed text-muted text-justify hyphens-auto"
             >
               AI agents, automation platforms and digital products that take
               repetitive work off people&apos;s desks and turn it into outcomes.
@@ -121,7 +132,7 @@ export function Hero() {
 
             <motion.div
               variants={item}
-              className="mt-10 flex flex-wrap items-center gap-3"
+              className="motion-reveal mt-10 flex flex-wrap items-center gap-3"
             >
               <MotionLink
                 href="/work"
@@ -172,7 +183,7 @@ export function Hero() {
             </motion.div>
           </div>
 
-          <motion.div variants={item} className="relative">
+          <motion.div variants={item} className="motion-reveal relative">
             <div className="panel relative overflow-hidden p-3">
               <motion.div
                 style={{ y: portraitY }}

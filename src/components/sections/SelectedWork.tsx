@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { motion, useReducedMotion, type Variants } from "framer-motion";
+import { motion, type Variants } from "framer-motion";
 import { SectionHeader } from "@/components/layout/SectionHeader";
 import { WorkCard } from "@/components/work/WorkCard";
 import { Reveal } from "@/components/ui/Reveal";
@@ -20,18 +20,27 @@ const SPAN: Record<CaseStudy["span"], string> = {
 const EASE_REVEAL = [0.22, 1, 0.36, 1] as const;
 
 export function SelectedWork() {
-  const reduceMotion = useReducedMotion();
-
+  /**
+   * `hidden`/`visible` always render the same opacity/y values regardless of
+   * `useReducedMotion()` — that hook resolves differently between the server
+   * (always `null`) and the client's first paint (the real OS preference),
+   * so branching these variants on it causes a hydration mismatch, the same
+   * one PageTransition/Reveal/AnimatedMetric were fixed for (see their
+   * comments). The root `MotionConfig reducedMotion="user"` in layout.tsx
+   * still suppresses the `y` transform transition for reduced-motion users,
+   * and the `motion-reveal` class is the CSS backstop that forces the final
+   * opacity/transform so there's no flash of the hidden state either way.
+   */
   const container: Variants = {
     hidden: {},
-    visible: { transition: { staggerChildren: reduceMotion ? 0 : 0.08 } },
+    visible: { transition: { staggerChildren: 0.08 } },
   };
   const item: Variants = {
-    hidden: reduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 },
+    hidden: { opacity: 0, y: 24 },
     visible: {
       opacity: 1,
       y: 0,
-      transition: { duration: reduceMotion ? 0 : 0.7, ease: EASE_REVEAL },
+      transition: { duration: 0.7, ease: EASE_REVEAL },
     },
   };
 
@@ -56,7 +65,7 @@ export function SelectedWork() {
           <motion.div
             key={study.slug}
             variants={item}
-            className={SPAN[study.span]}
+            className={`motion-reveal ${SPAN[study.span]}`}
           >
             <WorkCard study={study} />
           </motion.div>
