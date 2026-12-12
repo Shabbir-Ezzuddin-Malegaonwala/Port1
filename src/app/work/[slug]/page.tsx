@@ -66,9 +66,8 @@ export default async function CaseStudyPage({
         All work
       </Link>
 
-      {/* Cover banner: same cinematic frame language as the Hero portrait. */}
-      <div aria-hidden className="brackets panel lit relative mt-10 p-3">
-        <div className="relative aspect-[3/1] overflow-hidden">
+      <div aria-hidden className="panel relative mt-10 p-3">
+        <div className="relative aspect-[3/1] overflow-hidden rounded-[calc(var(--radius-card)-12px)]">
           <Image
             src={coverImagePath(study.slug)}
             alt=""
@@ -86,7 +85,7 @@ export default async function CaseStudyPage({
           <span className="hud text-gold">{study.index}</span>
           <span className="hud">{study.year}</span>
           <span className="hud">{study.role}</span>
-          <span className="border border-gold/30 px-3 py-1 text-[0.6875rem] uppercase tracking-[0.18em] text-gold">
+          <span className="rounded-full border border-gold/30 px-3 py-1 text-[0.6875rem] uppercase tracking-[0.18em] text-gold">
             {study.status}
           </span>
         </div>
@@ -103,7 +102,7 @@ export default async function CaseStudyPage({
           {study.stack.map((s) => (
             <li
               key={s}
-              className="border border-hairline bg-elevated/60 px-3 py-1.5 text-[0.8125rem] text-muted"
+              className="rounded-full border border-hairline bg-elevated/60 px-3 py-1.5 text-[0.8125rem] text-muted"
             >
               {s}
             </li>
@@ -161,7 +160,7 @@ export default async function CaseStudyPage({
       </Section>
 
       <Section index="06" label="The impact">
-        <div className="grid gap-px overflow-hidden border border-hairline bg-hairline sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-px overflow-hidden rounded-[var(--radius-card)] border border-hairline bg-hairline sm:grid-cols-2 lg:grid-cols-4">
           {study.results.map((r) => (
             <div key={r.label} className="bg-elevated/60 p-6">
               <p className="tabular text-2xl leading-none text-gold">

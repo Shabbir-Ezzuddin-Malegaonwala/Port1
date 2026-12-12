@@ -49,7 +49,7 @@ export default function WorkPage() {
           <span className="accent"> experiments</span>
         </h2>
 
-        <ul className="mt-10 grid gap-px overflow-hidden border border-hairline bg-hairline sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-10 grid gap-px overflow-hidden rounded-[var(--radius-card)] border border-hairline bg-hairline sm:grid-cols-2 lg:grid-cols-4">
           {sideProjects.map((p, i) => {
             const body = (
               <>

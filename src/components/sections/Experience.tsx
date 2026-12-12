@@ -19,7 +19,7 @@ export function Experience() {
           className="relative border-l border-hairline pl-8 md:pl-12"
         >
           <span
-            className="absolute -left-1 top-1.5 size-2 bg-gold"
+            className="absolute -left-1 top-1.5 size-2 rounded-full bg-gold"
             aria-hidden
           />
 
@@ -61,7 +61,7 @@ export function Experience() {
         </Reveal>
       ))}
 
-      <div className="mt-16 grid gap-px overflow-hidden border border-hairline bg-hairline md:grid-cols-2">
+      <div className="mt-16 grid gap-px overflow-hidden rounded-[var(--radius-card)] border border-hairline bg-hairline md:grid-cols-2">
         {education.map((e, i) => (
           <Reveal
             key={e.degree}

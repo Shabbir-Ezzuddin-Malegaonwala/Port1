@@ -22,7 +22,7 @@ export default function NotFound() {
 
       <Link
         href="/"
-        className="group mt-10 inline-flex items-center gap-2 bg-gold px-6 py-3 text-sm font-medium text-canvas transition-transform duration-200 hover:scale-[0.98]"
+        className="group mt-10 inline-flex items-center gap-2 rounded-full bg-gold px-6 py-3 text-sm font-medium text-canvas transition-transform duration-200 hover:scale-[0.98]"
       >
         <ArrowLeft className="size-4 transition-transform duration-300 group-hover:-translate-x-0.5" />
         Back home

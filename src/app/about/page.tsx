@@ -81,7 +81,7 @@ export default function AboutPage() {
           <span className="rule-fade flex-1" aria-hidden />
         </div>
 
-        <div className="mt-10 grid gap-px overflow-hidden border border-hairline bg-hairline sm:grid-cols-2">
+        <div className="mt-10 grid gap-px overflow-hidden rounded-[var(--radius-card)] border border-hairline bg-hairline sm:grid-cols-2">
           {PRINCIPLES.map((p, i) => (
             <Reveal
               key={p.title}
@@ -127,7 +127,7 @@ export default function AboutPage() {
             <ul className="mt-7 space-y-3">
               {achievements.map((a) => (
                 <li key={a.title} className="flex gap-3 text-sm text-muted">
-                  <span className="mt-2 size-1 shrink-0 bg-gold" aria-hidden />
+                  <span className="mt-2 size-1 shrink-0 rounded-full bg-gold" aria-hidden />
                   <span>
                     <span className="text-ink/85">{a.title}.</span> {a.detail}
                   </span>
@@ -144,7 +144,7 @@ export default function AboutPage() {
           <span className="rule-fade flex-1" aria-hidden />
         </div>
 
-        <div className="mt-10 grid gap-px overflow-hidden border border-hairline bg-hairline md:grid-cols-2">
+        <div className="mt-10 grid gap-px overflow-hidden rounded-[var(--radius-card)] border border-hairline bg-hairline md:grid-cols-2">
           {education.map((e, i) => (
             <Reveal
               key={e.degree}
@@ -176,7 +176,7 @@ export default function AboutPage() {
             {languages.map((l) => (
               <li
                 key={l}
-                className="border border-hairline bg-elevated/60 px-3 py-1.5 text-sm text-ink/80"
+                className="rounded-full border border-hairline bg-elevated/60 px-3 py-1.5 text-sm text-ink/80"
               >
                 {l}
               </li>
@@ -189,7 +189,7 @@ export default function AboutPage() {
         <TapScale className="inline-block">
           <Link
             href="/work"
-            className="group inline-flex items-center gap-2 bg-gold px-6 py-3 text-sm font-medium text-canvas"
+            className="group inline-flex items-center gap-2 rounded-full bg-gold px-6 py-3 text-sm font-medium text-canvas"
           >
             See the work
             <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

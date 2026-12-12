@@ -18,7 +18,7 @@ export function Recognition() {
       <div className="grid gap-12 lg:grid-cols-[1fr_1fr]">
         <div>
           <p className="hud">Certifications</p>
-          <ul className="mt-5 space-y-px overflow-hidden border border-hairline bg-hairline">
+          <ul className="mt-5 space-y-px overflow-hidden rounded-[var(--radius-card)] border border-hairline bg-hairline">
             {certifications.map((c, i) => (
               <Reveal
                 key={c.name}
@@ -40,7 +40,7 @@ export function Recognition() {
             {languages.map((l) => (
               <li
                 key={l}
-                className="border border-hairline bg-elevated/60 px-3 py-1.5 text-sm text-ink/80"
+                className="rounded-full border border-hairline bg-elevated/60 px-3 py-1.5 text-sm text-ink/80"
               >
                 {l}
               </li>

@@ -53,13 +53,13 @@ export function WorkCard({ study }: { study: CaseStudy }) {
         {study.stack.slice(0, 5).map((s) => (
           <li
             key={s}
-            className="border border-hairline px-2.5 py-1 text-[0.6875rem] text-muted"
+            className="rounded-full border border-hairline px-2.5 py-1 text-[0.6875rem] text-muted"
           >
             {s}
           </li>
         ))}
         {study.stack.length > 5 && (
-          <li className="border border-hairline px-2.5 py-1 text-[0.6875rem] text-muted">
+          <li className="rounded-full border border-hairline px-2.5 py-1 text-[0.6875rem] text-muted">
             +{study.stack.length - 5}
           </li>
         )}

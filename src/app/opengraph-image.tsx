@@ -14,7 +14,7 @@ export default function OpengraphImage() {
         display: "flex",
         flexDirection: "column",
         justifyContent: "space-between",
-        background: "#070d18",
+        background: "#000000",
         padding: "72px 80px",
         fontFamily: "sans-serif",
       }}
@@ -25,12 +25,12 @@ export default function OpengraphImage() {
             width: 10,
             height: 10,
             borderRadius: 999,
-            background: "#5f8a62",
+            background: "#6f8f6a",
           }}
         />
         <div
           style={{
-            color: "#8a97ab",
+            color: "rgba(255,255,255,0.6)",
             fontSize: 22,
             letterSpacing: 6,
             textTransform: "uppercase",
@@ -43,9 +43,9 @@ export default function OpengraphImage() {
       <div style={{ display: "flex", flexDirection: "column" }}>
         <div
           style={{
-            color: "#f2eee2",
+            color: "#ffffff",
             fontSize: 104,
-            fontWeight: 600,
+            fontWeight: 700,
             letterSpacing: -4,
             lineHeight: 1.05,
           }}
@@ -54,16 +54,18 @@ export default function OpengraphImage() {
         </div>
         <div
           style={{
-            color: "#d4af6a",
+            color: "#84f718",
             fontSize: 104,
-            fontWeight: 600,
+            fontWeight: 700,
             letterSpacing: -4,
             lineHeight: 1.05,
           }}
         >
           Malegaonwala
         </div>
-        <div style={{ color: "#8a97ab", fontSize: 30, marginTop: 28 }}>
+        <div
+          style={{ color: "rgba(255,255,255,0.6)", fontSize: 30, marginTop: 28 }}
+        >
           AI Engineer · AI Products · Automation
         </div>
       </div>
@@ -72,7 +74,7 @@ export default function OpengraphImage() {
         style={{
           display: "flex",
           gap: 56,
-          borderTop: "1px solid #16243c",
+          borderTop: "1px solid rgba(255,255,255,0.1)",
           paddingTop: 32,
         }}
       >
@@ -82,8 +84,14 @@ export default function OpengraphImage() {
           ["100+", "production AI capabilities"],
         ].map(([value, label]) => (
           <div key={label} style={{ display: "flex", flexDirection: "column" }}>
-            <div style={{ color: "#d4af6a", fontSize: 38 }}>{value}</div>
-            <div style={{ color: "#8a97ab", fontSize: 20, marginTop: 6 }}>
+            <div style={{ color: "#84f718", fontSize: 38 }}>{value}</div>
+            <div
+              style={{
+                color: "rgba(255,255,255,0.6)",
+                fontSize: 20,
+                marginTop: 6,
+              }}
+            >
               {label}
             </div>
           </div>

@@ -93,7 +93,7 @@ export default function ContactPage() {
         <div className="mt-7 flex flex-wrap gap-3">
           <a
             href={`mailto:${profile.email}`}
-            className="group inline-flex items-center gap-2 bg-gold px-5 py-2.5 text-sm font-medium text-canvas transition-transform duration-200 hover:scale-[0.98]"
+            className="group inline-flex items-center gap-2 rounded-full bg-gold px-5 py-2.5 text-sm font-medium text-canvas transition-transform duration-200 hover:scale-[0.98]"
           >
             Open mail client
             <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -108,7 +108,7 @@ export default function ContactPage() {
           <span className="rule-fade flex-1" aria-hidden />
         </div>
 
-        <ul className="mt-8 grid gap-px overflow-hidden border border-hairline bg-hairline sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-8 grid gap-px overflow-hidden rounded-[var(--radius-card)] border border-hairline bg-hairline sm:grid-cols-2 lg:grid-cols-4">
           {CHANNELS.map(({ label, value, href, Icon, note }, i) => (
             <Reveal
               key={label}
@@ -144,7 +144,7 @@ export default function ContactPage() {
         <ul className="mt-8 space-y-3.5">
           {FIT.map((f, i) => (
             <Reveal key={f} as="li" delay={i * 0.05} className="flex gap-3.5">
-              <span className="mt-2.5 size-1 shrink-0 bg-gold" aria-hidden />
+              <span className="mt-2.5 size-1 shrink-0 rounded-full bg-gold" aria-hidden />
               <span className="text-pretty leading-relaxed text-ink/85">
                 {f}
               </span>

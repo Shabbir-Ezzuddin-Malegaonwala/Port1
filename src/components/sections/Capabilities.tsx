@@ -13,7 +13,7 @@ export function Capabilities() {
         lede="Automate the work, build the product, and turn data into a decision you can defend."
       />
 
-      <div className="grid gap-px overflow-hidden border border-hairline bg-hairline md:grid-cols-3">
+      <div className="grid gap-px overflow-hidden rounded-[var(--radius-card)] border border-hairline bg-hairline md:grid-cols-3">
         {capabilities.map((c, i) => (
           <Reveal
             key={c.index}
@@ -32,7 +32,7 @@ export function Capabilities() {
                   key={p}
                   className="flex gap-3 text-sm leading-snug text-ink/80"
                 >
-                  <span className="mt-2 size-1 shrink-0 bg-gold" aria-hidden />
+                  <span className="mt-2 size-1 shrink-0 rounded-full bg-gold" aria-hidden />
                   {p}
                 </li>
               ))}

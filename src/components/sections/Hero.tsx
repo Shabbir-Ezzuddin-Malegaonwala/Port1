@@ -145,12 +145,11 @@ export function Hero() {
             </motion.div>
           </div>
 
-          {/* Cinematic letterbox frame with engraved corner crosshairs. */}
           <motion.div variants={item} className="relative">
-            <div className="brackets panel lit relative overflow-hidden p-3">
+            <div className="panel relative overflow-hidden p-3">
               <motion.div
                 style={{ y: portraitY }}
-                className="relative aspect-video overflow-hidden"
+                className="relative aspect-video overflow-hidden rounded-[calc(var(--radius-card)-12px)]"
               >
                 <Image
                   src="/hero-portrait-v2.webp"

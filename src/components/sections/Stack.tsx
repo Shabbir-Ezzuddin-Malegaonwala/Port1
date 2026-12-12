@@ -14,7 +14,7 @@ export function Stack() {
           lede="Every technology here is in production somewhere. The tool changes; the outcome does not."
         />
 
-        <div className="space-y-px overflow-hidden border border-hairline bg-hairline">
+        <div className="space-y-px overflow-hidden rounded-[var(--radius-card)] border border-hairline bg-hairline">
           {stackGroups.map((group, i) => (
             <Reveal
               key={group.label}
@@ -26,7 +26,7 @@ export function Stack() {
                 {group.items.map((item) => (
                   <li
                     key={item}
-                    className="border border-hairline bg-elevated/60 px-3 py-1.5 text-sm text-ink/80 transition-colors hover:border-gold/35 hover:text-ink"
+                    className="rounded-full border border-hairline bg-elevated/60 px-3 py-1.5 text-sm text-ink/80 transition-colors hover:border-gold/35 hover:text-ink"
                   >
                     {item}
                   </li>
