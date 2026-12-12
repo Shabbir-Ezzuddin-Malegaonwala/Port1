@@ -1,38 +1,21 @@
 "use client";
 
-import { Canvas, useFrame } from "@react-three/fiber";
-import { useRef } from "react";
-import type { Mesh } from "three";
-
-function PlaceholderForm() {
-  const meshRef = useRef<Mesh>(null);
-
-  useFrame((_, delta) => {
-    if (!meshRef.current) return;
-    meshRef.current.rotation.y += delta * 0.15;
-    meshRef.current.rotation.x += delta * 0.03;
-  });
-
-  return (
-    <mesh ref={meshRef}>
-      <icosahedronGeometry args={[1.4, 1]} />
-      <meshBasicMaterial color="#84f718" wireframe />
-    </mesh>
-  );
-}
+import { Canvas } from "@react-three/fiber";
+import { GeoForm } from "@/components/three/GeoForm";
 
 /**
- * Canvas scaffold for the hero's 3D accent. Final geometry/material design,
- * placement in the page and guardrails (reduced motion, WebGL detection,
- * scroll-based pausing) land in follow-up commits — this is the reusable
- * `<Canvas>` wrapper the rest build on.
+ * The hero's atmospheric 3D layer: a dark, slowly auto-rotating distorted
+ * icosahedron with a lime wireframe rim, sitting behind the headline as
+ * depth rather than a focal point. Guardrails (reduced motion, WebGL
+ * detection, scroll-based pausing) land in the next commit.
  */
 export function HeroScene() {
   return (
     <Canvas camera={{ position: [0, 0, 5], fov: 45 }} dpr={[1, 1.5]}>
-      <ambientLight intensity={0.5} />
-      <directionalLight position={[5, 5, 5]} intensity={0.6} />
-      <PlaceholderForm />
+      <ambientLight intensity={0.4} />
+      <directionalLight position={[5, 5, 5]} intensity={0.5} />
+      <pointLight position={[-4, 1.5, -2]} color="#84f718" intensity={18} distance={10} />
+      <GeoForm animate />
     </Canvas>
   );
 }

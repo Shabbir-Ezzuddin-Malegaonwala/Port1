@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { useRef } from "react";
 import {
   motion,
@@ -18,6 +19,16 @@ import {
 } from "@/components/ui/BrandIcons";
 import { StatusChip } from "@/components/ui/StatusChip";
 import { profile } from "@/content/profile";
+
+/**
+ * Client-only: @react-three/fiber's Canvas relies on browser-only APIs
+ * (ResizeObserver, WebGL context) and has no SSR story, so it's loaded
+ * after mount rather than attempted on the server.
+ */
+const HeroScene = dynamic(
+  () => import("@/components/three/HeroScene").then((m) => m.HeroScene),
+  { ssr: false },
+);
 
 /** Mirrors globals.css's --ease-reveal cubic-bezier(0.22, 1, 0.36, 1). */
 const EASE_REVEAL = [0.22, 1, 0.36, 1] as const;
@@ -57,7 +68,19 @@ export function Hero() {
       ref={sectionRef}
       className="relative mx-auto max-w-6xl px-6 pb-20 pt-32 sm:px-10 md:pb-28 md:pt-40"
     >
-      <motion.div initial="hidden" animate="visible" variants={container}>
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 overflow-hidden opacity-40"
+      >
+        <HeroScene />
+      </div>
+
+      <motion.div
+        initial="hidden"
+        animate="visible"
+        variants={container}
+        className="relative z-10"
+      >
         {/* Telemetry register above the hero. */}
         <motion.div
           variants={item}
@@ -179,7 +202,7 @@ export function Hero() {
         </div>
       </motion.div>
 
-      <div className="mt-20 flex items-center gap-4">
+      <div className="relative z-10 mt-20 flex items-center gap-4">
         <ArrowDown className="size-3.5 text-gold" aria-hidden />
         <span className="hud">Scroll</span>
         <span className="rule-fade flex-1" aria-hidden />
