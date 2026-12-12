@@ -1,53 +1,34 @@
 @import "tailwindcss";
 
 /* ==========================================================================
-   SEM Corp — "Cinematic Night"
-   Design system generated in Google Stitch and transcribed here as the
-   authority for the build. Midnight navy canvas, champagne gold treated as
-   practical rim light, hairline dividers, zero border-radius, letterbox rhythm.
+   SEM Corp — "Bamboo" design system
+   Matched to bamboo-card.com: pure black canvas, one neon-lime accent, fully
+   rounded shapes, flat filled surfaces, a single bold geometric sans
+   (Bricolage Grotesque) throughout. Single always-dark theme — no toggle.
    ========================================================================== */
 
-:root,
-[data-theme="dark"] {
-  --canvas: #060913;
-  --elevated: #0b1120;
-  --overlay: #11192c;
-  --hairline: #1a2338;
-  --hairline-strong: #273046;
+:root {
+  --canvas: #000000;
+  --elevated: #121212;
+  --overlay: #1a1a1a;
+  --hairline: rgba(255, 255, 255, 0.1);
+  --hairline-strong: rgba(255, 255, 255, 0.18);
 
-  --ink: #f3efe6; /* warm parchment */
-  --ink-cool: #c5ceea;
-  --muted: #8e99b5;
-  --faint: #4a5568;
+  --ink: #ffffff;
+  --ink-cool: #e4e4e4;
+  --muted: rgba(255, 255, 255, 0.6);
+  --faint: rgba(255, 255, 255, 0.35);
 
-  --gold: #d4af37;
-  --gold-bright: #e5c365;
-  --gold-dim: #735c00;
-  --gold-rgb: 212 175 55;
+  --gold: #84f718;
+  --gold-bright: #a6fb52;
+  --gold-dim: #5a9e12;
+  --gold-rgb: 132 247 24;
 
   --live: #6f8f6a;
-  --shadow: 0 24px 48px -12px rgb(2 4 8 / 0.85);
-}
+  --shadow: 0 24px 48px -12px rgb(0 0 0 / 0.85);
 
-[data-theme="light"] {
-  --canvas: #f3efe6;
-  --elevated: #faf7f0;
-  --overlay: #fffdf8;
-  --hairline: #ddd3bf;
-  --hairline-strong: #c4b89c;
-
-  --ink: #060913;
-  --ink-cool: #1b2338;
-  --muted: #5a6578;
-  --faint: #8b93a4;
-
-  --gold: #8a6d1f;
-  --gold-bright: #6f5616;
-  --gold-dim: #b9a05c;
-  --gold-rgb: 138 109 31;
-
-  --live: #4a6f4d;
-  --shadow: 0 24px 48px -16px rgb(17 25 44 / 0.18);
+  --radius-pill: 999px;
+  --radius-card: 28px;
 }
 
 @theme inline {
@@ -65,9 +46,7 @@
   --color-gold-dim: var(--gold-dim);
   --color-live: var(--live);
 
-  --font-display: var(--font-newsreader), ui-serif, Georgia, serif;
-  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-space-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-sans: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
 
   --ease-reveal: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -79,24 +58,19 @@
    ========================================================================== */
 
 html {
-  background: #060913;
-  color: #f3efe6;
+  background: #000000;
+  color: #ffffff;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
 }
 
-html[data-theme="light"] {
-  background: #f3efe6;
-  color: #060913;
-}
-
 body {
   background: var(--canvas);
   color: var(--ink);
-  font-family: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
   font-size: 1rem;
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.7;
   overflow-x: hidden;
 }
@@ -116,24 +90,23 @@ body {
    ========================================================================== */
 
 .display {
-  font-family: var(--font-newsreader), ui-serif, Georgia, serif;
-  font-weight: 300;
+  font-family: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 700;
   line-height: 1.05;
   letter-spacing: -0.02em;
 }
 
-/* The signature move: one italic gold phrase inside a serif headline. */
+/* The signature move: one bold lime phrase inside an otherwise white headline. */
 .accent {
-  font-family: var(--font-newsreader), ui-serif, Georgia, serif;
-  font-style: italic;
-  font-weight: 300;
+  font-family: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 700;
   color: var(--gold);
 }
 
 .hud {
-  font-family: var(--font-space-mono), ui-monospace, monospace;
+  font-family: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
   font-size: 0.625rem;
-  font-weight: 400;
+  font-weight: 600;
   letter-spacing: 0.24em;
   text-transform: uppercase;
   color: var(--muted);
@@ -141,14 +114,14 @@ body {
 }
 
 .tabular {
-  font-family: var(--font-space-mono), ui-monospace, monospace;
+  font-family: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
   font-variant-numeric: tabular-nums;
   font-feature-settings: "tnum" 1;
   letter-spacing: -0.01em;
 }
 
 /* ==========================================================================
-   Structure — hairlines, letterbox frames, corner brackets
+   Structure — hairlines, flat rounded panels
    ========================================================================== */
 
 .rule {
@@ -166,54 +139,13 @@ body {
   );
 }
 
-/* Cards and panels: flat, hairline-bounded, square. */
+/* Cards and panels: flat fill, soft-large radius, a hint of a border for
+   definition against pure black rather than a bounding hairline. */
 .panel {
   background: var(--elevated);
-  border: 1px solid var(--hairline);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: var(--radius-card);
   position: relative;
-}
-
-/* Gold hairline illumination along the top edge of an active container. */
-.lit::after {
-  content: "";
-  position: absolute;
-  inset-inline: 0;
-  top: 0;
-  height: 1px;
-  background: linear-gradient(
-    90deg,
-    rgb(var(--gold-rgb) / 0.5) 0%,
-    rgb(var(--gold-rgb) / 0) 62%
-  );
-  pointer-events: none;
-}
-
-/* Engraved corner crosshairs on cinematic frames. */
-.brackets::before,
-.brackets::after {
-  content: "";
-  position: absolute;
-  width: 16px;
-  height: 16px;
-  border-color: var(--gold);
-  pointer-events: none;
-  opacity: 0.9;
-  /* Pseudo-elements sit behind children by default; lift them over the image. */
-  z-index: 2;
-}
-
-.brackets::before {
-  top: 5px;
-  left: 5px;
-  border-top: 1px solid;
-  border-left: 1px solid;
-}
-
-.brackets::after {
-  bottom: 5px;
-  right: 5px;
-  border-bottom: 1px solid;
-  border-right: 1px solid;
 }
 
 .radial-lift {
@@ -235,17 +167,18 @@ body {
 }
 
 /* ==========================================================================
-   Controls
+   Controls — pill-shaped, flat fill
    ========================================================================== */
 
 .btn-primary {
-  font-family: var(--font-space-mono), ui-monospace, monospace;
+  font-family: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
   font-size: 0.6875rem;
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   background: var(--gold);
-  color: #060913;
+  color: #000000;
+  border-radius: var(--radius-pill);
   padding: 0.95rem 1.6rem;
   display: inline-flex;
   align-items: center;
@@ -257,41 +190,42 @@ body {
 
 .btn-primary:hover {
   background: var(--gold-bright);
-  box-shadow: 0 0 12px rgb(var(--gold-rgb) / 0.25);
+  box-shadow: 0 0 16px rgb(var(--gold-rgb) / 0.35);
 }
 
 .btn-ghost {
-  font-family: var(--font-space-mono), ui-monospace, monospace;
+  font-family: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
   font-size: 0.6875rem;
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  background: transparent;
+  background: var(--elevated);
   color: var(--ink);
-  border: 1px solid var(--hairline);
+  border-radius: var(--radius-pill);
   padding: 0.95rem 1.6rem;
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
   transition:
-    border-color 0.35s var(--ease-reveal),
-    background 0.35s var(--ease-reveal);
+    background 0.35s var(--ease-reveal),
+    color 0.35s var(--ease-reveal);
 }
 
 .btn-ghost:hover {
-  border-color: var(--gold);
-  background: rgb(var(--gold-rgb) / 0.05);
+  background: rgb(var(--gold-rgb) / 0.12);
+  color: var(--gold);
 }
 
 .chip {
-  font-family: var(--font-space-mono), ui-monospace, monospace;
+  font-family: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
   font-size: 0.5625rem;
+  font-weight: 600;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--ink-cool);
-  border: 1px solid var(--hairline);
-  background: color-mix(in srgb, var(--elevated) 80%, transparent);
-  padding: 0.4rem 0.6rem;
+  background: var(--elevated);
+  border-radius: var(--radius-pill);
+  padding: 0.4rem 0.75rem;
   white-space: nowrap;
 }
 
@@ -336,26 +270,7 @@ body {
 }
 
 .ledger-row:hover {
-  background: rgb(var(--gold-rgb) / 0.03);
-}
-
-/* Theme toggle: both icons render, CSS picks one. Stacked so the button
-   does not change size between themes. */
-.icon-light,
-.icon-dark {
-  grid-area: 1 / 1;
-}
-
-.icon-dark {
-  display: none;
-}
-
-[data-theme="light"] .icon-light {
-  display: none;
-}
-
-[data-theme="light"] .icon-dark {
-  display: block;
+  background: rgb(var(--gold-rgb) / 0.05);
 }
 
 /* ==========================================================================
@@ -441,7 +356,7 @@ body {
    parent wrapper is needed. Fixed hover angle, not mouse-tracked. */
 .tilt {
   transform-style: preserve-3d;
-  box-shadow: 0 4px 12px -6px rgb(2 4 8 / 0.4);
+  box-shadow: 0 4px 12px -6px rgb(0 0 0 / 0.5);
   transition:
     transform 0.4s var(--ease-reveal),
     box-shadow 0.4s var(--ease-reveal);
@@ -451,217 +366,51 @@ body {
   transform: perspective(900px) translateY(-4px) rotateX(2.5deg)
     rotateY(-2.5deg);
   box-shadow:
-    0 30px 50px -16px rgb(2 4 8 / 0.75),
-    0 10px 24px -10px rgb(2 4 8 / 0.5);
+    0 30px 50px -16px rgb(0 0 0 / 0.85),
+    0 10px 24px -10px rgb(0 0 0 / 0.6);
 }
 
 @media (prefers-reduced-motion: reduce) {
   .tilt:hover {
     transform: none;
     box-shadow:
-      0 30px 50px -16px rgb(2 4 8 / 0.75),
-      0 10px 24px -10px rgb(2 4 8 / 0.5);
+      0 30px 50px -16px rgb(0 0 0 / 0.85),
+      0 10px 24px -10px rgb(0 0 0 / 0.6);
   }
 }
 
 /* ==========================================================================
-   Case study covers — deterministic, per-slug background treatments.
-   Built only from the canvas/elevated/overlay/gold tokens above.
+   Case-study cover photos — a fixed-alpha wash over a real photograph.
+   Simplified to one treatment now that there is only one (always-dark)
+   theme to support — no theme-adaptive color-mix needed.
    ========================================================================== */
 
-.cover-0 {
-  background-image:
-    radial-gradient(
-      ellipse at 12% 8%,
-      rgb(var(--gold-rgb) / 0.09),
-      transparent 55%
-    ),
-    linear-gradient(var(--elevated), var(--elevated));
-}
-
-.cover-1 {
-  background-image: linear-gradient(
-    135deg,
-    var(--overlay) 0%,
-    var(--elevated) 60%,
-    var(--canvas) 100%
-  );
-}
-
-.cover-2 {
-  background-image: repeating-linear-gradient(
-    45deg,
-    var(--elevated),
-    var(--elevated) 14px,
-    var(--overlay) 14px,
-    var(--overlay) 28px
-  );
-}
-
-.cover-3 {
-  background-image:
-    radial-gradient(
-      circle at 85% 85%,
-      rgb(var(--gold-rgb) / 0.1),
-      transparent 50%
-    ),
-    linear-gradient(var(--overlay), var(--overlay));
-}
-
-.cover-4 {
-  background-image:
-    linear-gradient(90deg, rgb(var(--gold-rgb) / 0.07), transparent 35%),
-    linear-gradient(to bottom, var(--overlay) 0%, var(--canvas) 100%);
-}
-
-/* ==========================================================================
-   Case-study cover banners — bolder standalone treatments for the
-   case-study page's landscape header banner. Same per-slug index as
-   .cover-0..cover-4 above (see coverBannerClassName in src/lib/cover.ts),
-   but layered richer since this reads as the page's own graphic rather
-   than a faint wash sitting behind text.
-   ========================================================================== */
-
-.cover-banner-0 {
-  background-image:
-    repeating-linear-gradient(
-      0deg,
-      color-mix(in srgb, var(--hairline-strong) 55%, transparent) 0px,
-      color-mix(in srgb, var(--hairline-strong) 55%, transparent) 1px,
-      transparent 1px,
-      transparent 34px
-    ),
-    radial-gradient(
-      ellipse at 12% 12%,
-      rgb(var(--gold-rgb) / 0.28),
-      transparent 55%
-    ),
-    linear-gradient(135deg, var(--overlay) 0%, var(--elevated) 75%);
-}
-
-.cover-banner-1 {
-  background-image:
-    repeating-linear-gradient(
-      90deg,
-      color-mix(in srgb, var(--hairline-strong) 55%, transparent) 0px,
-      color-mix(in srgb, var(--hairline-strong) 55%, transparent) 1px,
-      transparent 1px,
-      transparent 34px
-    ),
-    radial-gradient(
-      circle at 88% 20%,
-      rgb(var(--gold-rgb) / 0.24),
-      transparent 50%
-    ),
-    linear-gradient(
-      160deg,
-      var(--canvas) 0%,
-      var(--overlay) 55%,
-      var(--elevated) 100%
-    );
-}
-
-.cover-banner-2 {
-  background-image:
-    repeating-linear-gradient(
-      45deg,
-      var(--overlay),
-      var(--overlay) 18px,
-      var(--elevated) 18px,
-      var(--elevated) 36px
-    ),
-    radial-gradient(
-      ellipse at 82% 88%,
-      rgb(var(--gold-rgb) / 0.22),
-      transparent 50%
-    ),
-    linear-gradient(var(--canvas), var(--canvas));
-}
-
-.cover-banner-3 {
-  background-image:
-    repeating-linear-gradient(
-      0deg,
-      color-mix(in srgb, var(--hairline-strong) 45%, transparent) 0px,
-      color-mix(in srgb, var(--hairline-strong) 45%, transparent) 1px,
-      transparent 1px,
-      transparent 34px
-    ),
-    repeating-linear-gradient(
-      90deg,
-      color-mix(in srgb, var(--hairline-strong) 45%, transparent) 0px,
-      color-mix(in srgb, var(--hairline-strong) 45%, transparent) 1px,
-      transparent 1px,
-      transparent 34px
-    ),
-    radial-gradient(
-      circle at 18% 85%,
-      rgb(var(--gold-rgb) / 0.26),
-      transparent 50%
-    ),
-    linear-gradient(var(--overlay), var(--overlay));
-}
-
-.cover-banner-4 {
-  background-image:
-    linear-gradient(90deg, rgb(var(--gold-rgb) / 0.22), transparent 45%),
-    repeating-linear-gradient(
-      0deg,
-      color-mix(in srgb, var(--hairline-strong) 55%, transparent) 0px,
-      color-mix(in srgb, var(--hairline-strong) 55%, transparent) 1px,
-      transparent 1px,
-      transparent 34px
-    ),
-    linear-gradient(to bottom, var(--overlay) 0%, var(--canvas) 100%);
-}
-
-/*
- * Duotone wash for the case-study photo banner (see coverImagePath in
- * src/lib/cover.ts). Uses fixed navy rgba values (not var(--canvas)/
- * var(--overlay), which swing near-black in dark theme and near-white in
- * light theme) so the wash stays a consistent translucent tint over the
- * photo in both themes instead of crushing it to black or barely tinting
- * it. The gold glow blends via soft-light so it adds warmth without
- * darkening the image further.
- */
+/* Duotone wash for the case-study page's photo banner. */
 .cover-photo-overlay {
   background-image:
     radial-gradient(
       ellipse at 14% 18%,
-      rgb(var(--gold-rgb) / 0.35),
+      rgb(var(--gold-rgb) / 0.22),
       transparent 55%
     ),
     linear-gradient(
       135deg,
-      rgba(6, 9, 19, 0.45) 0%,
-      rgba(17, 25, 44, 0.3) 55%,
-      rgba(6, 9, 19, 0.4) 100%
+      rgba(0, 0, 0, 0.55) 0%,
+      rgba(0, 0, 0, 0.3) 55%,
+      rgba(0, 0, 0, 0.5) 100%
     );
-  background-blend-mode: soft-light, normal;
 }
 
-/*
- * Wash for WorkCard's cover photo. Unlike .cover-photo-overlay above (pure
- * decoration on the case-study banner, so a fixed navy tint is fine), this
- * card has title/kicker/summary/stack text sitting directly on the photo,
- * and that text's color flips with --ink: near-white in dark theme,
- * near-black in light theme. A fixed dark tint would crush contrast for the
- * near-black text light theme gets, so this wash tracks --canvas instead
- * (same adaptive trick as the plain .cover-0..4 washes) and sits closer to
- * opaque so the photo reads as texture behind the text rather than
- * competing with it.
- */
+/* Wash for WorkCard's cover photo: sits closer to opaque so the photo reads
+   as texture behind the title/kicker/summary/stack text, not competing with it. */
 .cover-card-overlay {
   background-image:
     radial-gradient(
       ellipse at 15% 10%,
-      rgb(var(--gold-rgb) / 0.14),
+      rgb(var(--gold-rgb) / 0.16),
       transparent 50%
     ),
-    linear-gradient(
-      color-mix(in srgb, var(--canvas) 82%, transparent),
-      color-mix(in srgb, var(--canvas) 82%, transparent)
-    );
+    linear-gradient(rgba(0, 0, 0, 0.82), rgba(0, 0, 0, 0.82));
 }
 
 /* Lenis */

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Manrope, Newsreader, Space_Mono } from "next/font/google";
+import { Bricolage_Grotesque } from "next/font/google";
 import { MotionConfig } from "framer-motion";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
@@ -10,25 +10,10 @@ import { SmoothScroll } from "@/components/ui/SmoothScroll";
 import { profile } from "@/content/profile";
 import "./globals.css";
 
-const manrope = Manrope({
-  variable: "--font-manrope",
+const bricolage = Bricolage_Grotesque({
+  variable: "--font-bricolage",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
-  display: "swap",
-});
-
-const newsreader = Newsreader({
-  variable: "--font-newsreader",
-  subsets: ["latin"],
-  weight: ["300", "400"],
-  style: ["normal", "italic"],
-  display: "swap",
-});
-
-const spaceMono = Space_Mono({
-  variable: "--font-space-mono",
-  subsets: ["latin"],
-  weight: ["400", "700"],
+  weight: ["400", "500", "600", "700", "800"],
   display: "swap",
 });
 
@@ -70,9 +55,6 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
-/** Applies the stored theme before first paint so there is no flash. */
-const THEME_SCRIPT = `(function(){try{var t=localStorage.getItem('theme');if(!t){t=window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','dark')}})()`;
-
 const PERSON_SCHEMA = {
   "@context": "https://schema.org",
   "@type": "Person",
@@ -104,10 +86,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${manrope.variable} ${newsreader.variable} ${spaceMono.variable} h-full antialiased`}
+      className={`${bricolage.variable} h-full antialiased`}
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(PERSON_SCHEMA) }}

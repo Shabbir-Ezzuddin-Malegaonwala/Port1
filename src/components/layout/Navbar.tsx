@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowUpRight, Menu, X } from "lucide-react";
-import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { profile } from "@/content/profile";
 import { cn } from "@/lib/utils";
 
@@ -12,6 +11,7 @@ const LINKS = [
   { href: "/work", label: "Work" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
+  { href: "/resume", label: "Resume" },
 ];
 
 const TAP_SCALE = { whileHover: { scale: 1.02 }, whileTap: { scale: 0.98 } };
@@ -79,10 +79,7 @@ export function Navbar() {
           <span className="text-gold transition-transform duration-300 group-hover:-translate-y-0.5">
             &#9670;
           </span>
-          <span
-            className="text-sm tracking-[0.18em] uppercase"
-            style={{ fontFamily: "var(--font-space-mono)" }}
-          >
+          <span className="text-sm tracking-[0.18em] uppercase">
             {profile.initials}
           </span>
         </Link>
@@ -97,7 +94,6 @@ export function Navbar() {
               {l.label}
             </Link>
           ))}
-          <ThemeToggle />
           <motion.a
             href={profile.ctaHref}
             className="btn-primary !px-5 !py-2.5"
@@ -109,7 +105,6 @@ export function Navbar() {
         </div>
 
         <div className="flex items-center gap-1 md:hidden">
-          <ThemeToggle />
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
