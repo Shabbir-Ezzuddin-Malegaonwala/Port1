@@ -50,7 +50,7 @@ export function ProofCard({
       type="button"
       aria-expanded={description ? expanded : undefined}
       onClick={() => description && setExpanded((v) => !v)}
-      className="proof-card block w-full bg-canvas px-6 py-8 text-left sm:px-7 sm:py-10"
+      className="proof-card block h-full w-full bg-canvas px-6 py-8 text-left sm:px-7 sm:py-10"
       data-expanded={expanded}
     >
       <span className="proof-fade">{icon}</span>
