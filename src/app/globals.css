@@ -379,6 +379,76 @@ body {
   }
 }
 
+/* Proof-strip hover-reveal: a .tilt variant that adds scale, and overflows
+   above neighbouring grid cells on hover/focus/tap without affecting their
+   layout, since a transform never participates in layout. Real hover is
+   scoped to hover-capable pointers; :focus-visible covers keyboard; the
+   [data-expanded] tap-toggle (set in ProofCard) covers touch, which has no
+   hover. The opacity crossfades below stay active under reduced motion —
+   only this decorative transform is skipped — per the global
+   prefers-reduced-motion rule above that collapses their transition to ~0s. */
+.proof-card {
+  position: relative;
+  z-index: 1;
+  transform-origin: center;
+  transition: transform 0.35s var(--ease-reveal);
+}
+
+.proof-card:focus-visible,
+.proof-card[data-expanded="true"] {
+  z-index: 20;
+  transform: perspective(900px) scale(1.07) rotateX(2deg) rotateY(-2deg);
+}
+
+@media (hover: hover) {
+  .proof-card:hover {
+    z-index: 20;
+    transform: perspective(900px) scale(1.07) rotateX(2deg) rotateY(-2deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .proof-card:hover,
+  .proof-card:focus-visible,
+  .proof-card[data-expanded="true"] {
+    transform: none;
+  }
+}
+
+.proof-fade {
+  transition: opacity 0.3s var(--ease-reveal);
+}
+
+.proof-card:focus-visible .proof-fade,
+.proof-card[data-expanded="true"] .proof-fade {
+  opacity: 0;
+}
+
+@media (hover: hover) {
+  .proof-card:hover .proof-fade {
+    opacity: 0;
+  }
+}
+
+.proof-description {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s var(--ease-reveal);
+}
+
+.proof-card:focus-visible .proof-description,
+.proof-card[data-expanded="true"] .proof-description {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+@media (hover: hover) {
+  .proof-card:hover .proof-description {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
 /* ==========================================================================
    Case-study cover photos — a fixed-alpha wash over a real photograph.
    Simplified to one treatment now that there is only one (always-dark)

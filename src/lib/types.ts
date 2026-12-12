@@ -2,6 +2,7 @@ export type Metric = {
   value: string;
   label: string;
   note?: string;
+  description?: string;
 };
 
 export type ArchitectureLayer = {

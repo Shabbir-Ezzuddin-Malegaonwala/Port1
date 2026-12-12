@@ -1,5 +1,5 @@
 import { Reveal } from "@/components/ui/Reveal";
-import { AnimatedMetric } from "@/components/ui/AnimatedMetric";
+import { ProofCard } from "@/components/ui/ProofCard";
 import { proofMetrics } from "@/content/profile";
 import { PROOF_ICONS } from "@/components/ui/ProofIcons";
 
@@ -31,33 +31,31 @@ export function ProofStrip() {
         </Reveal>
       </div>
 
-      <div className="mx-auto mt-8 grid max-w-6xl grid-cols-1 gap-px bg-hairline sm:grid-cols-2 lg:grid-cols-4">
-        {proofMetrics.map((m, i) => {
-          const Icon = PROOF_ICONS[i % PROOF_ICONS.length];
-          const match = COUNT_UP.exec(m.value);
-          const valueClassName =
-            "tabular mt-4 text-[clamp(1.6rem,3vw,2.1rem)] leading-none text-gold";
-          return (
-            <Reveal
-              key={m.label}
-              delay={0.1 + i * 0.06}
-              className="bg-canvas px-6 py-8 sm:px-7 sm:py-10"
-            >
-              <Icon className="size-4 text-gold/70" aria-hidden />
-              {match ? (
-                <AnimatedMetric
-                  target={Number(match[1])}
-                  suffix={match[2]}
-                  className={valueClassName}
+      {/* The expanded description overflows below its card (see ProofCard) —
+          this buffer gives it room to do that without visually breaching
+          the section's own bottom border on the last row. */}
+      <div className="mx-auto max-w-6xl pb-24 sm:pb-28 lg:pb-32">
+        <div className="mt-8 grid grid-cols-1 gap-px bg-hairline sm:grid-cols-2 lg:grid-cols-4">
+          {proofMetrics.map((m, i) => {
+            const Icon = PROOF_ICONS[i % PROOF_ICONS.length];
+            const match = COUNT_UP.exec(m.value);
+            const countUp = match
+              ? { target: Number(match[1]), suffix: match[2] }
+              : null;
+            return (
+              <Reveal key={m.label} delay={0.1 + i * 0.06}>
+                <ProofCard
+                  icon={<Icon className="size-4 text-gold/70" aria-hidden />}
+                  value={m.value}
+                  countUp={countUp}
+                  label={m.label}
+                  note={m.note}
+                  description={m.description}
                 />
-              ) : (
-                <p className={valueClassName}>{m.value}</p>
-              )}
-              <p className="mt-3 text-sm leading-snug text-ink/85">{m.label}</p>
-              {m.note && <p className="hud mt-2">{m.note}</p>}
-            </Reveal>
-          );
-        })}
+              </Reveal>
+            );
+          })}
+        </div>
       </div>
     </section>
   );

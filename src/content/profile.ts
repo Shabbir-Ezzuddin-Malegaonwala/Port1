@@ -49,21 +49,29 @@ export const proofMetrics: Metric[] = [
     value: "67%",
     label: "Lower AI operating cost",
     note: "proven on live production traffic",
+    description:
+      "An enterprise AI platform's model and token spend, traced to the exact prompt and call path creating it, then cut by removing the calls adding no value to the user and picking the right model for each job.",
   },
   {
     value: "Zero",
     label: "Users disrupted by a platform-wide AI upgrade",
     note: "four experiences, one seamless switch",
+    description:
+      "Four live AI products were each running their own real-time delivery system. All four were moved onto one shared, more reliable pipeline underneath them, and not a single user noticed the switch.",
   },
   {
     value: "6 → 1",
     label: "Marketplaces unified into one intelligence engine",
     note: "every recommendation explained",
+    description:
+      "Six real-estate marketplaces, each with their own inconsistent listings, merged into one clean market view, so every price recommendation traces straight back to the real listings behind it.",
   },
   {
     value: "100+",
     label: "Production-ready AI capabilities",
     note: "built, proven and reused",
+    description:
+      "A reusable library covering the hard parts of an AI platform — agent orchestration, cost control, security, data — each piece ready to drop into a new build without starting over.",
   },
 ];
 
