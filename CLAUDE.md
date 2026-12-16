@@ -56,7 +56,7 @@ scrolling moves the camera between them.
 
 - `studio/createStudio.ts` is the scene. `STATIONS` lists the stops; the sections'
   `data-station` order must match it.
-- `studio/Station.tsx` wraps each section: copy in the left column from 900px, and below a
+- `studio/Station.tsx` wraps each section: copy in the left column from 1024px, and below a
   54svh window onto the scene on phones.
 - `studio/scrollMap.ts` is the pure scroll → `{ station, capability, project }` mapping, fed by
   `data-station`, `data-capability` and `data-project`.
@@ -124,8 +124,8 @@ not published", "assessment").
   **literal hex**. Using `var(--canvas)` there can resolve empty and the page goes transparent.
 - **Never give `body` or a page wrapper an opaque background.** The scene and Aurora are fixed
   at `-z-10`, between `html` and the content; an opaque `body` hides both.
-- **Do not mix `sm:`/`md:` with `min-[900px]:` for the same property.** Tailwind sorts rem
-  breakpoints after px ones, so `sm:px-10` beats `min-[900px]:p-0`. Use `sm:max-[900px]:`.
+- **Do not mix `sm:`/`md:` with `min-[1024px]:` for the same property.** Tailwind sorts rem
+  breakpoints after px ones, so `sm:px-10` beats `min-[1024px]:p-0`. Use `sm:max-[1024px]:`.
 - **New Tailwind classes need a dev-server restart.** Turbopack's dev cache does not always
   regenerate CSS on hot reload — a novel class can silently not apply.
 - **`lucide-react` has no brand glyphs.** GitHub and LinkedIn are inline SVG in
