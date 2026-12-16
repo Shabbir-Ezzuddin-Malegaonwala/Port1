@@ -5,6 +5,7 @@ import { EffectComposer } from "three/examples/jsm/postprocessing/EffectComposer
 import { RenderPass } from "three/examples/jsm/postprocessing/RenderPass.js";
 import { UnrealBloomPass } from "three/examples/jsm/postprocessing/UnrealBloomPass.js";
 import { OutputPass } from "three/examples/jsm/postprocessing/OutputPass.js";
+import { createAgents } from "./agents";
 import { createCharacter, type Pose } from "./character";
 import { LOGOS } from "./logos";
 import { COMPACT_WIDTH } from "./scrollMap";
@@ -580,7 +581,7 @@ export function createStudio(o: StudioOptions) {
   });
 
   // ---------------------------------------------------------------- the line
-  // One track of light joins every station; agents carry the work along it.
+  // One track of light joins every station; the team walks along it.
   const TRACK_Z = 0.3;
   /** Further back, where the closer wall shots still see an agent head to foot. */
   const AGENT_BACK_Z = -0.85;
@@ -596,38 +597,10 @@ export function createStudio(o: StudioOptions) {
     ),
   );
 
-  const makeAgent = (tone: number) => {
-    const g = new THREE.Group();
-    const shell = std(0xc4beb2, 0.4);
-    const bodyM = mesh(new THREE.CapsuleGeometry(0.115, 0.09, 10, 28), shell);
-    add(bodyM, 0, 0.23, 0, g);
-    const headG = new THREE.Group();
-    add(headG, 0, 0.46, 0, g);
-    const h = rbox(0.25, 0.19, 0.2, 0.075, shell);
-    headG.add(h);
-    add(rbox(0.2, 0.125, 0.03, 0.014, std(0x0d0f16, 0.15)), 0, 0, 0.09, headG);
-    const eyes = [-1, 1].map((s) =>
-      add(new THREE.Mesh(new THREE.CapsuleGeometry(0.011, 0.018, 4, 10), glowMat(tone, 1.9)), s * 0.043, 0.004, 0.108, headG),
-    );
-    add(mesh(new THREE.CylinderGeometry(0.004, 0.004, 0.07, 6), metal), 0, 0.125, 0, headG);
-    add(new THREE.Mesh(new THREE.SphereGeometry(0.014, 12, 10), glowMat(tone, 2)), 0, 0.165, 0, headG);
-    const band = new THREE.Mesh(new THREE.TorusGeometry(0.117, 0.006, 8, 36), glowMat(tone, 1.3));
-    band.rotation.x = Math.PI / 2;
-    add(band, 0, 0.2, 0, g);
-    [-1, 1].forEach((s) => {
-      const arm = mesh(new THREE.CapsuleGeometry(0.022, 0.1, 6, 12), shell);
-      add(arm, s * 0.125, 0.27, 0.075, g);
-      arm.rotation.x = -1.25;
-    });
-    const parcel = new THREE.Group();
-    add(parcel, 0, 0.29, 0.2, g);
-    parcel.add(rbox(0.19, 0.13, 0.15, 0.015, std(0xc49a5c, 0.8)));
-    add(rbox(0.035, 0.133, 0.153, 0.005, std(tone, 0.6)), 0, 0, 0, parcel);
-    add(halo(0.55, tone, 0.2), 0, 0.03, 0, g);
-    scene.add(g);
-    return { g, headG, eyes };
-  };
-  const agents = [0xffcf7d, 0x8fc0ff, 0x86e3b1].map(makeAgent);
+  const agents = createAgents({ glowMat, halo, fontFamily: o.fontFamily });
+  agents.forEach((a) => scene.add(a.root));
+  /** Places on the track. Six workers share them, taking turns. */
+  const AGENT_SLOTS = 3;
 
   // Dust in the light.
   const dustN = light ? 160 : 420;
@@ -748,6 +721,10 @@ export function createStudio(o: StudioOptions) {
     camera.updateProjectionMatrix();
     renderer.shadowMap.needsUpdate = true;
 
+    // Name plates grow on phones, where the scene itself is small.
+    const tag = compact() ? 0.17 : 0.125;
+    agents.forEach(({ label }) => label.scale.set(tag * label.userData.aspect, tag, 1));
+
     // Narrow windows tighten the rings, so a tile never reaches the copy column.
     const halfWidth =
       Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.aspect * (STACK_CAMERA_Z - PLINTH_Z);
@@ -858,23 +835,29 @@ export function createStudio(o: StudioOptions) {
     const span = compact() ? 7.5 : 5.4;
     const patrolX = tgt.x - (compact() ? span / 2 : 1.0);
     const setBack = compact() ? 0 : smooth(clamp((tgt.x - 3) / 3));
-    agents.forEach(({ g, headG, eyes }, i) => {
-      const raw = time * 0.42 + i * (span / 3);
-      const u = ((raw % span) + span) % span;
+    agents.forEach((a) => (a.root.visible = false));
+    for (let i = 0; i < AGENT_SLOTS; i++) {
+      const raw = time * 0.42 + (i + 0.5) * (span / AGENT_SLOTS);
+      const lap = Math.floor(raw / span);
+      const u = raw - lap * span;
+      // Whoever walks off the end is replaced by the next of the six.
+      const { root, head, eyes, animate } =
+        agents[(lap * AGENT_SLOTS + AGENT_SLOTS - 1 - i) % agents.length];
       const x = clamp(patrolX + u, trackX0 + 0.2, trackX1 - 0.2);
       const edge = Math.min(u, span - u);
       // The plinth fills x 28.5..31.5, so agents swing round the front of it.
       const clearOfPlinth = smooth(clamp(Math.abs(x - STACK_X) - 1.5));
       const z = lerp(TRACK_Z, AGENT_BACK_Z, setBack * clearOfPlinth);
-      g.position.set(x, 0.02 + Math.abs(Math.sin(time * 3 + i)) * 0.012, z);
-      g.scale.setScalar(clamp(edge * 2.5) * 1.05 + 0.0001);
+      root.visible = true;
+      root.position.set(x, 0.02 + Math.abs(Math.sin(time * 3 + i)) * 0.012, z);
+      root.scale.setScalar(clamp(edge * 2.5) * 1.05 + 0.0001);
+      root.rotation.y = 0.95;
+      root.rotation.z = Math.sin(time * 3 + i) * 0.02;
       const glance = Math.sin(time * 0.7 + i * 2) > 0.45 ? 1 : 0;
-      g.rotation.y = 1.15;
-      headG.rotation.y += ((glance ? -0.85 : 0) - headG.rotation.y) * follow(5);
-      g.rotation.z = Math.sin(time * 3 + i) * 0.02;
-      const blink = (time + i * 0.8) % 3.4 < 0.11 ? 0.12 : 1;
-      eyes.forEach((e) => (e.scale.y = blink));
-    });
+      head.rotation.y += ((glance ? -0.75 : 0) - head.rotation.y) * follow(5);
+      eyes.scale.y = (time + i * 0.8) % 3.4 < 0.11 ? 0.12 : 1;
+      animate?.(time);
+    }
 
     // ---- two rings of keycaps circle him in opposite directions, one at his
     // thighs and one above his topi, so no tile ever crosses his face or chest
