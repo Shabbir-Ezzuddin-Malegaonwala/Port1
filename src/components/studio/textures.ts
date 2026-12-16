@@ -194,36 +194,34 @@ export const nearCity = () => {
   });
 };
 
-/** The gold-on-ivory topi weave. */
+/** Woven gold motifs in a white lattice over a gold rim, as on his own topi. */
 export const topiTexture = () => {
-  const t = canvasTexture(1024, 256, (c, w, h) => {
-    c.fillStyle = "#f4ecd9";
+  const t = canvasTexture(2048, 512, (c, w, h) => {
+    c.fillStyle = "#f6f1e6";
     c.fillRect(0, 0, w, h);
-    for (let row = 0; row < 6; row++)
-      for (let i = 0; i < 26; i++) {
-        const x = i * (w / 26) + (row % 2 ? w / 52 : 0);
-        const y = 22 + row * 34;
-        c.save();
-        c.translate(x, y);
-        c.rotate(0.35);
-        c.fillStyle = "#bd8c33";
-        c.beginPath();
-        c.ellipse(0, 0, 7.5, 13, 0, 0, 7);
-        c.fill();
-        c.fillStyle = "#f4ecd9";
-        c.beginPath();
-        c.ellipse(0, 2, 2.8, 5.5, 0, 0, 7);
-        c.fill();
-        c.restore();
+    const stitch = 8;
+    const cols = 32;
+    const rows = 9;
+    const motif = [2, 4, 5, 5, 4, 5, 5, 4, 2];
+    for (let row = 0; row < rows; row++)
+      for (let i = 0; i < cols; i++) {
+        const x = (i + (row % 2) / 2) * (w / cols);
+        const y = 8 + row * 50;
+        motif.forEach((n, k) => {
+          for (let q = 0; q < n; q++) {
+            c.fillStyle = (q + k) % 2 ? "#c98f2c" : "#b87d20";
+            c.fillRect(x + (q - n / 2 + (k - 4) * 0.22) * stitch, y + k * 5.4, stitch - 1.2, 4.6);
+          }
+        });
       }
-    c.fillStyle = "#c39338";
-    c.fillRect(0, h - 26, w, 26);
-    c.fillStyle = "#e9c877";
-    for (let i = 0; i < 70; i++) {
-      c.beginPath();
-      c.arc(i * (w / 70) + 6, h - 13, 4.4, 0, 7);
-      c.fill();
-    }
+    c.fillStyle = "rgba(120, 96, 60, 0.10)";
+    for (let y = 0; y < h; y += 5.4) c.fillRect(0, y, w, 1.2);
+    c.fillStyle = "#c8902f";
+    c.fillRect(0, h - 44, w, 44);
+    c.fillStyle = "#fbf6ea";
+    c.fillRect(0, h - 30, w, 9);
+    c.fillStyle = "#1b1510";
+    for (let i = 0; i < 64; i++) c.fillRect(i * (w / 64), h - 16, 13, 10);
   });
   t.wrapS = THREE.RepeatWrapping;
   return t;

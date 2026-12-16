@@ -701,7 +701,9 @@ export function createStudio(o: StudioOptions) {
   scene.add(dust);
 
   // ---------------------------------------------------------------- cast
-  const him = createCharacter();
+  const him = createCharacter(() => {
+    if (o.reduced && !disposed) update(0, true);
+  });
   scene.add(him.root);
   const pose: Pose = { sit: 1, type: 1, point: 0, wave: 0, walk: 0, headYaw: 0, headPitch: 0 };
   const place = { x: 0, z: -1.24, yaw: 0 };
@@ -1176,6 +1178,7 @@ export function createStudio(o: StudioOptions) {
         const m = obj as THREE.Mesh;
         m.geometry?.dispose();
         if (obj instanceof THREE.InstancedMesh) obj.dispose();
+        if (obj instanceof THREE.SkinnedMesh) obj.skeleton.dispose();
         const mats = Array.isArray(m.material) ? m.material : m.material ? [m.material] : [];
         mats.forEach((mat) => {
           (mat as THREE.MeshStandardMaterial).map?.dispose();
