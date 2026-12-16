@@ -16,16 +16,17 @@ visitors to start a project by email instead.
 |---|---|
 | Framework | Next.js 16 (App Router) + React 19 + TypeScript |
 | Styling | Tailwind CSS v4, tokens in `src/app/globals.css` |
-| Motion | CSS transitions + IntersectionObserver · Lenis for inertia scroll |
-| Fonts | Newsreader · Manrope · Space Mono, self-hosted via `next/font` |
+| 3D | Three.js, one fixed scene on the home page, loaded lazily |
+| Motion | Framer Motion · Lenis for inertia scroll |
+| Fonts | Manrope · Instrument Serif (accent phrases), self-hosted via `next/font` |
 | Icons | lucide-react, plus inline brand SVGs |
 | Hosting | Vercel |
 
-No CMS, no database, no analytics SDK, no animation library. Every route is static.
+No CMS, no database, no analytics SDK. Every route is static.
 
-The design system ("Cinematic Night") was generated in **Google Stitch** and transcribed into
-`globals.css`. See `CLAUDE.md` for the rules that keep it intact, and `BUILD-PLAN.md` for how
-the whole thing was specified.
+The design is a "night studio": one fixed 3D scene behind the home page, with each section a
+station the camera travels to. Tokens live in `globals.css`. See `CLAUDE.md` for the rules that
+keep it intact, and `BUILD-PLAN.md` for how the whole thing was specified.
 
 ---
 
@@ -70,7 +71,9 @@ All facts are typed TypeScript — no JSX, no CMS:
 | `src/content/career.ts` | experience, education, stack, certifications, languages |
 
 Adding a case study is one entry in `work.ts`. The route, the index page card, the sitemap and
-the metadata all follow from it.
+the metadata all follow from it. Featured studies also appear on the studio's wall screen; to
+give one its own illustration, add a draw function to `VIEWS` in
+`src/components/studio/screens.ts`, keyed by slug.
 
 ---
 
@@ -81,6 +84,7 @@ src/
 ├─ app/                 routes, sitemap, robots, OG image
 ├─ components/
 │  ├─ sections/         home page sections
+│  ├─ studio/           3D scene, stations, scroll mapping
 │  ├─ work/             case-study pieces
 │  ├─ layout/           navbar, footer, section header
 │  └─ ui/               reusable primitives
@@ -98,7 +102,7 @@ npm run lint
 npm run build
 ```
 
-Verified at 390px, 768px and 1440px in both light and dark themes: no horizontal overflow,
+Verify at 390px, 768px and 1440px: no horizontal overflow,
 one `h1` per route, alt text on every image, an accessible name on every link, visible focus
 rings, and `prefers-reduced-motion` honoured throughout.
 

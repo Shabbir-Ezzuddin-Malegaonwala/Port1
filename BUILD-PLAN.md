@@ -54,6 +54,12 @@ engineer explaining a diff: what it does, who it serves, and the difference it m
 
 ## 4. Visual direction
 
+> **Current direction (2026-12): "night studio".** The home page is one fixed Three.js scene, a
+> studio after dark, and each section is a station the camera travels to. Blue-black canvas,
+> ivory ink, lamplight gold, Manrope with Instrument Serif italic accents. `CLAUDE.md` holds the
+> rules, including how to add a project screen in `screens.ts`. The rest of this section is the
+> original brief, kept for context.
+
 **The feeling, stated by the client:** futuristic, premium, cinematic — advanced AI
 technology.
 
@@ -100,10 +106,10 @@ shapes — is extracted from Stitch and becomes the authority for the build.
 
 | # | Section | Job |
 |---|---|---|
-| 01 | **Hero** | Name, positioning line, portrait, status pill, two CTAs |
-| 02 | **Proof strip** | Five hard numbers, monospace, no commentary |
+| 01 | **Hero** | Positioning line, status pill, two CTAs, beside the 3D figure at his desk |
+| 02 | **Proof strip** | Four hard numbers, each with an explanation on hover, tap or focus |
 | 03 | **Three pillars** | Agents · Automation · Full-stack AI |
-| 04 | **Selected work** | Six case-study cards, asymmetric grid |
+| 04 | **Selected work** | One step per featured case study, matched by the wall screen |
 | 05 | **Experience** | Rubikon Labs timeline, numbered achievements |
 | 06 | **Stack** | Grouped technologies — only ones with evidence |
 | 07 | **Recognition** | Certifications, hackathon, stage hosting |
@@ -149,7 +155,7 @@ Tableau as skills (no evidence), or any feature-branch work described as "in pro
 
 | Asset | Source | Use |
 |---|---|---|
-| **Hero portrait** | `MyPhotos\Official_Photo\PassCrop.jpg` | Studio-grade, 2639×1760, clear glasses so eye contact lands, navy suit. Backdrop already knocked out to transparency; crop 4:5 head-and-shoulders. |
+| **Hero portrait** (retired, the 3D figure replaces it) | `MyPhotos\Official_Photo\PassCrop.jpg` | Studio-grade, 2639×1760, clear glasses so eye contact lands, navy suit. Backdrop already knocked out to transparency; crop 4:5 head-and-shoulders. |
 | **About portrait** | `MyPhotos\SEMHeroCrop.jpeg` | Warm, candid, outdoors. Personality, not authority. |
 | **Speaking photo** | `MyPhotos\Cropped Img.jpeg` | At a podium — evidences the stage-hosting line. Low-res, capped at 160px. |
 
@@ -164,7 +170,8 @@ links, exact prompts and target dimensions, for the client to run manually.
 |---|---|
 | **Next.js 16 App Router + TypeScript** | Vercel's native target: import the repo, zero config, `git push` deploys. Per-case-study routes give real SEO. |
 | **Tailwind CSS v4** | Token-first via `@theme`; the Stitch design system maps directly onto CSS variables. |
-| **Framer Motion** | Full motion rebuild (2026-12), replacing the original CSS + IntersectionObserver approach: scroll reveals, staggered entrances, scroll-linked parallax, count-up metrics and route cross-fades. A client-only `MotionConfig(reducedMotion="user")` at the root plus explicit `useReducedMotion()` checks in individual components honour `prefers-reduced-motion`; a `<noscript>` CSS override (`.motion-reveal`) covers JS being off, since Framer Motion sets its hidden initial state via inline style even during SSR. |
+| **Framer Motion** | Full motion rebuild (2026-12), replacing the original CSS + IntersectionObserver approach: scroll reveals, staggered entrances, count-up metrics and route cross-fades. A client-only `MotionConfig(reducedMotion="user")` at the root plus explicit `useReducedMotion()` checks in individual components honour `prefers-reduced-motion`; a `<noscript>` CSS override (`.motion-reveal`) covers JS being off, since Framer Motion sets its hidden initial state via inline style even during SSR. |
+| **Three.js** | The home page studio scene. Plain `three`, loaded lazily after hydration so it stays out of the initial bundle. |
 | **Lenis** | Inertia scroll, ~3KB — the one thing that makes a site *feel* expensive. |
 | **next/font** | Self-hosted, no CDN request, no layout shift. |
 | **Typed content in `src/content/`** | Facts version-controlled and type-checked; zero runtime cost. |

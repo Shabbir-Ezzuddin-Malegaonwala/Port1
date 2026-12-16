@@ -3,11 +3,10 @@
 You are a senior UI designer and front-end developer working on **SEM Corp.**, the personal
 portfolio of Shabbir Malegaonwala, AI Engineer.
 
-**Preserve the imported design language.** The visual system is matched to bamboo-card.com
-("Bamboo") and is transcribed in `src/app/globals.css`. That file is the authority. Do not
-introduce colours, fonts, radii or shadows that are not already tokens there. This replaced an
-earlier "Cinematic Night" system (midnight navy, gold-as-precious-metal, zero radius, Newsreader
-serif) in a full, deliberate swap — do not resurrect pieces of it.
+**Preserve the "night studio" design language.** The tokens live in `src/app/globals.css`, and
+that file is the authority. Do not introduce colours, fonts, radii or shadows that are not
+already tokens there. It replaced two earlier systems ("Cinematic Night", then the neon-lime
+"Bamboo"); do not resurrect pieces of either.
 
 ---
 
@@ -15,24 +14,24 @@ serif) in a full, deliberate swap — do not resurrect pieces of it.
 
 | | |
 |---|---|
-| Canvas | `--canvas #000000` · elevated `--elevated #121212` · overlay `--overlay #1a1a1a` |
-| Hairlines | `--hairline rgba(255,255,255,.1)` — for true structural separators only |
-| Text | `--ink #ffffff` · `--muted rgba(255,255,255,.6)` for secondary |
-| Accent | `--gold #84f718` (neon lime), bright `#a6fb52`. One accent, used boldly |
-| Font | **Bricolage Grotesque** everywhere — headlines, nav, body, labels, numerals |
-| Display | Bricolage Grotesque, weight 700, via `.display` |
-| Accent phrase | Bricolage Grotesque bold lime, via `.accent` — one phrase per headline |
-| Labels | Bricolage Grotesque, uppercase, `0.24em` tracking, via `.hud` |
+| Canvas | `--canvas #0a0b10` · elevated `--elevated #14161e` · overlay `--overlay #1c1f29` |
+| Hairlines | `--hairline rgba(246,242,234,.12)` — for true structural separators only |
+| Text | `--ink #f6f2ea` · `--muted rgba(246,242,234,.68)` for secondary |
+| Accent | `--gold #e7bd6f`, bright `#f3d597`. One accent; text on it is always dark |
+| Font | **Manrope** everywhere — headlines, nav, body, labels, numerals |
+| Display | Manrope, weight 700, `-0.035em` tracking, via `.display` |
+| Accent phrase | Instrument Serif italic in gold, via `.accent` only — one phrase per headline |
+| Labels | Manrope, uppercase, `0.18em` tracking, via `.hud` |
 | Numerals | always `.tabular` |
-| Radius | `--radius-pill 999px` (buttons/nav/chips) · `--radius-card 28px` (cards/panels) |
+| Radius | `--radius-pill 999px` (buttons/nav/chips) · `--radius-card 20px` (cards/panels) |
 
 ### Non-negotiables
 
 1. **Rounded everywhere.** Pills for buttons/nav/chips, soft-large radius for cards. The
    opposite of the old zero-radius rule — there is no square panel or square button anymore.
-2. **One accent, no neon gradients.** The lime is used flat and boldly (fills, text), never as
-   a glowing gradient effect. No purple/cyan, no Tron grids, no synthwave.
-3. **One bold lime phrase per headline**, never two. It is the signature move and it stops
+2. **One accent, no neon.** The gold is used flat (fills, text), never as a glowing gradient
+   effect. No purple/cyan, no Tron grids, no synthwave.
+3. **One gold serif phrase per headline**, never two. It is the signature move and it stops
    working if it is everywhere.
 4. **Flat fills over hairlines.** Panels are a solid `--elevated` fill with a soft-large radius,
    not a hairline-bounded square. Hairlines remain for true structural dividers only (section
@@ -50,11 +49,33 @@ serif) in a full, deliberate swap — do not resurrect pieces of it.
 
 ---
 
+## The studio (home page)
+
+One fixed Three.js scene sits behind the home page. Each section is a **station**, and
+scrolling moves the camera between them.
+
+- `studio/createStudio.ts` is the scene. `STATIONS` lists the stops; the sections'
+  `data-station` order must match it.
+- `studio/Station.tsx` wraps each section: copy in the left column from 900px, and below a
+  54svh window onto the scene on phones.
+- `studio/scrollMap.ts` is the pure scroll → `{ station, capability, project }` mapping, fed by
+  `data-station`, `data-capability` and `data-project`.
+- `studio/StudioCanvas.tsx` mounts it from the **root layout**, because `PageTransition`
+  transforms its children and that breaks `position: fixed`. Three loads lazily; import only
+  types from `createStudio` anywhere else.
+
+**Adding a project screen:** a featured case study gets a generic results screen automatically.
+For its own illustration, write a draw function in `studio/screens.ts` and add it to `VIEWS`
+under the case study's slug. Take every word from the `ProjectScreen` passed in.
+
+---
+
 ## Architecture
 
 ```
 src/content/    all facts — profile, work, career. Typed, no JSX.
 src/components/sections/   home page composition
+src/components/studio/     the 3D scene, its stations and scroll mapping
 src/components/work/       case-study pieces
 src/components/layout/     navbar, footer, section header
 src/components/ui/         reusable primitives
@@ -65,9 +86,8 @@ Layers do not reach past each other. Adding a seventh case study is a `src/conte
 edit and nothing else.
 
 **Server components by default.** `"use client"` only on genuinely interactive leaves
-(StatusChip, CopyEmail, Navbar, Preloader, Reveal, SmoothScroll, Hero — the
-mount-triggered stagger and scroll-driven portrait parallax both need hooks — SelectedWork,
-WorkCard, which calls `motion.create()` at module scope for its tap micro-interaction, Footer
+(StatusChip, CopyEmail, Navbar, Preloader, Reveal, SmoothScroll, StudioCanvas, ProofCard, Hero
+for its mount-triggered stagger, WorkCard, which calls `motion.create()` at module scope for its tap micro-interaction, Footer
 and TapScale — both for their `whileHover`/`whileTap` CTAs).
 
 **`motion.*` JSX needs a client boundary too, not just hooks.** Accessing any `motion.div` /
@@ -102,6 +122,10 @@ not published", "assessment").
 
 - **Tailwind v4 token tree-shaking.** `html` background/colour in `globals.css` must stay
   **literal hex**. Using `var(--canvas)` there can resolve empty and the page goes transparent.
+- **Never give `body` or a page wrapper an opaque background.** The scene and Aurora are fixed
+  at `-z-10`, between `html` and the content; an opaque `body` hides both.
+- **Do not mix `sm:`/`md:` with `min-[900px]:` for the same property.** Tailwind sorts rem
+  breakpoints after px ones, so `sm:px-10` beats `min-[900px]:p-0`. Use `sm:max-[900px]:`.
 - **New Tailwind classes need a dev-server restart.** Turbopack's dev cache does not always
   regenerate CSS on hot reload — a novel class can silently not apply.
 - **`lucide-react` has no brand glyphs.** GitHub and LinkedIn are inline SVG in
