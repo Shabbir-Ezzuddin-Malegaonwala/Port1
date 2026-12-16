@@ -18,14 +18,8 @@ import {
   setScreenFont,
   type ProjectScreen,
 } from "./screens";
-import {
-  canvasTexture,
-  farCityTexture,
-  floorTexture,
-  glowTexture,
-  nearCityTexture,
-  skyTexture,
-} from "./textures";
+import { createSky } from "./sky";
+import { canvasTexture, floorTexture, glowTexture } from "./textures";
 
 /** Where the camera rests for each part of the page, in scroll order. */
 export const STATIONS = [
@@ -245,32 +239,8 @@ export function createStudio(o: StudioOptions) {
   add(ceiling, mid, 4.5, 2);
 
   // ---------------------------------------------------------------- window
-  const sky = new THREE.Mesh(
-    new THREE.PlaneGeometry(64, 11),
-    new THREE.MeshBasicMaterial({ map: skyTexture(), fog: false }),
-  );
-  add(sky, 0, 3.4, -13);
-  const far = new THREE.Mesh(
-    new THREE.PlaneGeometry(52, 5.6),
-    new THREE.MeshBasicMaterial({ map: farCityTexture(), transparent: true, fog: false }),
-  );
-  add(far, 0, 0.7, -11.5);
-  const near = new THREE.Mesh(
-    new THREE.PlaneGeometry(19, 7.1),
-    new THREE.MeshBasicMaterial({ map: nearCityTexture(), transparent: true, fog: false }),
-  );
-  add(near, 0.6, 1.7, -8.5);
-
-  const moon = new THREE.Group();
-  const disc = new THREE.Mesh(
-    new THREE.CircleGeometry(0.34, 40),
-    new THREE.MeshBasicMaterial({ color: 0xfff1d6, fog: false }),
-  );
-  const moonGlow = pool(4, 4, 0xffe9c4, 0.3);
-  moonGlow.material.fog = false;
-  moonGlow.position.z = -0.05;
-  moon.add(disc, moonGlow);
-  scene.add(moon);
+  const sky = createSky(pool);
+  scene.add(sky.root);
 
   const ww = WIN.x1 - WIN.x0;
   const wc = (WIN.x0 + WIN.x1) / 2;
@@ -296,7 +266,9 @@ export function createStudio(o: StudioOptions) {
     );
 
   // ---------------------------------------------------------------- lights
-  scene.add(new THREE.HemisphereLight(0x8fa5d8, 0x2a1c12, 0.6));
+  // Colours and strengths of hemi, key and rim follow the hour (see sky.ts).
+  const hemi = new THREE.HemisphereLight(0x8fa5d8, 0x2a1c12, 0.6);
+  scene.add(hemi);
   const key = new THREE.DirectionalLight(0xffe2ba, 1.65);
   key.castShadow = true;
   key.shadow.mapSize.set(light ? 1024 : 2048, light ? 1024 : 2048);
@@ -821,14 +793,8 @@ export function createStudio(o: StudioOptions) {
     dust.rotation.y = Math.sin(time * 0.05) * 0.08;
     dust.position.y = Math.sin(time * 0.18) * 0.12;
 
-    // Parallax between the two skyline layers.
-    near.position.x = 0.6 + camera.position.x * 0.12;
-    far.position.x = camera.position.x * 0.3;
-    sky.position.x = camera.position.x * 0.36;
-    // Wide: right of the nav pill and below it. Phones have no clear sky there.
-    if (compact()) moon.position.set(-1.6, 3.95, -12.8);
-    else moon.position.set(0.25, 3, -12.8);
-    moon.position.x += camera.position.x * 0.36;
+    sky.update(time, camera.position.x, compact());
+    sky.applyTo(hemi, key, rim);
 
     // ---- agents patrol the track around whatever is on screen, keeping to the
     // side clear of the copy on wide screens
@@ -845,7 +811,7 @@ export function createStudio(o: StudioOptions) {
         agents[(lap * AGENT_SLOTS + AGENT_SLOTS - 1 - i) % agents.length];
       const x = clamp(patrolX + u, trackX0 + 0.2, trackX1 - 0.2);
       const edge = Math.min(u, span - u);
-      // The plinth fills x 28.5..31.5, so agents swing round the front of it.
+      // Agents swing round the front of the plinth and its orbiting tiles.
       const clearOfPlinth = smooth(clamp(Math.abs(x - STACK_X) - 1.5));
       const z = lerp(TRACK_Z, AGENT_BACK_Z, setBack * clearOfPlinth);
       root.visible = true;
@@ -1043,6 +1009,7 @@ export function createStudio(o: StudioOptions) {
       scene.traverse((obj) => {
         const m = obj as THREE.Mesh;
         m.geometry?.dispose();
+        if (obj instanceof THREE.InstancedMesh) obj.dispose();
         const mats = Array.isArray(m.material) ? m.material : m.material ? [m.material] : [];
         mats.forEach((mat) => {
           (mat as THREE.MeshStandardMaterial).map?.dispose();

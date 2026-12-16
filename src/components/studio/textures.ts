@@ -22,25 +22,34 @@ export function canvasTexture(w: number, h: number, draw: Draw) {
   return tex;
 }
 
-export const skyTexture = () =>
-  canvasTexture(2048, 512, (c, w, h) => {
-    const g = c.createLinearGradient(0, 0, 0, h);
-    g.addColorStop(0, "#070b1c");
-    g.addColorStop(0.45, "#141c3f");
-    g.addColorStop(0.72, "#47365e");
-    g.addColorStop(0.9, "#b5694f");
-    g.addColorStop(1, "#e6a15c");
-    c.fillStyle = g;
-    c.fillRect(0, 0, w, h);
-    const r = seeded(7);
-    for (let i = 0; i < 420; i++) {
-      c.fillStyle = `rgba(255,255,255,${r() * 0.7})`;
-      c.fillRect(r() * w, r() * h * 0.45, 1, 1.3);
-    }
+type Ctx = CanvasRenderingContext2D;
+
+/**
+ * A skyline as two layers sharing one drawing pass: plain daylight masonry, which
+ * the scene tints by the hour, and everything that glows once the sun is down.
+ */
+function skyline(w: number, h: number, draw: (day: Ctx, night: Ctx) => void) {
+  let day!: Ctx;
+  const lights = canvasTexture(w, h, (night) => {
+    const cv = document.createElement("canvas");
+    cv.width = w;
+    cv.height = h;
+    day = cv.getContext("2d")!;
+    draw(day, night);
   });
+  const body = new THREE.CanvasTexture(day.canvas);
+  body.colorSpace = THREE.SRGBColorSpace;
+  body.anisotropy = 8;
+  return { body, lights };
+}
+
+const MASONRY = "#ffffff";
+/** Unlit glass and joints, so a daytime facade is not a blank slab. */
+const PANE = "rgba(24,32,58,.3)";
 
 function litWindows(
-  c: CanvasRenderingContext2D,
+  day: Ctx,
+  c: Ctx,
   x: number,
   y: number,
   w: number,
@@ -56,35 +65,39 @@ function litWindows(
             ? `rgba(255,206,133,${0.45 + r() * 0.5})`
             : `rgba(168,199,255,${0.4 + r() * 0.4})`;
         c.fillRect(xx, yy, 3, 4);
+        day.fillStyle = PANE;
+        day.fillRect(xx, yy, 3, 4);
       }
 }
 
 /** Distant haze layer: anonymous blocks. */
-export const farCityTexture = () =>
-  canvasTexture(4096, 512, (c, w, h) => {
+export const farCity = () => {
+  const [w, h] = [4096, 512];
+  return skyline(w, h, (day, night) => {
     const r = seeded(21);
     for (let x = 0; x < w; ) {
       const bw = 26 + r() * 54;
       const bh = 70 + r() * 150;
-      c.fillStyle = "#2a2748";
-      c.fillRect(x, h - bh, bw, bh);
-      litWindows(c, x, h - bh, bw, bh, r, 0.16);
+      day.fillStyle = MASONRY;
+      day.fillRect(x, h - bh, bw, bh);
+      litWindows(day, night, x, h - bh, bw, bh, r, 0.16);
       x += bw + r() * 12;
     }
   });
+};
 
-/** Near layer: the Dubai landmarks, drawn as silhouettes. */
-export const nearCityTexture = () =>
-  canvasTexture(2048, 768, (c, w, h) => {
+/** Near layer: the Dubai landmarks. */
+export const nearCity = () => {
+  const [w, h] = [2048, 768];
+  return skyline(w, h, (day, night) => {
     const r = seeded(99);
-    const body = "#0d1024";
 
     for (let x = 0; x < w; ) {
       const bw = 44 + r() * 64;
       const bh = 70 + r() * 170;
-      c.fillStyle = body;
-      c.fillRect(x, h - bh, bw, bh);
-      litWindows(c, x, h - bh, bw, bh, r, 0.3);
+      day.fillStyle = MASONRY;
+      day.fillRect(x, h - bh, bw, bh);
+      litWindows(day, night, x, h - bh, bw, bh, r, 0.3);
       x += bw + 4 + r() * 22;
     }
 
@@ -103,46 +116,51 @@ export const nearCityTexture = () =>
     ];
     tiers.forEach(([tw, th], i) => {
       const off = i % 2 ? 5 : -5;
-      c.fillStyle = body;
-      c.fillRect(bx - tw / 2 + off * (i < 7 ? 1 : 0), h - th, tw, th);
+      day.fillStyle = MASONRY;
+      day.fillRect(bx - tw / 2 + off * (i < 7 ? 1 : 0), h - th, tw, th);
     });
     tiers.slice(0, 7).forEach(([tw, th], i) => {
       const off = i % 2 ? 5 : -5;
       const next = tiers[i - 1]?.[1] ?? 0;
-      litWindows(c, bx - tw / 2 + off, h - th, tw, th - next, r, 0.6);
+      litWindows(day, night, bx - tw / 2 + off, h - th, tw, th - next, r, 0.6);
     });
-    c.fillStyle = "#ff6b5e";
-    c.beginPath();
-    c.arc(bx, h - 716, 4, 0, 7);
-    c.fill();
+    night.fillStyle = "#ff6b5e";
+    night.beginPath();
+    night.arc(bx, h - 716, 4, 0, 7);
+    night.fill();
 
     // Burj Al Arab: the sail.
     const sx = 1010;
-    c.fillStyle = body;
-    c.beginPath();
-    c.moveTo(sx, h);
-    c.lineTo(sx, h - 400);
-    c.quadraticCurveTo(sx + 165, h - 270, sx + 150, h);
-    c.fill();
-    c.strokeStyle = "rgba(255,221,164,.85)";
-    c.lineWidth = 3;
-    c.beginPath();
-    c.moveTo(sx, h);
-    c.lineTo(sx, h - 430);
-    c.stroke();
-    c.beginPath();
-    c.moveTo(sx, h - 400);
-    c.quadraticCurveTo(sx + 165, h - 270, sx + 150, h);
-    c.stroke();
+    day.fillStyle = MASONRY;
+    day.beginPath();
+    day.moveTo(sx, h);
+    day.lineTo(sx, h - 400);
+    day.quadraticCurveTo(sx + 165, h - 270, sx + 150, h);
+    day.fill();
+    night.strokeStyle = "rgba(255,221,164,.85)";
+    day.strokeStyle = PANE;
+    for (const c of [day, night]) {
+      c.lineWidth = 3;
+      c.beginPath();
+      c.moveTo(sx, h);
+      c.lineTo(sx, h - 430);
+      c.stroke();
+      c.beginPath();
+      c.moveTo(sx, h - 400);
+      c.quadraticCurveTo(sx + 165, h - 270, sx + 150, h);
+      c.stroke();
+      c.lineWidth = 2;
+    }
     for (let i = 0; i < 15; i++) {
       const y = h - 24 - i * 24;
       const t = (h - y) / 400;
-      c.strokeStyle = `rgba(150,190,255,${0.5 - t * 0.25})`;
-      c.lineWidth = 2;
-      c.beginPath();
-      c.moveTo(sx + 8, y);
-      c.lineTo(sx + 8 + 138 * Math.sqrt(Math.max(0, 1 - t)), y);
-      c.stroke();
+      night.strokeStyle = `rgba(150,190,255,${0.5 - t * 0.25})`;
+      for (const c of [day, night]) {
+        c.beginPath();
+        c.moveTo(sx + 8, y);
+        c.lineTo(sx + 8 + 138 * Math.sqrt(Math.max(0, 1 - t)), y);
+        c.stroke();
+      }
     }
 
     // Emirates Towers: the slanted pair.
@@ -150,27 +168,31 @@ export const nearCityTexture = () =>
       [1310, 360, 66],
       [1405, 300, 60],
     ].forEach(([x, th, tw]) => {
-      c.fillStyle = body;
-      c.beginPath();
-      c.moveTo(x, h);
-      c.lineTo(x, h - th + 70);
-      c.lineTo(x + tw, h - th);
-      c.lineTo(x + tw, h);
-      c.fill();
-      litWindows(c, x, h - th + 74, tw, th - 74, r, 0.5);
-      c.strokeStyle = "rgba(255,221,164,.8)";
-      c.lineWidth = 2;
-      c.beginPath();
-      c.moveTo(x, h - th + 70);
-      c.lineTo(x + tw, h - th);
-      c.stroke();
+      day.fillStyle = MASONRY;
+      day.beginPath();
+      day.moveTo(x, h);
+      day.lineTo(x, h - th + 70);
+      day.lineTo(x + tw, h - th);
+      day.lineTo(x + tw, h);
+      day.fill();
+      litWindows(day, night, x, h - th + 74, tw, th - 74, r, 0.5);
+      night.strokeStyle = "rgba(255,221,164,.8)";
+      night.lineWidth = 2;
+      night.beginPath();
+      night.moveTo(x, h - th + 70);
+      night.lineTo(x + tw, h - th);
+      night.stroke();
     });
 
     // Dubai Frame.
-    c.strokeStyle = "#d9a95b";
-    c.lineWidth = 15;
-    c.strokeRect(1690, h - 285, 150, 300);
+    day.strokeStyle = "#ffd9a0";
+    night.strokeStyle = "#d9a95b";
+    for (const c of [day, night]) {
+      c.lineWidth = 15;
+      c.strokeRect(1690, h - 285, 150, 300);
+    }
   });
+};
 
 /** The gold-on-ivory topi weave. */
 export const topiTexture = () => {
