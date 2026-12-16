@@ -32,6 +32,13 @@ function readStage(reduced: boolean): StudioState {
   return stage;
 }
 
+/** Whether the opening flight still hides the scene (see sections/Intro.tsx). */
+function coveredByIntro(): boolean {
+  const intro = document.querySelector("[data-intro]");
+  if (!intro) return false;
+  return intro.getBoundingClientRect().bottom > window.innerHeight * 1.8;
+}
+
 /**
  * The home page's 3D studio. Rendered by the root layout rather than the page:
  * PageTransition transforms everything inside it, and a transformed ancestor
@@ -76,6 +83,8 @@ function Stage() {
         ...stageContent,
       });
 
+      studio.sleep(coveredByIntro());
+
       let frame = 0;
       const sync = () => {
         frame = 0;
@@ -85,6 +94,7 @@ function Stage() {
           next.capability !== state.capability ||
           next.project !== state.project;
         Object.assign(state, next);
+        studio.sleep(coveredByIntro());
         if (reduced && changed) studio.still();
       };
       const schedule = () => {

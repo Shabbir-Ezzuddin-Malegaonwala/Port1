@@ -119,6 +119,8 @@ const HEAD_STEP = 3;
 /** The neck joint the head turns on: row, and depth behind the table's origin. */
 const NECK = { row: 225, depth: -15 };
 const HEAD_SCALE = 0.00165;
+/** Palm height over the keyboard, and how far in front of his seat it is. */
+const KEYS = { y: 0.848, z: 0.545 };
 
 /** Blazer: row, half width, front, back. */
 const TORSO = [
@@ -194,6 +196,25 @@ const headPoint = (row: number, a: number): [x: number, depth: number] => {
         -((x / (6 + 6 * THREE.MathUtils.clamp((row - 150) / 35, 0, 1))) ** 2),
       );
   return [x, z];
+};
+
+/**
+ * A neater beard than the pictures show: rows below the mouth are drawn closer
+ * together, and the sides and front are brought in. 1 is as pictured.
+ */
+const BEARD = { from: 216, length: 0.52, width: 0.88, depth: 0.84 };
+const trim = (
+  row: number,
+  x: number,
+  z: number,
+): [x: number, row: number, depth: number] => {
+  const sides = THREE.MathUtils.smoothstep(row, 178, 232);
+  const front = THREE.MathUtils.smoothstep(row, 212, 262);
+  return [
+    x * mix(1, BEARD.width, sides),
+    row > BEARD.from ? mix(BEARD.from, row, BEARD.length) : row,
+    z > 0 ? z * mix(1, BEARD.depth, front) : z,
+  ];
 };
 
 /** How far the ear stands off the head at this point, in pixels. */
@@ -276,11 +297,12 @@ const headGeometry = () => {
     const row = mix(HEAD_TOP, last, j / rows);
     for (let i = 0; i <= cols; i++) {
       const a = (i / cols - 0.5) * 2 * Math.PI;
-      const [x, z] = headPoint(row, a);
+      const [px, pz] = headPoint(row, a);
+      const [x, shown, z] = trim(row, px, pz);
       // Keep the crown of the head well inside the topi.
       const under = THREE.MathUtils.clamp((117 - z * 0.523 - row) / 60, 0, 1);
       const fit = 1 - 0.2 * under;
-      const top = Math.max(row, 72 - z * 0.523);
+      const top = Math.max(shown, 72 - z * 0.523);
       const off = Math.abs(Math.sin(a)) > 0.5 ? Math.sign(x) * ear(row, z) : 0;
       p.setXYZ(
         j * (cols + 1) + i,
@@ -420,7 +442,7 @@ export function createCharacter(onLoad?: () => void) {
   // Loose hairs, so the beard's edge is soft instead of cut out.
   let seed = 7;
   const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  const HAIRS = 1500;
+  const HAIRS = 1200;
   const hairs = new THREE.InstancedMesh(
     new THREE.ConeGeometry(0.75, 1, 4, 1, true),
     beard,
@@ -436,14 +458,15 @@ export function createCharacter(onLoad?: () => void) {
     const cheek =
       row < 243 && (Math.abs(x) < 52 || z < mix(24, 2, (row - 196) / 47));
     if (cheek || (row < 285 && Math.abs(a) > 2.1)) continue;
+    const [tx, shown, tz] = trim(row, x, z);
     const [, , mid] = sample(HEAD, (row - HEAD_TOP) / HEAD_STEP);
     out.set(x, 0, z - mid).normalize();
     out.y = -0.35 - random() * 0.9 - (row > 285 ? 0.9 : 0);
     out.x += (random() - 0.5) * 1.1;
     out.z += (random() - 0.5) * 1.1;
     out.normalize();
-    const length = 7 + random() * 8;
-    dummy.position.set(x, -row, z).addScaledVector(out, length * 0.28);
+    const length = 4 + random() * 5;
+    dummy.position.set(tx, -shown, tz).addScaledVector(out, length * 0.28);
     dummy.quaternion.setFromUnitVectors(up, out);
     dummy.scale.set(1, length, 1);
     dummy.updateMatrix();
@@ -722,6 +745,66 @@ export function createCharacter(onLoad?: () => void) {
   const legR = makeLeg(-1);
   const legL = makeLeg(1);
 
+  // Two-bone reach: puts a palm on the keyboard whatever the shoulder is doing.
+  const DOWN = new THREE.Vector3(0, -1, 0);
+  const X_AXIS = new THREE.Vector3(1, 0, 0);
+  const UPPER_ARM = 0.27;
+  const FOREARM = 0.282;
+  const reach = new THREE.Vector3();
+  const along = new THREE.Vector3();
+  const side = new THREE.Vector3();
+  const bend = new THREE.Vector3();
+  const aimUpper = new THREE.Quaternion();
+  const aimLower = new THREE.Quaternion();
+  const aimHand = new THREE.Quaternion();
+  const palmDown = new THREE.Quaternion();
+  const wrist = new THREE.Euler();
+  const typeWith = (
+    arm: typeof right,
+    s: number,
+    weight: number,
+    tap: number,
+  ) => {
+    if (weight < 0.001) return;
+    // The laptop's keys, seen from his chair, in the leaning torso's own space.
+    reach.set(
+      s * 0.088,
+      KEYS.y - hips.position.y + Math.max(0, Math.sin(tap)) * 0.006,
+      KEYS.z,
+    );
+    reach.applyAxisAngle(X_AXIS, -torso.rotation.x).sub(arm.shoulder.position);
+    const d = Math.min(reach.length(), (UPPER_ARM + FOREARM) * 0.995);
+    along.copy(reach).normalize();
+    const near = (UPPER_ARM ** 2 + d ** 2 - FOREARM ** 2) / (2 * d);
+    side.set(s, -0.35, 0).addScaledVector(along, -side.dot(along)).normalize();
+    bend
+      .copy(along)
+      .multiplyScalar(near)
+      .addScaledVector(
+        side,
+        Math.sqrt(Math.max(0, UPPER_ARM ** 2 - near ** 2)),
+      );
+    aimUpper.setFromUnitVectors(DOWN, side.copy(bend).normalize());
+    side.copy(along).multiplyScalar(d).sub(bend).normalize();
+    side.applyQuaternion(aimLower.copy(aimUpper).invert());
+    aimLower.setFromUnitVectors(DOWN, side);
+    // Fingers forward and a little inwards, palm to the keys.
+    palmDown.setFromEuler(
+      wrist.set(-Math.PI / 2 - torso.rotation.x + 0.12, 0, -s * 0.18),
+    );
+    aimHand.copy(aimUpper).multiply(aimLower).invert().multiply(palmDown);
+    arm.shoulder.quaternion.slerp(aimUpper, weight);
+    arm.elbow.quaternion.slerp(aimLower, weight);
+    arm.hand.quaternion.slerp(aimHand, weight);
+    [arm.index, ...arm.others].forEach((f, i) => {
+      f.rotation.x = mix(
+        f.rotation.x,
+        0.42 + Math.max(0, Math.sin(tap * 2 + i * 1.9)) * 0.3,
+        weight,
+      );
+    });
+  };
+
   function pose(p: Pose, t: number) {
     const stride = Math.sin(t * 8.5) * p.walk;
     hips.position.y =
@@ -741,43 +824,36 @@ export function createCharacter(onLoad?: () => void) {
       );
     });
 
-    const tapR = Math.sin(t * 15) * 0.05 * p.type;
-    const tapL = Math.sin(t * 13 + 1.7) * 0.05 * p.type;
     const idle = Math.sin(t * 1.3) * 0.03;
 
     right.shoulder.rotation.set(
-      mix(stride * 0.42 + idle, -0.62, p.type) * (1 - p.point) - 0.12 * p.point,
+      (stride * 0.42 + idle) * (1 - p.point) - 0.12 * p.point,
       0,
-      mix(mix(-0.12, 0.02, p.type), -1.32 + Math.sin(t * 1.7) * 0.03, p.point),
+      mix(-0.12, -1.32 + Math.sin(t * 1.7) * 0.03, p.point),
     );
-    right.elbow.rotation.x = mix(
-      mix(-0.16, -0.92 + tapR, p.type),
-      -0.22,
-      p.point,
-    );
+    right.elbow.rotation.set(mix(-0.16, -0.22, p.point), 0, 0);
 
     left.shoulder.rotation.set(
-      mix(mix(-stride * 0.42 - idle, -0.62, p.type), -0.12, p.wave),
+      mix(-stride * 0.42 - idle, -0.12, p.wave),
       0,
-      mix(mix(0.12, -0.02, p.type), 2.2, p.wave),
+      mix(0.12, 2.2, p.wave),
     );
     left.elbow.rotation.set(
-      mix(mix(-0.16, -0.92 + tapL, p.type), -0.1, p.wave),
+      mix(-0.16, -0.1, p.wave),
       0,
       mix(0, 0.55 + Math.sin(t * 7) * 0.36, p.wave),
     );
 
     // The thumb sits on the inner side of the hand, so the wrist turns it:
-    // forward at rest, inwards on the keys, up when pointing, to the head waving.
-    right.hand.rotation.y = mix(
-      mix(-Math.PI / 2, 0, p.type),
-      -Math.PI,
-      p.point,
-    );
-    left.hand.rotation.y = mix(mix(Math.PI / 2, 0, p.type), Math.PI, p.wave);
+    // forward at rest, up when pointing, to the head waving.
+    right.hand.rotation.set(0, mix(-Math.PI / 2, -Math.PI, p.point), 0);
+    left.hand.rotation.set(0, mix(Math.PI / 2, Math.PI, p.wave), 0);
+    for (const f of [left.index, ...left.others]) f.rotation.x = 0.12;
     for (const f of right.others) f.rotation.x = mix(0.12, 2.1, p.point);
     right.index.rotation.x = mix(0.12, 0, p.point);
     right.index.scale.y = mix(1, 1.35, p.point);
+    typeWith(right, -1, p.type * (1 - p.point), t * 7.5);
+    typeWith(left, 1, p.type * (1 - p.wave), t * 6.5 + 1.7);
 
     head.rotation.y = p.headYaw;
     head.rotation.x = p.headPitch + mix(0, 0.1, p.type);

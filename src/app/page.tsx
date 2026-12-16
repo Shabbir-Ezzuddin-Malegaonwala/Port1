@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Intro } from "@/components/sections/Intro";
 import { Hero } from "@/components/sections/Hero";
 import { ProofStrip } from "@/components/sections/ProofStrip";
 import { Capabilities } from "@/components/sections/Capabilities";
@@ -16,6 +17,7 @@ export const metadata: Metadata = { alternates: { canonical: "/" } };
 export default function HomePage() {
   return (
     <>
+      <Intro />
       <Hero />
       <ProofStrip />
       <Capabilities />

@@ -105,7 +105,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {/* Framer Motion sets initial state (opacity:0) via inline style even
             during SSR. Without JS that never animates in, so force it visible. */}
         <noscript>
-          <style>{`.motion-reveal{opacity:1!important;transform:none!important;filter:none!important}.work-swipe{overflow-x:auto!important}`}</style>
+          <style>{`.motion-reveal{opacity:1!important;transform:none!important;filter:none!important}.work-swipe{overflow-x:auto!important}[data-intro]{display:none}`}</style>
         </noscript>
       </head>
       <body className="flex min-h-full flex-col">

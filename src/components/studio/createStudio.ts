@@ -715,7 +715,7 @@ export function createStudio(o: StudioOptions) {
       case "desk":
         return { ...still, x: 0, z: -1.24, yaw: 0, sit: 1, type: 1 };
       case "proof":
-        return { ...still, x: 0, z: -1.24, yaw: 0, sit: 1, type: 0.5, headYaw: 0.25 };
+        return { ...still, x: 0, z: -1.24, yaw: 0, sit: 1, type: 1, headYaw: 0.25 };
       case "capabilities":
         return { ...still, x: SCREEN_X[state.capability] + 1.42, z: -2.05, yaw: -0.12, point: 1 };
       case "work":
@@ -731,7 +731,7 @@ export function createStudio(o: StudioOptions) {
       case "languages":
         return { ...still, x: LANG_X, z: -1.5, yaw: 0.08, headPitch: -0.08 };
       default:
-        return { ...still, x: 0, z: -1.24, yaw: 0.1, sit: 1, wave: 1 };
+        return { ...still, x: 0, z: -1.24, yaw: 0, sit: 1, type: 1, wave: 1, headPitch: -0.1 };
     }
   };
 
@@ -1129,8 +1129,10 @@ export function createStudio(o: StudioOptions) {
     update(dt, false);
   };
 
+  /** Set while the opening covers the scene, which then holds its sunset. */
+  let asleep = false;
   const start = () => {
-    if (raf || o.reduced) return;
+    if (raf || o.reduced || asleep) return;
     last = performance.now();
     raf = requestAnimationFrame(loop);
   };
@@ -1166,6 +1168,12 @@ export function createStudio(o: StudioOptions) {
   return {
     /** Reduced motion has no loop: the page asks for a still per section. */
     still: () => update(0, true),
+    sleep(value: boolean) {
+      if (value === asleep) return;
+      asleep = value;
+      if (value) stop();
+      else if (!document.hidden) start();
+    },
     dispose() {
       disposed = true;
       stop();
