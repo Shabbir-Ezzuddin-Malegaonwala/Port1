@@ -426,7 +426,7 @@ export function createStudio(o: StudioOptions) {
     return { ctx, tex, mat };
   };
   const capScreens = SCREEN_X.map((x) => makeScreen(x, 1.72, 2.1));
-  const workScreen = makeScreen(WORK_X, 1.78, 3.3);
+  const workScreen = makeScreen(WORK_X, 1.78, 2.75);
 
   const refreshScreens = () => {
     capScreens.forEach((s, i) => {
@@ -504,17 +504,17 @@ export function createStudio(o: StudioOptions) {
   // ---------------------------------------------------------------- recognition wall
   const loader = new THREE.TextureLoader();
   const framePos: [number, number][] = [
-    [-1.45, 2.25],
-    [0, 2.25],
-    [1.45, 2.25],
-    [-0.72, 1.18],
-    [0.72, 1.18],
+    [-1.2, 2.2],
+    [0, 2.2],
+    [1.2, 2.2],
+    [-0.6, 1.28],
+    [0.6, 1.28],
   ];
   o.frames.slice(0, 5).forEach((src, i) => {
     const [dx, y] = framePos[i];
     const x = FRAME_X + dx;
-    add(rbox(1.24, 0.9, 0.05, 0.015, brass), x, y, WALL_Z + 0.04);
-    add(mesh(new THREE.PlaneGeometry(1.15, 0.81), std(0xbfbab0, 0.9), false), x, y, WALL_Z + 0.067);
+    add(rbox(1.04, 0.76, 0.05, 0.015, brass), x, y, WALL_Z + 0.04);
+    add(mesh(new THREE.PlaneGeometry(0.96, 0.68), std(0xbfbab0, 0.9), false), x, y, WALL_Z + 0.067);
     const pic = new THREE.Mesh(
       new THREE.PlaneGeometry(1, 1),
       new THREE.MeshStandardMaterial({ transparent: true, opacity: 0, color: 0xbfbab0, roughness: 0.9 }),
@@ -524,7 +524,7 @@ export function createStudio(o: StudioOptions) {
       tex.colorSpace = THREE.SRGBColorSpace;
       tex.anisotropy = 8;
       const img = tex.image as HTMLImageElement;
-      const k = Math.min(0.86 / img.width, 0.54 / img.height);
+      const k = Math.min(0.74 / img.width, 0.46 / img.height);
       pic.scale.set(img.width * k, img.height * k, 1);
       pic.material.map = tex;
       pic.material.opacity = 1;
@@ -628,13 +628,13 @@ export function createStudio(o: StudioOptions) {
       case "capabilities":
         return { ...still, x: SCREEN_X[state.capability] + 1.42, z: -2.05, yaw: -0.12, point: 1 };
       case "work":
-        return { ...still, x: WORK_X + 2.05, z: -1.95, yaw: -0.25, point: 1 };
+        return { ...still, x: WORK_X + 1.72, z: -1.95, yaw: -0.25, point: 1 };
       case "experience":
-        return { ...still, x: RACK_X + 1.75, z: -1.5, yaw: -0.55, headYaw: -0.3 };
+        return { ...still, x: RACK_X + 1.65, z: -1.5, yaw: -0.55, headYaw: -0.3 };
       case "stack":
         return { ...still, x: STACK_X, z: -1.5, yaw: 0.1, headPitch: -0.22 };
       case "recognition":
-        return { ...still, x: FRAME_X + 2.35, z: -1.9, yaw: -0.75, headYaw: -0.45, headPitch: -0.12 };
+        return { ...still, x: FRAME_X + 2.05, z: -1.9, yaw: -0.75, headYaw: -0.45, headPitch: -0.12 };
       default:
         return { ...still, x: 0, z: -1.24, yaw: 0.1, sit: 1, wave: 1 };
     }
@@ -642,6 +642,8 @@ export function createStudio(o: StudioOptions) {
 
   type View = { p: [number, number, number]; t: [number, number, number] };
   const capBlend = { v: 0 };
+  /** Slides a wide-screen shot left, moving its subject clear of the copy column. */
+  const nudge = (x: number) => (compact() ? 0 : x);
   const viewFor = (i: number): View => {
     const cx = lerp(SCREEN_X[0], SCREEN_X[2], capBlend.v / 2);
     switch (STATIONS[i]) {
@@ -652,13 +654,13 @@ export function createStudio(o: StudioOptions) {
       case "capabilities":
         return { p: [cx + 0.95, 1.55, 3.35], t: [cx + 0.65, 1.12, -3] };
       case "work":
-        return { p: [WORK_X + 1.05, 1.6, 3.9], t: [WORK_X + 0.8, 1.28, -3] };
+        return { p: [WORK_X + 1.05 - nudge(0.35), 1.6, 3.9], t: [WORK_X + 0.8 - nudge(0.35), 1.28, -3] };
       case "experience":
-        return { p: [RACK_X + 1.3, 1.6, 3.7], t: [RACK_X + 0.6, 1.1, -2.4] };
+        return { p: [RACK_X + 1.3 - nudge(0.45), 1.6, 3.7], t: [RACK_X + 0.6 - nudge(0.45), 1.1, -2.4] };
       case "stack":
-        return { p: [STACK_X + 0.6, 1.75, 4.1], t: [STACK_X, 1.3, -1.5] };
+        return { p: [STACK_X + 0.6 - nudge(0.25), 1.75, 4.1], t: [STACK_X - nudge(0.25), 1.3, -1.5] };
       case "recognition":
-        return { p: [FRAME_X + 0.9, 1.65, 4.1], t: [FRAME_X + 0.75, 1.28, -3] };
+        return { p: [FRAME_X + 0.9 - nudge(0.5), 1.65, 4.1], t: [FRAME_X + 0.75 - nudge(0.5), 1.28, -3] };
       default:
         return { p: [1.1, 1.6, 3.15], t: [0, 1.15, -0.85] };
     }
@@ -789,12 +791,14 @@ export function createStudio(o: StudioOptions) {
     sky.position.x = camera.position.x * 0.36;
     moon.position.x = -1.6 + camera.position.x * 0.36;
 
-    // ---- agents patrol the track around whatever is on screen
+    // ---- agents patrol the track around whatever is on screen, keeping to the
+    // side clear of the copy on wide screens
+    const span = compact() ? 7.5 : 5.4;
+    const patrolX = tgt.x - (compact() ? span / 2 : 1.0);
     agents.forEach(({ g, headG, eyes }, i) => {
-      const span = 7.5;
-      const raw = time * (0.42 + i * 0.07) + i * 2.6;
+      const raw = time * 0.42 + i * (span / 3);
       const u = ((raw % span) + span) % span;
-      const x = clamp(tgt.x - span / 2 + u, trackX0 + 0.2, trackX1 - 0.2);
+      const x = clamp(patrolX + u, trackX0 + 0.2, trackX1 - 0.2);
       const edge = Math.min(u, span - u);
       g.position.set(x, 0.02 + Math.abs(Math.sin(time * 3 + i)) * 0.012, TRACK_Z);
       g.scale.setScalar(clamp(edge * 2.5) * 1.05 + 0.0001);
@@ -815,7 +819,7 @@ export function createStudio(o: StudioOptions) {
       const ringI = i % 2;
       const n = caps.length / 2;
       const ang = (Math.floor(i / 2) / n) * Math.PI * 2 + time * (ringI ? -0.16 : 0.2) + ringI * 0.4;
-      const rad = (ringI ? 1.8 : 1.4) * (0.35 + 0.65 * open);
+      const rad = (ringI ? 1.5 : 1.25) * (0.35 + 0.65 * open);
       g.position.set(
         STACK_X + Math.cos(ang) * rad,
         (ringI ? 2.2 : 1.02) + Math.sin(time * 0.9 + i) * 0.07,

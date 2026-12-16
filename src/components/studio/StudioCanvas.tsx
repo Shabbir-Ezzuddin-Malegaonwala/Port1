@@ -140,7 +140,7 @@ function Stage() {
       <div
         className="absolute inset-0 hidden min-[900px]:block"
         style={{
-          background: `linear-gradient(90deg, ${canvasAlpha(92)} 0%, ${canvasAlpha(78)} 30%, transparent 56%)`,
+          background: `linear-gradient(90deg, ${canvasAlpha(95)} 0%, ${canvasAlpha(88)} 32%, ${canvasAlpha(45)} 44%, transparent 58%)`,
         }}
       />
     </div>

@@ -61,6 +61,9 @@
 html {
   background: #0a0b10;
   color: #f6f2ea;
+  color-scheme: dark;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(246, 242, 234, 0.28) #0a0b10;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
