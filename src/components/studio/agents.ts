@@ -39,7 +39,8 @@ const cyl = (top: number, bottom: number, h: number, seg = 24, open = false) =>
 function bake(parts: Part[]) {
   const color = new THREE.Color();
   const baked = parts.map(([source, hex, [x, y, z], [rx, ry, rz] = [0, 0, 0]]) => {
-    const g = source.index ? source.toNonIndexed() : source;
+    // Always a copy: parts such as the visor are baked into several workers.
+    const g = source.index ? source.toNonIndexed() : source.clone();
     g.applyMatrix4(
       new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(rx, ry, rz)).setPosition(x, y, z),
     );

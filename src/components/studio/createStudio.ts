@@ -91,6 +91,11 @@ export function createStudio(o: StudioOptions) {
     antialias: true,
     powerPreference: "high-performance",
   });
+  /** Too slow for bloom, so these skip it from the first frame. Arc cards cope. */
+  const gl = renderer.getContext();
+  const gpuInfo = gl.getExtension("WEBGL_debug_renderer_info");
+  const gpu = gpuInfo ? String(gl.getParameter(gpuInfo.UNMASKED_RENDERER_WEBGL)) : "";
+  const integrated = /Intel|SwiftShader|llvmpipe|Microsoft Basic/i.test(gpu) && !/Arc/i.test(gpu);
   const maxRatio = () => Math.min(window.devicePixelRatio, light ? 1.4 : 1.75);
   renderer.setPixelRatio(maxRatio());
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -649,6 +654,11 @@ export function createStudio(o: StudioOptions) {
   const TRACK_Z = 0.3;
   /** Further back, where the closer wall shots still see an agent head to foot. */
   const AGENT_BACK_Z = -0.85;
+  /** Just in front of the desk, where the opening shot sees them whole. */
+  const AGENT_DESK_Z = 0.16;
+  /** Between the chair and the window, for the closer shots of the desk. */
+  const AGENT_WINDOW_Z = -2.6;
+  const AGENT_SCALE = 1.05;
   const trackX0 = -3.6;
   const trackX1 = 52;
   add(mesh(new THREE.BoxGeometry(trackX1 - trackX0, 0.012, 0.16), darkMetal, false), (trackX0 + trackX1) / 2, 0.006, TRACK_Z);
@@ -765,7 +775,7 @@ export function createStudio(o: StudioOptions) {
   // ---------------------------------------------------------------- frame
   let composer: EffectComposer | null = null;
   let bloom: UnrealBloomPass | null = null;
-  if (!light) {
+  if (!light && !integrated) {
     const target = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: 2 });
     composer = new EffectComposer(renderer, target);
     composer.addPass(new RenderPass(scene, camera));
@@ -773,16 +783,19 @@ export function createStudio(o: StudioOptions) {
     composer.addPass(bloom);
     composer.addPass(new OutputPass());
   }
-  /** Last resort for slow GPUs: no bloom, no extra full-screen passes. */
+  /** For slow GPUs: no bloom, no extra full-screen passes. */
   const renderDirect = () => {
     composer?.dispose();
     bloom?.dispose();
     composer = bloom = null;
     glows.forEach((g) => tintGlow(g, true));
   };
+  if (integrated) renderDirect();
 
   let shift = { x: 0, y: 0 };
   let orbitRadius = 1.45;
+  /** Name plate height per metre from the camera, for a constant size on screen. */
+  let tagScale = 0;
   const resize = () => {
     const w = window.innerWidth;
     const h = window.innerHeight;
@@ -799,9 +812,8 @@ export function createStudio(o: StudioOptions) {
     camera.updateProjectionMatrix();
     renderer.shadowMap.needsUpdate = true;
 
-    // Name plates grow on phones, where the scene itself is small.
-    const tag = compact() ? 0.17 : 0.125;
-    agents.forEach(({ label }) => label.scale.set(tag * label.userData.aspect, tag, 1));
+    const tagPixels = compact() ? 24 : 30;
+    tagScale = ((tagPixels / h) * 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))) / AGENT_SCALE;
 
     // Narrow windows tighten the rings, so a tile never reaches the copy column.
     const halfWidth =
@@ -911,22 +923,34 @@ export function createStudio(o: StudioOptions) {
     const span = compact() ? 7.5 : 5.4;
     const patrolX = tgt.x - (compact() ? span / 2 : 1.0);
     const setBack = compact() ? 0 : smooth(clamp((tgt.x - 3) / 3));
+    const frontZ = compact() ? TRACK_Z : lerp(AGENT_DESK_Z, TRACK_Z, setBack);
+    // The closer desk shots would crop them at the waist, so there they pass
+    // behind it. They shrink away around the switch instead of jumping.
+    const behindDesk = !compact() && s > 0.5 && tgt.x < 2;
+    const swap = compact() ? 1 : clamp(Math.min(Math.abs(s - 0.5) * 5, Math.abs(tgt.x - 2)));
+    camera.getWorldDirection(v1);
     agents.forEach((a) => (a.root.visible = false));
     for (let i = 0; i < AGENT_SLOTS; i++) {
       const raw = time * 0.42 + (i + 0.5) * (span / AGENT_SLOTS);
       const lap = Math.floor(raw / span);
       const u = raw - lap * span;
       // Whoever walks off the end is replaced by the next of the six.
-      const { root, head, eyes, animate } =
+      const { root, head, eyes, label, animate } =
         agents[(lap * AGENT_SLOTS + AGENT_SLOTS - 1 - i) % agents.length];
       const x = clamp(patrolX + u, trackX0 + 0.2, trackX1 - 0.2);
       const edge = Math.min(u, span - u);
       // Agents swing round the front of the plinth and its orbiting tiles.
       const clearOfPlinth = smooth(clamp(Math.abs(x - STACK_X) - 1.5));
-      const z = lerp(TRACK_Z, AGENT_BACK_Z, setBack * clearOfPlinth);
+      const z = behindDesk ? AGENT_WINDOW_Z : lerp(frontZ, AGENT_BACK_Z, setBack * clearOfPlinth);
       root.visible = true;
       root.position.set(x, 0.02 + Math.abs(Math.sin(time * 3 + i)) * 0.012, z);
-      root.scale.setScalar(clamp(edge * 2.5) * 1.05 + 0.0001);
+      root.scale.setScalar(clamp(edge * 2.5) * swap * AGENT_SCALE + 0.0001);
+      const depth =
+        (x - camera.position.x) * v1.x +
+        (label.position.y * AGENT_SCALE - camera.position.y) * v1.y +
+        (z - camera.position.z) * v1.z;
+      const tag = Math.max(0.1, depth) * tagScale;
+      label.scale.set(tag * label.userData.aspect, tag, 1);
       root.rotation.y = 0.95;
       root.rotation.z = Math.sin(time * 3 + i) * 0.02;
       const glance = Math.sin(time * 0.7 + i * 2) > 0.45 ? 1 : 0;
@@ -1062,10 +1086,10 @@ export function createStudio(o: StudioOptions) {
     sampled++;
     total += ms;
     if (ms > 21) slow++;
-    if (sampled < 90) return;
+    if (sampled < 45) return;
 
     const average = total / sampled;
-    const struggling = slow > 40;
+    const struggling = slow > 20;
     const stepFailed = before > 0 && average > before * 0.9;
     sampled = slow = total = before = 0;
     windowStation = state.station;
@@ -1093,10 +1117,12 @@ export function createStudio(o: StudioOptions) {
 
   const loop = (now: number) => {
     raf = requestAnimationFrame(loop);
-    tune(Math.min(now - last, 250));
+    // The first frame's timestamp can be older than start()'s clock reading.
+    const elapsed = Math.max(0, now - last);
+    tune(Math.min(elapsed, 250));
     // Every follow() and step in update() stays stable at this cap; a lower one
     // makes the camera trail the scroll on slow devices.
-    const dt = Math.min((now - last) / 1000, 0.1);
+    const dt = Math.min(elapsed / 1000, 0.1);
     last = now;
     update(dt, false);
   };

@@ -206,7 +206,8 @@ export function createSky(
   return {
     root,
     update(time: number, cameraX: number, compact: boolean) {
-      const phase = (time / PHASE_SECONDS) % hours.length;
+      // Wrapped twice, so a negative time still lands inside the loop.
+      const phase = (((time / PHASE_SECONDS) % hours.length) + hours.length) % hours.length;
       const index = Math.floor(phase);
       from = hours[index];
       to = hours[(index + 1) % hours.length];
