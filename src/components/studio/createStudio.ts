@@ -87,6 +87,8 @@ export function createStudio(o: StudioOptions) {
   renderer.toneMappingExposure = 1.12;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFShadowMap;
+  // update() asks for a fresh map every third frame instead.
+  renderer.shadowMap.autoUpdate = false;
 
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(0x0a0b10);
@@ -108,8 +110,18 @@ export function createStudio(o: StudioOptions) {
   // ---------------------------------------------------------------- helpers
   const std = (color: number, roughness = 0.7, extra: THREE.MeshStandardMaterialParameters = {}) =>
     new THREE.MeshStandardMaterial({ color, roughness, ...extra });
-  const glowMat = (color: number, k = 1) =>
-    new THREE.MeshBasicMaterial({ color: new THREE.Color(color).multiplyScalar(light ? Math.min(k, 1) : k * 1.7), toneMapped: false });
+  type Glow = { mat: THREE.MeshBasicMaterial; color: number; k: number };
+  const glows: Glow[] = [];
+  /** Bloom wants values past white; drawn directly those would clip to a wrong hue. */
+  const tintGlow = ({ mat, color, k }: Glow, direct: boolean) =>
+    mat.color.set(color).multiplyScalar(direct ? Math.min(k, 1) : k * 1.7);
+  const glowMat = (color: number, k = 1) => {
+    const mat = new THREE.MeshBasicMaterial({ toneMapped: false });
+    const entry = { mat, color, k };
+    glows.push(entry);
+    tintGlow(entry, light);
+    return mat;
+  };
   const add = <T extends THREE.Object3D>(obj: T, x = 0, y = 0, z = 0, parent: THREE.Object3D = scene) => {
     obj.position.set(x, y, z);
     parent.add(obj);
@@ -427,7 +439,9 @@ export function createStudio(o: StudioOptions) {
     const ctx = cv.getContext("2d")!;
     const tex = new THREE.CanvasTexture(cv);
     tex.colorSpace = THREE.SRGBColorSpace;
-    tex.anisotropy = 8;
+    // Re-uploaded while on screen, so skip rebuilding mipmaps every time.
+    tex.generateMipmaps = false;
+    tex.minFilter = THREE.LinearFilter;
     const h = (w * H) / W;
     const mat = new THREE.MeshBasicMaterial({ map: tex, toneMapped: false });
     add(rbox(w + 0.07, h + 0.07, 0.07, 0.025, darkMetal), x, y, WALL_Z + 0.05);
@@ -694,6 +708,13 @@ export function createStudio(o: StudioOptions) {
     composer.addPass(bloom);
     composer.addPass(new OutputPass());
   }
+  /** Last resort for slow GPUs: no bloom, no extra full-screen passes. */
+  const renderDirect = () => {
+    composer?.dispose();
+    bloom?.dispose();
+    composer = bloom = null;
+    glows.forEach((g) => tintGlow(g, true));
+  };
 
   let shift = { x: 0, y: 0 };
   const resize = () => {
@@ -710,6 +731,7 @@ export function createStudio(o: StudioOptions) {
     camera.fov = compact() ? 58 : clamp(36 * (1.6 / camera.aspect), 34, 50);
     camera.setViewOffset(w, h, w * shift.x, h * shift.y, w, h);
     camera.updateProjectionMatrix();
+    renderer.shadowMap.needsUpdate = true;
   };
   resize();
 
@@ -888,12 +910,17 @@ export function createStudio(o: StudioOptions) {
       c.mat.color.setScalar(lerp(c.mat.color.r, on, follow(5)));
     });
 
+    // Offset from the screen redraws so the two costs land on different frames.
+    if (frame % 3 === 1 || snap) renderer.shadowMap.needsUpdate = true;
     if (composer) composer.render(dt);
     else renderer.render(scene, camera);
   }
 
   // Slower GPUs trade a little sharpness for a steady frame rate. If a step down
   // buys no speed, the browser is capping frames (battery saver), so undo it.
+  // Past SLOW_MS no 30fps cap explains it: the post-processing has to go.
+  const SLOW_MS = 40;
+  const MIN_RATIO = 0.8;
   let tuning = true;
   let sampled = 0;
   let slow = 0;
@@ -927,20 +954,31 @@ export function createStudio(o: StudioOptions) {
 
     if (stepFailed) {
       tuning = false;
+      if (average > SLOW_MS) renderDirect();
       setRatio(previousRatio);
       return;
     }
+    if (!struggling) return;
     const ratio = renderer.getPixelRatio();
-    if (!struggling || ratio <= 0.8) return;
+    if (ratio <= MIN_RATIO) {
+      // A browser zoomed out can start at the floor, where a 30fps cap looks the
+      // same as a slow GPU. An earlier step that helped tells them apart.
+      if (ratio >= maxRatio() && average <= SLOW_MS) return;
+      tuning = false;
+      renderDirect();
+      return;
+    }
     before = average;
     previousRatio = ratio;
-    setRatio(Math.max(0.8, ratio * 0.86));
+    setRatio(Math.max(MIN_RATIO, ratio * 0.86));
   };
 
   const loop = (now: number) => {
     raf = requestAnimationFrame(loop);
     tune(Math.min(now - last, 250));
-    const dt = Math.min((now - last) / 1000, 0.05);
+    // Every follow() and step in update() stays stable at this cap; a lower one
+    // makes the camera trail the scroll on slow devices.
+    const dt = Math.min((now - last) / 1000, 0.1);
     last = now;
     update(dt, false);
   };
