@@ -443,6 +443,12 @@ export function createStudio(o: StudioOptions) {
   };
   refreshScreens();
 
+  // The outgoing project, frozen, so the next one can push it off the wall.
+  const outgoing = document.createElement("canvas");
+  outgoing.width = W;
+  outgoing.height = H;
+  const outgoingCtx = outgoing.getContext("2d")!;
+
   // ---------------------------------------------------------------- server racks
   const ledMat = new THREE.MeshBasicMaterial({ toneMapped: false });
   const ledCount = 3 * 13 * 7;
@@ -716,8 +722,12 @@ export function createStudio(o: StudioOptions) {
   let frame = 0;
   let last = performance.now();
   let raf = 0;
-  let shown = -1;
+  let shown = state.project;
   let shownAt = 0;
+  /** Seconds a project takes to slide across the wall screen. */
+  const SLIDE = 0.7;
+  /** 1 brings the next project in from the right, -1 an earlier one from the left. */
+  let slideFrom = 0;
   const pos = new THREE.Vector3();
   const tgt = new THREE.Vector3();
   const v1 = new THREE.Vector3();
@@ -860,7 +870,28 @@ export function createStudio(o: StudioOptions) {
       p.scale.setScalar(0.06 + u * 0.1);
     });
 
-    // ---- screens: only what is in shot is redrawn
+    // ---- the wall screen: the incoming project slides in as the copy does
+    if (Math.abs(s - stationIndex("work")) < 0.9) {
+      if (shown !== state.project) {
+        slideFrom = snap ? 0 : Math.sign(state.project - shown);
+        outgoingCtx.drawImage(workScreen.ctx.canvas, 0, 0);
+        shown = state.project;
+        shownAt = time;
+      }
+      const sliding = slideFrom !== 0 && time - shownAt < SLIDE;
+      if (sliding || snap || frame % 3 === 0) {
+        const { ctx, tex } = workScreen;
+        const gone = sliding ? 1 - Math.pow(1 - (time - shownAt) / SLIDE, 3) : 1;
+        ctx.save();
+        ctx.translate((1 - gone) * W * slideFrom, 0);
+        drawProject(ctx, snap ? 6 : time - shownAt, o.projects[shown]);
+        ctx.restore();
+        if (sliding) ctx.drawImage(outgoing, -gone * W * slideFrom, 0);
+        tex.needsUpdate = true;
+      }
+    }
+
+    // ---- other screens: only what is in shot is redrawn
     if (frame % 3 === 0 || snap) {
       if (s < 1.6 || s > stationIndex("contact") - 0.5) {
         drawCode(codeCtx, snap ? 6 : time, o.code);
@@ -870,17 +901,6 @@ export function createStudio(o: StudioOptions) {
         const c = capScreens[state.capability];
         drawCapability(c.ctx, snap ? 6.5 : time, state.capability, o.capabilities[state.capability] ?? "");
         c.tex.needsUpdate = true;
-      }
-      if (Math.abs(s - stationIndex("work")) < 0.9) {
-        if (shown !== state.project) {
-          shown = state.project;
-          shownAt = time;
-        }
-        const t = snap ? 6 : time - shownAt;
-        workScreen.ctx.globalAlpha = snap ? 1 : clamp(t * 2.4);
-        drawProject(workScreen.ctx, t, o.projects[state.project]);
-        workScreen.ctx.globalAlpha = 1;
-        workScreen.tex.needsUpdate = true;
       }
       if (Math.abs(s - stationIndex("experience")) < 0.8) paintLeds(time);
     }

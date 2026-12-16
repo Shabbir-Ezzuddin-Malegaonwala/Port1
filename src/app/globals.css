@@ -492,11 +492,117 @@ body {
   }
 
   .station-copy-flush {
-    background: linear-gradient(to bottom, transparent, var(--panel) var(--ramp));
+    background: linear-gradient(
+      to bottom,
+      transparent,
+      var(--panel) var(--ramp)
+    );
   }
 
   .station-copy-lead {
     --ramp: 32px;
+  }
+}
+
+/* Projects, sideways (sections/WorkTrack.tsx). Phones get a native swipe with
+   the next card peeking in. */
+.work-swipe {
+  --gutter: 1.5rem;
+  margin-inline: calc(var(--gutter) * -1);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-padding-inline: var(--gutter);
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.work-swipe::-webkit-scrollbar {
+  display: none;
+}
+
+.work-track {
+  display: flex;
+  gap: 0.875rem;
+  width: max-content;
+  padding-inline: var(--gutter);
+}
+
+.work-panel {
+  width: min(84vw, 26rem);
+  flex-shrink: 0;
+  scroll-snap-align: start;
+}
+
+.work-fit {
+  height: 100%;
+}
+
+.work-progress {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+@media (width >= 40rem) and (width < 1024px) {
+  .work-swipe {
+    --gutter: 2.5rem;
+  }
+}
+
+/* Wide: the stage is pinned while its tall wrapper scrolls past, about 75vh a
+   project. `clip`, not `hidden`: a scroll container here would let the browser
+   scroll a focused link sideways and fight the transform. */
+@media (width >= 1024px) {
+  .work-run {
+    height: calc(100svh + (var(--panels) - 1) * 75vh);
+  }
+
+  .work-stage {
+    position: sticky;
+    top: 0;
+    display: flex;
+    height: 100svh;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: 5rem;
+    padding-bottom: 1.5rem;
+  }
+
+  .work-swipe {
+    display: flex;
+    min-height: 0;
+    flex: 1;
+    align-items: center;
+    overflow: clip;
+    scroll-snap-type: none;
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      black var(--gutter),
+      black calc(100% - var(--gutter)),
+      transparent
+    );
+  }
+
+  .work-track {
+    width: 100%;
+    flex: none;
+    gap: 0;
+    align-items: center;
+    padding-inline: 0;
+    will-change: transform;
+  }
+
+  .work-panel {
+    width: 100%;
+    padding-inline: var(--gutter);
+  }
+
+  .work-fit {
+    height: auto;
+    transform: scale(var(--fit, 1));
+    transform-origin: left center;
   }
 }
 

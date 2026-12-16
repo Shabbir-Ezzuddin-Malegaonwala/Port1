@@ -3,6 +3,7 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 import type { StudioState } from "./createStudio";
+import { readProjectRun } from "./projectRun";
 import { stageFromLayout, type Span } from "./scrollMap";
 
 /** Mirrors globals.css's --ease-reveal cubic-bezier(0.22, 1, 0.36, 1). */
@@ -24,7 +25,7 @@ function readStage(reduced: boolean): StudioState {
     viewportHeight: window.innerHeight,
     stations: spansOf("data-station"),
     capabilities: spansOf("data-capability"),
-    projects: spansOf("data-project"),
+    projects: readProjectRun(),
   });
   // Reduced motion gets one still per section, never a camera tied to scroll.
   if (reduced) stage.station = Math.round(stage.station);
@@ -91,13 +92,17 @@ function Stage() {
       };
       const layoutObserver = new ResizeObserver(schedule);
 
-      window.addEventListener("scroll", schedule, { passive: true });
+      // Captured, because the phones' sideways swipe scrolls its own element.
+      window.addEventListener("scroll", schedule, {
+        passive: true,
+        capture: true,
+      });
       window.addEventListener("resize", schedule, { passive: true });
       layoutObserver.observe(document.body);
 
       teardown = () => {
         cancelAnimationFrame(frame);
-        window.removeEventListener("scroll", schedule);
+        window.removeEventListener("scroll", schedule, { capture: true });
         window.removeEventListener("resize", schedule);
         layoutObserver.disconnect();
         studio.dispose();
