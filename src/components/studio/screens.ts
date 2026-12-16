@@ -481,20 +481,25 @@ export function drawCapability(c: C, t: number, index: number, title: string) {
   }
 }
 
-/** The desk monitor: code being typed, built only from profile facts. */
+/** Characters a second, then how long the finished screen holds before it restarts. */
+const CODE_SPEED = 48;
+const CODE_HOLD = 6.5;
+
+/** The desk monitor, set large enough to read from the hero camera. Built only from profile facts. */
 export function drawCode(c: C, t: number, lines: string[]) {
   base(c, "");
-  const total = lines.join("").length;
-  let left = Math.floor((t * 16) % (total + 70));
-  lines.forEach((l, i) => {
-    const y = 138 + i * 54;
-    text(c, String(i + 1), 44, y, 24, "#4a4f60");
+  const shown = lines.slice(0, 6);
+  const total = shown.join("").length;
+  let left = Math.floor((t % (total / CODE_SPEED + CODE_HOLD)) * CODE_SPEED);
+  shown.forEach((l, i) => {
+    const y = 152 + i * 88;
+    text(c, String(i + 1), 40, y, 34, "#6a7084", 600);
     const s = l.slice(0, Math.max(0, left));
+    const last = i === shown.length - 1;
+    // The caret follows the typing, then waits at the end of the last line.
+    const caret = left > 0 && (left < l.length || last);
     left -= l.length;
-    text(c, s, 96, y, 31, i === 0 ? GOLD : i % 2 ? INK : SKY, 500);
-    if (left <= 0 && left > -l.length && t % 1 < 0.6) {
-      c.font = font(31, 500);
-      box(c, 100 + c.measureText(s).width, y - 27, 14, 32, 2, GOLD);
-    }
+    text(c, s, 96, y, 60, i === 0 ? GOLD : i % 2 ? INK : SKY, 700, W - 150);
+    if (caret && t % 1 < 0.6) box(c, 108 + c.measureText(s).width, y - 47, 22, 56, 3, GOLD);
   });
 }

@@ -338,18 +338,19 @@ export function createStudio(o: StudioOptions) {
   add(mark, 0, 0.175, 0.0068, lid);
 
   const monitor = new THREE.Group();
-  add(monitor, -0.93, 0.8, -0.22, desk);
+  add(monitor, -0.82, 0.8, -0.22, desk);
   monitor.rotation.y = 0.5;
   add(mesh(new THREE.CylinderGeometry(0.11, 0.12, 0.014, 32), darkMetal), 0, 0.007, 0, monitor);
   add(mesh(new THREE.CylinderGeometry(0.014, 0.014, 0.3, 12), darkMetal), 0, 0.15, -0.02, monitor);
-  add(rbox(0.82, 0.53, 0.03, 0.014, darkMetal), 0, 0.45, 0, monitor);
+  // Sits low on its stand: any higher and it hides more of the Burj Khalifa.
+  add(rbox(1.025, 0.6625, 0.03, 0.014, darkMetal), 0, 0.385, 0, monitor);
   add(
     new THREE.Mesh(
-      new THREE.PlaneGeometry(0.79, 0.494),
+      new THREE.PlaneGeometry(0.9875, 0.6172),
       new THREE.MeshBasicMaterial({ map: codeTex, toneMapped: false }),
     ),
     0,
-    0.45,
+    0.385,
     0.0155,
     monitor,
   );
