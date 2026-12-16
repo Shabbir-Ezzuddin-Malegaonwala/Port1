@@ -1,14 +1,13 @@
 import { SectionHeader } from "@/components/layout/SectionHeader";
-import { StackMarquee } from "@/components/sections/StackMarquee";
 import { Station } from "@/components/studio/Station";
 import { Reveal } from "@/components/ui/Reveal";
 import { stackGroups } from "@/content/career";
 
 export function Stack() {
   return (
-    <Station name="stack" band={<StackMarquee />}>
+    <Station name="stack">
       <SectionHeader
-        index="05"
+        index="06"
         label="Stack"
         title="A deep toolkit,"
         accent="chosen for outcomes"

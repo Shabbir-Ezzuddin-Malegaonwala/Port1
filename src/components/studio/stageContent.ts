@@ -1,6 +1,11 @@
+import { certifications, education, languages } from "@/content/career";
 import { capabilities, profile } from "@/content/profile";
 import { featuredWork } from "@/content/work";
+import { scriptSymbol } from "@/lib/scripts";
 import type { StudioOptions } from "./createStudio";
+
+const logosOf = (entries: { logo?: string }[]) =>
+  entries.flatMap(({ logo }) => logo ?? []);
 
 /**
  * The facts the scene draws. Kept out of StudioCanvas so it loads in the same
@@ -8,7 +13,7 @@ import type { StudioOptions } from "./createStudio";
  */
 export const stageContent: Pick<
   StudioOptions,
-  "capabilities" | "projects" | "code" | "frames"
+  "capabilities" | "projects" | "code" | "schools" | "certificates" | "scripts"
 > = {
   capabilities: capabilities.map((c) => c.title),
   projects: featuredWork.map(
@@ -27,11 +32,7 @@ export const stageContent: Pick<
     "Automation",
     ...profile.location.split(" | "),
   ],
-  frames: [
-    "/logos/mitwpu.png",
-    "/logos/tmv.png",
-    "/logos/google.png",
-    "/logos/ibm.png",
-    "/logos/itvedant.png",
-  ],
+  schools: logosOf(education),
+  certificates: logosOf(certifications),
+  scripts: languages.map(scriptSymbol),
 };

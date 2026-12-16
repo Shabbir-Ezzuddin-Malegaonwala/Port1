@@ -14,7 +14,7 @@ export function ContactCTA() {
     <Station name="contact" flush>
       <Reveal>
         <div className="flex items-center gap-4">
-          <span className="hud text-gold">08</span>
+          <span className="hud text-gold">09</span>
           <span className="hud">Contact</span>
         </div>
 

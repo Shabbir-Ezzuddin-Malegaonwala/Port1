@@ -2,7 +2,7 @@ import { ArrowUpRight } from "lucide-react";
 import { SectionHeader } from "@/components/layout/SectionHeader";
 import { Station } from "@/components/studio/Station";
 import { Reveal } from "@/components/ui/Reveal";
-import { education, experience } from "@/content/career";
+import { experience } from "@/content/career";
 
 export function Experience() {
   return (
@@ -61,30 +61,6 @@ export function Experience() {
           </ul>
         </Reveal>
       ))}
-
-      <div className="mt-16 grid gap-px overflow-hidden rounded-[var(--radius-card)] border border-hairline bg-hairline">
-        {education.map((e, i) => (
-          <Reveal
-            key={e.degree}
-            delay={i * 0.08}
-            className="bg-elevated/90 p-6 sm:p-7"
-          >
-            <span className="hud">{e.period}</span>
-            <h3 className="mt-3 text-lg font-semibold leading-snug tracking-[-0.02em]">
-              {e.degree}
-            </h3>
-            <a
-              href={e.href}
-              target="_blank"
-              rel="noreferrer"
-              className="mt-1 inline-block text-gold transition-opacity hover:opacity-75"
-            >
-              {e.school}
-            </a>
-            <p className="mt-4 leading-relaxed text-muted">{e.detail}</p>
-          </Reveal>
-        ))}
-      </div>
     </Station>
   );
 }

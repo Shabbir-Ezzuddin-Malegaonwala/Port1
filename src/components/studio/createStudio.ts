@@ -8,6 +8,7 @@ import { OutputPass } from "three/examples/jsm/postprocessing/OutputPass.js";
 import { createAgents } from "./agents";
 import { createCharacter, type Pose } from "./character";
 import { LOGOS } from "./logos";
+import { SCRIPT_FONT } from "@/lib/scripts";
 import { COMPACT_WIDTH } from "./scrollMap";
 import {
   H,
@@ -28,8 +29,10 @@ export const STATIONS = [
   "capabilities",
   "work",
   "experience",
+  "education",
   "stack",
-  "recognition",
+  "certifications",
+  "languages",
   "contact",
 ] as const;
 
@@ -47,8 +50,11 @@ export type StudioOptions = {
   capabilities: string[];
   projects: ProjectScreen[];
   code: string[];
-  /** Framed logos on the recognition wall. */
-  frames: string[];
+  /** Framed logos on the education and certification walls. */
+  schools: string[];
+  certificates: string[];
+  /** One letter of each language's script. */
+  scripts: string[];
   fontFamily: string;
 };
 
@@ -61,8 +67,10 @@ const WALL_Z = -3;
 const SCREEN_X = [7.4, 10.1, 12.8];
 const WORK_X = 18.2;
 const RACK_X = 24.6;
-const STACK_X = 30;
-const FRAME_X = 35.6;
+const EDU_X = 30.6;
+const STACK_X = 36.8;
+const CERT_X = 43;
+const LANG_X = 49.4;
 const PLINTH_Z = -1.5;
 
 /** The logo rings round him: two of six, squashed so they clear the wall. */
@@ -173,7 +181,7 @@ export function createStudio(o: StudioOptions) {
 
   // ---------------------------------------------------------------- room
   const X0 = -9;
-  const X1 = 41;
+  const X1 = 54.5;
   const len = X1 - X0;
   const mid = (X0 + X1) / 2;
 
@@ -216,8 +224,9 @@ export function createStudio(o: StudioOptions) {
     [4.9, 5.9],
     [14.5, 15.9],
     [20.6, 23.2],
-    [26.4, 32.6],
-    [38.4, 40.8],
+    [26.4, 28.2],
+    [33.4, 40.2],
+    [45.8, 53.9],
   ];
   const slatXs = slatZones.flatMap(([a, b]) =>
     Array.from({ length: Math.round((b - a) / 0.11) }, (_, i) => a + i * 0.11),
@@ -530,21 +539,14 @@ export function createStudio(o: StudioOptions) {
   ring.rotation.x = Math.PI / 2;
   add(ring, STACK_X, 0.125, PLINTH_Z);
 
-  // ---------------------------------------------------------------- recognition wall
+  // ---------------------------------------------------------------- framed logos
   let disposed = false;
   const loader = new THREE.TextureLoader();
-  const framePos: [number, number][] = [
-    [-1.2, 2.2],
-    [0, 2.2],
-    [1.2, 2.2],
-    [-0.6, 1.28],
-    [0.6, 1.28],
-  ];
-  o.frames.slice(0, 5).forEach((src, i) => {
-    const [dx, y] = framePos[i];
-    const x = FRAME_X + dx;
-    add(rbox(1.04, 0.76, 0.05, 0.015, brass), x, y, WALL_Z + 0.04);
-    add(mesh(new THREE.PlaneGeometry(0.96, 0.68), std(0xbfbab0, 0.9), false), x, y, WALL_Z + 0.067);
+  const mountMat = std(0xbfbab0, 0.9);
+  /** A lit logo in a brass frame, as large as the mount allows. */
+  const frameLogo = (src: string, x: number, y: number, w: number, h: number) => {
+    add(rbox(w, h, 0.05, 0.015, brass), x, y, WALL_Z + 0.04);
+    add(mesh(new THREE.PlaneGeometry(w - 0.08, h - 0.08), mountMat, false), x, y, WALL_Z + 0.067);
     const pic = new THREE.Mesh(
       new THREE.PlaneGeometry(1, 1),
       new THREE.MeshStandardMaterial({ transparent: true, opacity: 0, color: 0xbfbab0, roughness: 0.9 }),
@@ -558,7 +560,7 @@ export function createStudio(o: StudioOptions) {
       tex.colorSpace = THREE.SRGBColorSpace;
       tex.anisotropy = 8;
       const img = tex.image as HTMLImageElement;
-      const k = Math.min(0.74 / img.width, 0.46 / img.height);
+      const k = Math.min((w - 0.26) / img.width, (h - 0.3) / img.height);
       pic.scale.set(img.width * k, img.height * k, 1);
       pic.material.map = tex;
       pic.material.opacity = 1;
@@ -566,12 +568,81 @@ export function createStudio(o: StudioOptions) {
       // No loop is running to pick the logo up.
       if (o.reduced) update(0, true);
     });
-    const spot = mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.09, 14), brass);
-    if (i < 3) {
-      add(spot, x, 2.92, WALL_Z + 0.22);
-      add(pool(1.9, 1.9, 0xffd9a0, 0.3), x, 2.7, WALL_Z + 0.012);
-    }
+    const top = y + h / 2;
+    add(mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.09, 14), brass), x, top + 0.34, WALL_Z + 0.22);
+    add(pool(w * 1.8, 1.9, 0xffd9a0, 0.3), x, top + 0.12, WALL_Z + 0.012);
+  };
+  o.schools.slice(0, 2).forEach((src, i) => frameLogo(src, EDU_X + (i ? 0.82 : -0.82), 2.1, 1.54, 1.04));
+  o.certificates.slice(0, 3).forEach((src, i) => frameLogo(src, CERT_X + (i - 1) * 1.18, 2, 1.08, 1.08));
+
+  // Graduation cap, on its own plinth under the two university logos.
+  const CAP_Z = -2.25;
+  add(mesh(new THREE.CylinderGeometry(0.29, 0.33, 0.85, 40), std(0x23262f, 0.4, { metalness: 0.5 })), EDU_X, 0.425, CAP_Z);
+  const capRing = new THREE.Mesh(new THREE.TorusGeometry(0.295, 0.008, 8, 60), glowMat(GOLD, 1.5));
+  capRing.rotation.x = Math.PI / 2;
+  add(capRing, EDU_X, 0.852, CAP_Z);
+  const gradCap = new THREE.Group();
+  add(gradCap, EDU_X, 0.86, CAP_Z);
+  const felt = std(0x1f2c52, 0.85);
+  add(mesh(new THREE.CylinderGeometry(0.165, 0.18, 0.13, 32), felt), 0, 0.065, 0, gradCap);
+  const board = rbox(0.5, 0.022, 0.5, 0.008, felt);
+  board.rotation.y = Math.PI / 4;
+  add(board, 0, 0.14, 0, gradCap);
+  add(mesh(new THREE.SphereGeometry(0.018, 14, 10), brass), 0, 0.155, 0, gradCap);
+  const cord = mesh(new THREE.CylinderGeometry(0.005, 0.005, 0.3, 6), brass);
+  cord.rotation.z = Math.PI / 2;
+  add(cord, 0.15, 0.156, 0, gradCap);
+  add(mesh(new THREE.CylinderGeometry(0.006, 0.02, 0.17, 10), brass), 0.305, 0.075, 0, gradCap);
+
+  // ---------------------------------------------------------------- languages
+  const scriptFace = (symbol: string) =>
+    canvasTexture(384, 384, (c, w) => {
+      c.beginPath();
+      c.roundRect(64, 64, w - 128, w - 128, 48);
+      c.shadowColor = "rgba(231,189,111,.85)";
+      c.shadowBlur = 46;
+      c.fillStyle = "#171a24";
+      c.fill();
+      c.shadowBlur = 0;
+      c.lineWidth = 5;
+      c.strokeStyle = "#e7bd6f";
+      c.stroke();
+      c.textAlign = "center";
+      c.font = `600 142px ${SCRIPT_FONT}`;
+      // Scripts sit differently on the baseline, so centre the ink itself.
+      const ink = c.measureText(symbol);
+      c.shadowColor = "rgba(243,213,151,.7)";
+      c.shadowBlur = 20;
+      c.fillStyle = "#f3d597";
+      c.fillText(symbol, w / 2, w / 2 + (ink.actualBoundingBoxAscent - ink.actualBoundingBoxDescent) / 2);
+    });
+  const SCRIPT_POS: [number, number][] = [
+    [-1.35, 1.3],
+    [-0.92, 2.08],
+    [0, 2.5],
+    [0.92, 2.08],
+    [1.35, 1.3],
+  ];
+  const scriptBody = new RoundedBoxGeometry(0.52, 0.52, 0.07, 3, 0.03);
+  const scriptPlane = new THREE.PlaneGeometry(0.8, 0.8);
+  const scripts = o.scripts.slice(0, SCRIPT_POS.length).map((symbol) => {
+    const g = new THREE.Group();
+    g.add(mesh(scriptBody, darkMetal));
+    const face = new THREE.Mesh(
+      scriptPlane,
+      new THREE.MeshBasicMaterial({
+        map: scriptFace(symbol),
+        transparent: true,
+        depthWrite: false,
+        toneMapped: false,
+      }),
+    );
+    face.position.z = 0.04;
+    g.add(face);
+    scene.add(g);
+    return { g, face };
   });
+  add(pool(6, 4.4, 0xffc98a, 0.2), LANG_X, 1.9, WALL_Z + 0.09);
 
   // ---------------------------------------------------------------- the line
   // One track of light joins every station; the team walks along it.
@@ -579,7 +650,7 @@ export function createStudio(o: StudioOptions) {
   /** Further back, where the closer wall shots still see an agent head to foot. */
   const AGENT_BACK_Z = -0.85;
   const trackX0 = -3.6;
-  const trackX1 = 38.4;
+  const trackX1 = 52;
   add(mesh(new THREE.BoxGeometry(trackX1 - trackX0, 0.012, 0.16), darkMetal, false), (trackX0 + trackX1) / 2, 0.006, TRACK_Z);
   [-0.055, 0.055].forEach((dz) =>
     add(
@@ -641,8 +712,12 @@ export function createStudio(o: StudioOptions) {
         return { ...still, x: RACK_X + 1.65, z: -1.5, yaw: -0.55, headYaw: -0.3 };
       case "stack":
         return { ...still, x: STACK_X, z: -1.5, yaw: 0.1, headPitch: -0.22 };
-      case "recognition":
-        return { ...still, x: FRAME_X + 1.8, z: -1.9, yaw: -0.75, headYaw: -0.45, headPitch: -0.12 };
+      case "education":
+        return { ...still, x: EDU_X + (compact() ? 1.5 : 1.85), z: -1.9, yaw: -0.6, headYaw: -0.5 };
+      case "certifications":
+        return { ...still, x: CERT_X + (compact() ? 1.5 : 1.95), z: -1.9, yaw: -0.75, headYaw: -0.45, headPitch: -0.12 };
+      case "languages":
+        return { ...still, x: LANG_X, z: -1.5, yaw: 0.08, headPitch: -0.08 };
       default:
         return { ...still, x: 0, z: -1.24, yaw: 0.1, sit: 1, wave: 1 };
     }
@@ -670,8 +745,18 @@ export function createStudio(o: StudioOptions) {
         return compact()
           ? { p: [STACK_X + 0.6, 1.95, STACK_CAMERA_Z], t: [STACK_X, 1.65, PLINTH_Z] }
           : { p: [STACK_X + 0.38, 1.75, STACK_CAMERA_Z], t: [STACK_X - 0.22, 1.3, PLINTH_Z] };
-      case "recognition":
-        return { p: [FRAME_X + 0.9 - nudge(0.5), 1.65, 4.1], t: [FRAME_X + 0.75 - nudge(0.5), 1.28, -3] };
+      case "education":
+        return compact()
+          ? { p: [EDU_X + 0.45, 1.75, 4.4], t: [EDU_X + 0.33, 1.5, -3] }
+          : { p: [EDU_X + 0.45, 1.65, 4.5], t: [EDU_X + 0.2, 1.28, -3] };
+      case "certifications":
+        return compact()
+          ? { p: [CERT_X + 0.35, 1.75, 4.8], t: [CERT_X + 0.25, 1.5, -3] }
+          : { p: [CERT_X + 0.45, 1.65, 4.9], t: [CERT_X + 0.22, 1.28, -3] };
+      case "languages":
+        return compact()
+          ? { p: [LANG_X + 0.3, 1.85, 5], t: [LANG_X, 1.6, -1.5] }
+          : { p: [LANG_X + 0.15, 1.7, 4.7], t: [LANG_X - 0.22, 1.35, -1.5] };
       default:
         return { p: [1.1, 1.6, 3.15], t: [0, 1.15, -0.85] };
     }
@@ -876,6 +961,25 @@ export function createStudio(o: StudioOptions) {
       });
     }
     caps.forEach(({ g }) => (g.visible = showCaps));
+
+    // ---- the five scripts hover in an arch round him
+    const showScripts = Math.abs(s - stationIndex("languages")) < 1.3;
+    scripts.forEach(({ g, face }, i) => {
+      g.visible = showScripts;
+      if (!showScripts) return;
+      const [x, y] = SCRIPT_POS[i];
+      const spread = compact() ? 0.85 : 1;
+      const lift = compact() ? 0.5 : 1;
+      g.position.set(
+        LANG_X + x * spread,
+        (y > 2.2 ? 2.28 + (y - 2.28) * lift : y) + Math.sin(time * 0.8 + i * 1.3) * 0.03,
+        -1.62,
+      );
+      g.scale.setScalar(compact() ? 0.85 : 1);
+      g.rotation.set(0, -x * 0.16 + Math.sin(time * 0.5 + i) * 0.06, 0);
+      face.material.color.setScalar(0.92 + Math.sin(time * 1.1 + i * 1.7) * 0.08);
+    });
+    gradCap.rotation.y = -0.35 + Math.sin(time * 0.4) * 0.3;
 
     steam.forEach((p, i) => {
       const u = (time * 0.35 + i / 4) % 1;

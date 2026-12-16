@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { LogoPlate } from "@/components/ui/LogoPlate";
 import { Reveal } from "@/components/ui/Reveal";
 import { TapScale } from "@/components/ui/TapScale";
 import { profile } from "@/content/profile";
@@ -156,19 +157,9 @@ export default function AboutPage() {
             <Reveal
               key={e.degree}
               delay={i * 0.06}
-              className="panel flex flex-col gap-6 bg-elevated/60 p-7 sm:flex-row sm:items-center"
+              className="panel flex flex-col gap-6 bg-elevated/60 p-7"
             >
-              {e.logo && (
-                <span className="grid size-24 shrink-0 place-items-center self-start rounded-[var(--radius-card)] bg-white p-3 sm:self-center">
-                  <Image
-                    src={e.logo}
-                    alt=""
-                    width={96}
-                    height={96}
-                    className="h-full w-full object-contain"
-                  />
-                </span>
-              )}
+              {e.logo && <LogoPlate src={e.logo} className="h-36" />}
               <div>
                 <span className="hud">{e.period}</span>
                 <h3 className="mt-2 text-xl font-semibold leading-snug tracking-[-0.02em]">

@@ -6,8 +6,6 @@ type Props = {
   name: (typeof STATIONS)[number];
   label?: string;
   children: ReactNode;
-  /** Full-width content that closes the station, outside the copy column. */
-  band?: ReactNode;
   /** Whatever follows is opaque, so the phone panel must not fade out. */
   flush?: boolean;
   /** The first stop: tighter, so headline and action open in the first viewport. */
@@ -23,8 +21,7 @@ export function Station({
   name,
   label,
   children,
-  band,
-  flush = Boolean(band),
+  flush = false,
   lead = false,
 }: Props) {
   return (
@@ -47,7 +44,6 @@ export function Station({
           {children}
         </div>
       </div>
-      {band}
     </section>
   );
 }

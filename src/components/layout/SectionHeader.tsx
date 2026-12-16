@@ -2,7 +2,8 @@ import { Reveal } from "@/components/ui/Reveal";
 
 type Props = {
   index: string;
-  label: string;
+  /** Left out when the title already is the one-word label. */
+  label?: string;
   title: string;
   accent?: string;
   lede?: string;
@@ -14,7 +15,7 @@ export function SectionHeader({ index, label, title, accent, lede }: Props) {
       <Reveal>
         <div className="flex items-center gap-4 border-b border-hairline pb-4">
           <span className="hud text-gold">{index}</span>
-          <span className="hud">{label}</span>
+          {label && <span className="hud">{label}</span>}
           <span className="rule flex-1" aria-hidden />
         </div>
       </Reveal>

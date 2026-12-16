@@ -329,52 +329,6 @@ body {
   }
 }
 
-/* Continuous logo marquee: duplicated track, edge fade mask, pause on
-   hover/focus and on prefers-reduced-motion (handled by the rule above). */
-.marquee {
-  position: relative;
-  overflow: hidden;
-  mask-image: linear-gradient(
-    to right,
-    transparent,
-    black 8%,
-    black 92%,
-    transparent
-  );
-  -webkit-mask-image: linear-gradient(
-    to right,
-    transparent,
-    black 8%,
-    black 92%,
-    transparent
-  );
-}
-
-.marquee-track {
-  display: flex;
-  width: max-content;
-  animation: marquee-scroll 36s linear infinite;
-}
-
-.marquee-reverse .marquee-track {
-  animation-direction: reverse;
-}
-
-.marquee:hover .marquee-track,
-.marquee:focus-within .marquee-track,
-.marquee-group[data-paused="true"] .marquee-track {
-  animation-play-state: paused;
-}
-
-@keyframes marquee-scroll {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-
 /* CSS-only depth: perspective lives inside the transform itself, so no
    parent wrapper is needed. Fixed hover angle, not mouse-tracked. */
 .tilt {
