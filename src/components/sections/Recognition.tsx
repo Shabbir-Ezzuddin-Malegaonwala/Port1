@@ -20,7 +20,7 @@ export function Recognition() {
       <div className="space-y-12">
         <div>
           <p className="hud">Certifications</p>
-          <ul className="mt-5 space-y-px overflow-hidden rounded-[var(--radius-card)] border border-hairline bg-hairline">
+          <ul className="mt-5 divide-y divide-hairline overflow-hidden rounded-[var(--radius-card)] border border-hairline bg-elevated">
             {certifications.map((c, i) => {
               const body = (
                 <>
@@ -49,7 +49,7 @@ export function Recognition() {
                   key={c.name}
                   as="li"
                   delay={i * 0.06}
-                  className="tilt bg-elevated/90"
+                  className="tilt bg-elevated"
                 >
                   {c.link ? (
                     <a

@@ -15,7 +15,7 @@ export function Stack() {
         lede="Every technology here is in production somewhere. The tool changes; the outcome does not."
       />
 
-      <div className="space-y-px overflow-hidden rounded-[var(--radius-card)] border border-hairline bg-hairline">
+      <div className="divide-y divide-hairline overflow-hidden rounded-[var(--radius-card)] border border-hairline bg-elevated">
         {stackGroups.map((group, i) => (
           <Reveal
             key={group.label}
