@@ -68,6 +68,11 @@ scrolling moves the camera between them.
 For its own illustration, write a draw function in `studio/screens.ts` and add it to `VIEWS`
 under the case study's slug. Take every word from the `ProjectScreen` passed in.
 
+**Adding a real screenshot:** save it as `public/projects/<slug>.webp`, 1600x1000, and set
+`screenshot: { src: "/projects/<slug>.webp", alt: "…" }` on the case study. It then replaces the
+illustration on the wall screen (title bar kept, cropped from the top) and the stock cover on
+the work card and case study page. Without it nothing changes and no placeholder shows.
+
 ---
 
 ## Architecture

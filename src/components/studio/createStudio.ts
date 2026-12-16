@@ -433,6 +433,21 @@ export function createStudio(o: StudioOptions) {
   const capScreens = SCREEN_X.map((x) => makeScreen(x, 1.72, 2.1));
   const workScreen = makeScreen(WORK_X, 1.78, 2.75);
 
+  // Real captures, fetched the first time their project is about to be shown.
+  const shots = new Map<string, HTMLImageElement>();
+  const shotOf = ({ screenshot }: ProjectScreen) => {
+    if (!screenshot) return null;
+    let img = shots.get(screenshot);
+    if (!img) {
+      img = new Image();
+      // No loop is running to pick the picture up.
+      if (o.reduced) img.onload = () => update(0, true);
+      img.src = screenshot;
+      shots.set(screenshot, img);
+    }
+    return img.complete && img.naturalWidth ? img : null;
+  };
+
   const refreshScreens = () => {
     capScreens.forEach((s, i) => {
       drawCapability(s.ctx, 6.5, i, o.capabilities[i] ?? "");
@@ -884,7 +899,7 @@ export function createStudio(o: StudioOptions) {
         const gone = sliding ? 1 - Math.pow(1 - (time - shownAt) / SLIDE, 3) : 1;
         ctx.save();
         ctx.translate((1 - gone) * W * slideFrom, 0);
-        drawProject(ctx, snap ? 6 : time - shownAt, o.projects[shown]);
+        drawProject(ctx, snap ? 6 : time - shownAt, o.projects[shown], shotOf(o.projects[shown]));
         ctx.restore();
         if (sliding) ctx.drawImage(outgoing, -gone * W * slideFrom, 0);
         tex.needsUpdate = true;
@@ -1022,6 +1037,7 @@ export function createStudio(o: StudioOptions) {
     dispose() {
       disposed = true;
       stop();
+      shots.forEach((img) => (img.onload = null));
       canvas.removeEventListener("webglcontextrestored", onContextRestored);
       window.removeEventListener("resize", onResize);
       window.removeEventListener("pointermove", onMove);

@@ -34,6 +34,11 @@ export type CaseStudy = {
   decisions: { title: string; body: string }[];
   results: Metric[];
   links?: { label: string; href: string }[];
+  /**
+   * A real capture of the product: public/projects/<slug>.webp, 1600x1000. It
+   * replaces the stock cover and the drawn illustration on the wall screen.
+   */
+  screenshot?: { src: string; alt: string };
 };
 
 export type SideProject = {

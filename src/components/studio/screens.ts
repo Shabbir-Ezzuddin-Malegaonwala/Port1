@@ -9,6 +9,8 @@ export type ProjectScreen = {
   /** Architecture layers from the case study, used as on-screen labels. */
   layers: { label: string; nodes: string[] }[];
   results: { value: string; label: string }[];
+  /** Image path. Shown under the title bar in place of the illustration. */
+  screenshot?: string;
 };
 
 type C = CanvasRenderingContext2D;
@@ -415,8 +417,20 @@ const VIEWS: Record<string, (c: C, t: number, p: ProjectScreen) => void> = {
   stockpilot: stock,
 };
 
-export function drawProject(c: C, t: number, p: ProjectScreen) {
+/** The area under the title bar drawn by base(). */
+const BAR = 80;
+
+/** Cover fit, anchored to the top: that is where a product shows its header. */
+function screenshot(c: C, img: HTMLImageElement) {
+  const h = H - BAR;
+  const k = Math.max(W / img.naturalWidth, h / img.naturalHeight);
+  const sw = W / k;
+  c.drawImage(img, (img.naturalWidth - sw) / 2, 0, sw, h / k, 0, BAR, W, h);
+}
+
+export function drawProject(c: C, t: number, p: ProjectScreen, img?: HTMLImageElement | null) {
   base(c, p.title);
+  if (img) return screenshot(c, img);
   (VIEWS[p.slug] ?? ((cc, _t, pp) => stats(cc, pp, 356, 108, 312)))(c, t, p);
 }
 

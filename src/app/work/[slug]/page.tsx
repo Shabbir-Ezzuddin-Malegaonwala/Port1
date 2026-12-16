@@ -95,22 +95,37 @@ export default async function CaseStudyPage({
         </ul>
       </header>
 
-      <div aria-hidden className="panel relative mt-12 p-3">
-        <div className="relative aspect-[3/1] overflow-hidden rounded-[calc(var(--radius-card)-12px)]">
-          <Image
-            src={coverImagePath(study.slug)}
-            alt=""
-            fill
-            sizes="(min-width: 1400px) 1296px, 100vw"
-            className={cn(
-              coverImageClassName(study.slug),
-              "grayscale contrast-[0.92] brightness-[1.12]",
-            )}
-            priority
-          />
-          <div className="cover-photo-overlay absolute inset-0" />
+      {study.screenshot ? (
+        <div className="panel relative mt-12 p-3">
+          <div className="relative aspect-[16/10] overflow-hidden rounded-[calc(var(--radius-card)-12px)]">
+            <Image
+              src={study.screenshot.src}
+              alt={study.screenshot.alt}
+              fill
+              sizes="(min-width: 1400px) 1296px, 100vw"
+              className="object-cover object-top"
+              priority
+            />
+          </div>
         </div>
-      </div>
+      ) : (
+        <div aria-hidden className="panel relative mt-12 p-3">
+          <div className="relative aspect-[3/1] overflow-hidden rounded-[calc(var(--radius-card)-12px)]">
+            <Image
+              src={coverImagePath(study.slug)}
+              alt=""
+              fill
+              sizes="(min-width: 1400px) 1296px, 100vw"
+              className={cn(
+                coverImageClassName(study.slug),
+                "grayscale contrast-[0.92] brightness-[1.12]",
+              )}
+              priority
+            />
+            <div className="cover-photo-overlay absolute inset-0" />
+          </div>
+        </div>
+      )}
 
       <Section index="01" label="The opportunity">
         <p className="max-w-2xl text-pretty text-lg leading-relaxed text-ink/85">

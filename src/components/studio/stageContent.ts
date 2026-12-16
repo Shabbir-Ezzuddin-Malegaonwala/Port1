@@ -11,12 +11,15 @@ export const stageContent: Pick<
   "capabilities" | "projects" | "code" | "frames"
 > = {
   capabilities: capabilities.map((c) => c.title),
-  projects: featuredWork.map(({ slug, title, architecture, results }) => ({
-    slug,
-    title,
-    layers: architecture.layers,
-    results,
-  })),
+  projects: featuredWork.map(
+    ({ slug, title, architecture, results, screenshot }) => ({
+      slug,
+      title,
+      layers: architecture.layers,
+      results,
+      screenshot: screenshot?.src,
+    }),
+  ),
   code: [
     profile.fullName,
     profile.role,

@@ -14,7 +14,6 @@ function ProjectPanel({ study, index }: { study: CaseStudy; index: number }) {
   return (
     <div data-project={index} className="work-panel">
       <div className="work-fit">
-        {" "}
         <article className="group relative flex h-full flex-col max-[1024px]:rounded-[var(--radius-card)] max-[1024px]:border max-[1024px]:border-hairline max-[1024px]:bg-elevated max-[1024px]:p-6 min-[1024px]:h-auto">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
             <span className="hud text-gold">
