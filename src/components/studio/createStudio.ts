@@ -870,19 +870,39 @@ export function createStudio(o: StudioOptions) {
     else renderer.render(scene, camera);
   }
 
-  // Slower GPUs trade a little sharpness for a steady frame rate.
+  // Slower GPUs trade a little sharpness for a steady frame rate. If a step down
+  // buys no speed, the browser is capping frames (battery saver), so undo it.
+  const fullRatio = renderer.getPixelRatio();
+  let tuning = true;
   let sampled = 0;
   let slow = 0;
+  let total = 0;
+  let before = 0;
+  const setRatio = (ratio: number) => {
+    renderer.setPixelRatio(ratio);
+    resize();
+  };
   const tune = (ms: number) => {
+    if (!tuning || ms > 250) return;
     sampled++;
+    total += ms;
     if (ms > 21) slow++;
     if (sampled < 90) return;
-    const ratio = renderer.getPixelRatio();
-    if (slow > 40 && ratio > 0.8) {
-      renderer.setPixelRatio(Math.max(0.8, ratio * 0.86));
-      resize();
+
+    const average = total / sampled;
+    const struggling = slow > 40;
+    const stepFailed = before > 0 && average > before * 0.9;
+    sampled = slow = total = before = 0;
+
+    if (stepFailed) {
+      tuning = false;
+      setRatio(fullRatio);
+      return;
     }
-    sampled = slow = 0;
+    const ratio = renderer.getPixelRatio();
+    if (!struggling || ratio <= 0.8) return;
+    before = average;
+    setRatio(Math.max(0.8, ratio * 0.86));
   };
 
   const loop = (now: number) => {
