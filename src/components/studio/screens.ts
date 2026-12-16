@@ -337,7 +337,7 @@ export function workflow(c: C, t: number, labels: string[]) {
     c.scale(k, k);
     box(c, -108, -46, 216, 92, 22, "#1e222d", tint[i]);
     box(c, -90, -20, 40, 40, 12, tint[i]);
-    const label = labels[i % labels.length];
+    const label = labels[i];
     if (label) text(c, label, -38, 9, 22, INK, 600, 136);
     else {
       box(c, -36, -16, 118 - (i % 3) * 16, 12, 6, "#6a7288");
@@ -397,7 +397,10 @@ function stock(c: C, t: number, p: ProjectScreen) {
     const y = 108 + i * 166;
     box(c, 666, y, 318, 150, 22, i === Math.floor(t / 1.6) % 3 ? "#2c2618" : CARD, i === Math.floor(t / 1.6) % 3 ? GOLD : LINE);
     tick(c, 706, y + 46, 16, GOLD);
-    text(c, a, 692, y + 112, 24, INK, 600, 270);
+    let size = 21;
+    c.font = font(size, 600);
+    while (size > 12 && c.measureText(a).width > 270) c.font = font(--size, 600);
+    text(c, a, 692, y + 112, size, INK, 600, 270);
   });
 }
 
