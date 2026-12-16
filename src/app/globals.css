@@ -1,34 +1,35 @@
 @import "tailwindcss";
 
 /* ==========================================================================
-   SEM Corp — "Bamboo" design system
-   Matched to bamboo-card.com: pure black canvas, one neon-lime accent, fully
-   rounded shapes, flat filled surfaces, a single bold geometric sans
-   (Bricolage Grotesque) throughout. Single always-dark theme — no toggle.
+   SEM Corp — "Night studio" design system
+   A studio after dark: blue-black canvas, warm ivory ink, one lamplight-gold
+   accent, rounded flat surfaces. Manrope throughout, with Instrument Serif
+   italic for the accent phrase. Single always-dark theme — no toggle.
    ========================================================================== */
 
 :root {
-  --canvas: #000000;
-  --elevated: #121212;
-  --overlay: #1a1a1a;
-  --hairline: rgba(255, 255, 255, 0.1);
-  --hairline-strong: rgba(255, 255, 255, 0.18);
+  --canvas: #0a0b10;
+  --elevated: #14161e;
+  --overlay: #1c1f29;
+  --hairline: rgba(246, 242, 234, 0.12);
+  --hairline-strong: rgba(246, 242, 234, 0.2);
 
-  --ink: #ffffff;
-  --ink-cool: #e4e4e4;
-  --muted: rgba(255, 255, 255, 0.6);
-  --faint: rgba(255, 255, 255, 0.35);
+  --ink: #f6f2ea;
+  --ink-cool: #dcd9d2;
+  --muted: rgba(246, 242, 234, 0.68);
+  --faint: rgba(246, 242, 234, 0.42);
 
-  --gold: #84f718;
-  --gold-bright: #a6fb52;
-  --gold-dim: #5a9e12;
-  --gold-rgb: 132 247 24;
+  --gold: #e7bd6f;
+  --gold-bright: #f3d597;
+  --gold-dim: #a8823f;
+  --gold-rgb: 231 189 111;
 
   --live: #6f8f6a;
-  --shadow: 0 24px 48px -12px rgb(0 0 0 / 0.85);
+  --shadow-rgb: 4 5 9;
+  --shadow: 0 24px 48px -12px rgb(var(--shadow-rgb) / 0.85);
 
   --radius-pill: 999px;
-  --radius-card: 28px;
+  --radius-card: 20px;
 }
 
 @theme inline {
@@ -46,7 +47,7 @@
   --color-gold-dim: var(--gold-dim);
   --color-live: var(--live);
 
-  --font-sans: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
 
   --ease-reveal: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -58,17 +59,18 @@
    ========================================================================== */
 
 html {
-  background: #000000;
-  color: #ffffff;
+  background: #0a0b10;
+  color: #f6f2ea;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
 }
 
+/* No background here: an opaque body would hide the fixed -z-10 layers (the
+   studio scene and Aurora) that sit between it and html. */
 body {
-  background: var(--canvas);
   color: var(--ink);
-  font-family: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
   font-size: 1rem;
   font-weight: 400;
   line-height: 1.7;
@@ -85,192 +87,198 @@ body {
   outline-offset: 3px;
 }
 
-/* ==========================================================================
+/* Primitives live in the components layer so a utility on the same element
+   (`hud text-gold`, `panel bg-elevated/60`) wins over the primitive's default. */
+@layer components {
+  /* ==========================================================================
    Typography primitives
    ========================================================================== */
 
-.display {
-  font-family: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
-  font-weight: 700;
-  line-height: 1.05;
-  letter-spacing: -0.02em;
-}
+  .display {
+    font-family: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+    font-weight: 700;
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+  }
 
-/* The signature move: one bold lime phrase inside an otherwise white headline. */
-.accent {
-  font-family: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
-  font-weight: 700;
-  color: var(--gold);
-}
+  /* The signature move: one gold serif phrase inside an otherwise ivory headline. */
+  .accent {
+    font-family: var(--font-instrument-serif), ui-serif, Georgia, serif;
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    color: var(--gold);
+  }
 
-.hud {
-  font-family: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
-  font-size: 0.625rem;
-  font-weight: 600;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  color: var(--muted);
-  line-height: 1.4;
-}
+  .hud {
+    font-family: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    line-height: 1.4;
+  }
 
-.tabular {
-  font-family: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
-  font-variant-numeric: tabular-nums;
-  font-feature-settings: "tnum" 1;
-  letter-spacing: -0.01em;
-}
+  .tabular {
+    font-family: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1;
+    letter-spacing: -0.01em;
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    Structure — hairlines, flat rounded panels
    ========================================================================== */
 
-.rule {
-  height: 1px;
-  background: var(--hairline);
-}
+  .rule {
+    height: 1px;
+    background: var(--hairline);
+  }
 
-.rule-fade {
-  height: 1px;
-  background: linear-gradient(
-    to right,
-    var(--hairline-strong),
-    var(--hairline) 40%,
-    transparent
-  );
-}
+  .rule-fade {
+    height: 1px;
+    background: linear-gradient(
+      to right,
+      var(--hairline-strong),
+      var(--hairline) 40%,
+      transparent
+    );
+  }
 
-/* Cards and panels: flat fill, soft-large radius, a hint of a border for
-   definition against pure black rather than a bounding hairline. */
-.panel {
-  background: var(--elevated);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  border-radius: var(--radius-card);
-  position: relative;
-}
+  /* Cards and panels: flat fill, soft-large radius, a hint of a border for
+   definition against the canvas rather than a bounding hairline. */
+  .panel {
+    background: var(--elevated);
+    border: 1px solid rgba(246, 242, 234, 0.08);
+    border-radius: var(--radius-card);
+    position: relative;
+  }
 
-.radial-lift {
-  background-image: radial-gradient(
-    ellipse at 50% 0%,
-    rgb(var(--gold-rgb) / 0.05) 0%,
-    transparent 70%
-  );
-}
+  .radial-lift {
+    background-image: radial-gradient(
+      ellipse at 50% 0%,
+      rgb(var(--gold-rgb) / 0.05) 0%,
+      transparent 70%
+    );
+  }
 
-.grain {
-  position: fixed;
-  inset: 0;
-  z-index: 60;
-  pointer-events: none;
-  opacity: 0.03;
-  mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
-}
+  .grain {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    pointer-events: none;
+    opacity: 0.03;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
 
-/* ==========================================================================
+  /* ==========================================================================
    Controls — pill-shaped, flat fill
    ========================================================================== */
 
-.btn-primary {
-  font-family: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
-  font-size: 0.6875rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  background: var(--gold);
-  color: #000000;
-  border-radius: var(--radius-pill);
-  padding: 0.95rem 1.6rem;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  transition:
-    background 0.35s var(--ease-reveal),
-    box-shadow 0.35s var(--ease-reveal);
-}
+  .btn-primary {
+    font-family: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    background: var(--gold);
+    color: var(--canvas);
+    border-radius: var(--radius-pill);
+    padding: 0.95rem 1.6rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    transition:
+      background 0.35s var(--ease-reveal),
+      box-shadow 0.35s var(--ease-reveal);
+  }
 
-.btn-primary:hover {
-  background: var(--gold-bright);
-  box-shadow: 0 0 16px rgb(var(--gold-rgb) / 0.35);
-}
+  .btn-primary:hover {
+    background: var(--gold-bright);
+    box-shadow: 0 0 16px rgb(var(--gold-rgb) / 0.35);
+  }
 
-.btn-ghost {
-  font-family: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
-  font-size: 0.6875rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  background: var(--elevated);
-  color: var(--ink);
-  border-radius: var(--radius-pill);
-  padding: 0.95rem 1.6rem;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  transition:
-    background 0.35s var(--ease-reveal),
-    color 0.35s var(--ease-reveal);
-}
+  .btn-ghost {
+    font-family: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    background: var(--elevated);
+    color: var(--ink);
+    border-radius: var(--radius-pill);
+    padding: 0.95rem 1.6rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    transition:
+      background 0.35s var(--ease-reveal),
+      color 0.35s var(--ease-reveal);
+  }
 
-.btn-ghost:hover {
-  background: rgb(var(--gold-rgb) / 0.12);
-  color: var(--gold);
-}
+  .btn-ghost:hover {
+    background: rgb(var(--gold-rgb) / 0.12);
+    color: var(--gold);
+  }
 
-.chip {
-  font-family: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
-  font-size: 0.5625rem;
-  font-weight: 600;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--ink-cool);
-  background: var(--elevated);
-  border-radius: var(--radius-pill);
-  padding: 0.4rem 0.75rem;
-  white-space: nowrap;
-}
+  .chip {
+    font-family: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+    font-size: 0.5625rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-cool);
+    background: var(--elevated);
+    border-radius: var(--radius-pill);
+    padding: 0.4rem 0.75rem;
+    white-space: nowrap;
+  }
 
-/* Editorial link: hairline rule offset below, warms and extends on hover. */
-.link-rule {
-  position: relative;
-  color: var(--ink);
-  transition: color 0.3s var(--ease-reveal);
-}
+  /* Editorial link: hairline rule offset below, warms and extends on hover. */
+  .link-rule {
+    position: relative;
+    color: var(--ink);
+    transition: color 0.3s var(--ease-reveal);
+  }
 
-.link-rule::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: -6px;
-  width: 1.75rem;
-  height: 1px;
-  background: var(--hairline-strong);
-  transition:
-    width 0.4s var(--ease-reveal),
-    background 0.4s var(--ease-reveal);
-}
+  .link-rule::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 1.75rem;
+    height: 1px;
+    background: var(--hairline-strong);
+    transition:
+      width 0.4s var(--ease-reveal),
+      background 0.4s var(--ease-reveal);
+  }
 
-.link-rule:hover {
-  color: var(--gold);
-}
+  .link-rule:hover {
+    color: var(--gold);
+  }
 
-.link-rule:hover::after {
-  width: 100%;
-  background: var(--gold);
-}
+  .link-rule:hover::after {
+    width: 100%;
+    background: var(--gold);
+  }
 
-/* Ledger rows: hairline-separated index, warms on hover. */
-.ledger-row {
-  border-top: 1px solid var(--hairline);
-  padding-block: 1.25rem;
-  transition: background 0.35s var(--ease-reveal);
-}
+  /* Ledger rows: hairline-separated index, warms on hover. */
+  .ledger-row {
+    border-top: 1px solid var(--hairline);
+    padding-block: 1.25rem;
+    transition: background 0.35s var(--ease-reveal);
+  }
 
-.ledger-row:last-child {
-  border-bottom: 1px solid var(--hairline);
-}
+  .ledger-row:last-child {
+    border-bottom: 1px solid var(--hairline);
+  }
 
-.ledger-row:hover {
-  background: rgb(var(--gold-rgb) / 0.05);
+  .ledger-row:hover {
+    background: rgb(var(--gold-rgb) / 0.05);
+  }
 }
 
 /* ==========================================================================
@@ -356,7 +364,7 @@ body {
    parent wrapper is needed. Fixed hover angle, not mouse-tracked. */
 .tilt {
   transform-style: preserve-3d;
-  box-shadow: 0 4px 12px -6px rgb(0 0 0 / 0.5);
+  box-shadow: 0 4px 12px -6px rgb(var(--shadow-rgb) / 0.5);
   transition:
     transform 0.4s var(--ease-reveal),
     box-shadow 0.4s var(--ease-reveal);
@@ -366,16 +374,16 @@ body {
   transform: perspective(900px) translateY(-4px) rotateX(2.5deg)
     rotateY(-2.5deg);
   box-shadow:
-    0 30px 50px -16px rgb(0 0 0 / 0.85),
-    0 10px 24px -10px rgb(0 0 0 / 0.6);
+    0 30px 50px -16px rgb(var(--shadow-rgb) / 0.85),
+    0 10px 24px -10px rgb(var(--shadow-rgb) / 0.6);
 }
 
 @media (prefers-reduced-motion: reduce) {
   .tilt:hover {
     transform: none;
     box-shadow:
-      0 30px 50px -16px rgb(0 0 0 / 0.85),
-      0 10px 24px -10px rgb(0 0 0 / 0.6);
+      0 30px 50px -16px rgb(var(--shadow-rgb) / 0.85),
+      0 10px 24px -10px rgb(var(--shadow-rgb) / 0.6);
   }
 }
 
@@ -413,6 +421,20 @@ body {
   .proof-card[data-expanded="true"] {
     transform: none;
   }
+}
+
+/* Lifts the whole grid cell: each cell's reveal wrapper can be a stacking
+   context of its own, which would trap the card's z-index inside it. */
+.proof-cell {
+  position: relative;
+}
+
+.proof-cell:has(
+  .proof-card:hover,
+  .proof-card:focus-visible,
+  .proof-card[data-expanded="true"]
+) {
+  z-index: 20;
 }
 
 .proof-fade {
@@ -465,9 +487,9 @@ body {
     ),
     linear-gradient(
       135deg,
-      rgba(0, 0, 0, 0.55) 0%,
-      rgba(0, 0, 0, 0.3) 55%,
-      rgba(0, 0, 0, 0.5) 100%
+      rgb(10 11 16 / 0.55) 0%,
+      rgb(10 11 16 / 0.3) 55%,
+      rgb(10 11 16 / 0.5) 100%
     );
 }
 
@@ -480,7 +502,40 @@ body {
       rgb(var(--gold-rgb) / 0.16),
       transparent 50%
     ),
-    linear-gradient(rgba(0, 0, 0, 0.82), rgba(0, 0, 0, 0.82));
+    linear-gradient(rgb(10 11 16 / 0.82), rgb(10 11 16 / 0.82));
+}
+
+/* ==========================================================================
+   Studio stations — copy over the fixed 3D scene (components/studio)
+   ========================================================================== */
+
+/* Wide: copy sits straight on the scrim, so a soft shadow guards contrast
+   where the scene is bright. */
+.station-copy {
+  text-shadow: 0 0 18px rgb(10 11 16 / 0.9);
+}
+
+.station-copy :is(.btn-primary, .btn-ghost, .bg-gold) {
+  text-shadow: none;
+}
+
+/* Phone: the scene shows through the space above, then this panel takes over. */
+@media (width < 900px) {
+  .station-copy {
+    --panel: rgb(10 11 16 / 0.94);
+    background: linear-gradient(
+      to bottom,
+      transparent,
+      var(--panel) 80px,
+      var(--panel) calc(100% - 72px),
+      transparent
+    );
+    text-shadow: none;
+  }
+
+  .station-copy-flush {
+    background: linear-gradient(to bottom, transparent, var(--panel) 80px);
+  }
 }
 
 /* Lenis */

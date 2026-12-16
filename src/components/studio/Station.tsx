@@ -37,7 +37,7 @@ export function Station({
       >
         <div
           className={cn(
-            "station-copy px-6 pt-16 sm:px-10 min-[900px]:w-[min(560px,42vw)] min-[900px]:p-0",
+            "station-copy px-6 pt-16 sm:max-[900px]:px-10 min-[900px]:w-[min(560px,42vw)] min-[900px]:p-0",
             flush ? "station-copy-flush pb-16" : "pb-24",
           )}
         >

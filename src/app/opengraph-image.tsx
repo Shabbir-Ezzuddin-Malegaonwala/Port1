@@ -14,7 +14,7 @@ export default function OpengraphImage() {
         display: "flex",
         flexDirection: "column",
         justifyContent: "space-between",
-        background: "#000000",
+        background: "#0a0b10",
         padding: "72px 80px",
         fontFamily: "sans-serif",
       }}
@@ -30,7 +30,7 @@ export default function OpengraphImage() {
         />
         <div
           style={{
-            color: "rgba(255,255,255,0.6)",
+            color: "rgba(246,242,234,0.68)",
             fontSize: 22,
             letterSpacing: 6,
             textTransform: "uppercase",
@@ -43,7 +43,7 @@ export default function OpengraphImage() {
       <div style={{ display: "flex", flexDirection: "column" }}>
         <div
           style={{
-            color: "#ffffff",
+            color: "#f6f2ea",
             fontSize: 104,
             fontWeight: 700,
             letterSpacing: -4,
@@ -54,7 +54,7 @@ export default function OpengraphImage() {
         </div>
         <div
           style={{
-            color: "#84f718",
+            color: "#e7bd6f",
             fontSize: 104,
             fontWeight: 700,
             letterSpacing: -4,
@@ -65,7 +65,7 @@ export default function OpengraphImage() {
         </div>
         <div
           style={{
-            color: "rgba(255,255,255,0.6)",
+            color: "rgba(246,242,234,0.68)",
             fontSize: 30,
             marginTop: 28,
           }}
@@ -78,7 +78,7 @@ export default function OpengraphImage() {
         style={{
           display: "flex",
           gap: 56,
-          borderTop: "1px solid rgba(255,255,255,0.1)",
+          borderTop: "1px solid rgba(246,242,234,0.12)",
           paddingTop: 32,
         }}
       >
@@ -88,10 +88,10 @@ export default function OpengraphImage() {
           ["100+", "production AI capabilities"],
         ].map(([value, label]) => (
           <div key={label} style={{ display: "flex", flexDirection: "column" }}>
-            <div style={{ color: "#84f718", fontSize: 38 }}>{value}</div>
+            <div style={{ color: "#e7bd6f", fontSize: 38 }}>{value}</div>
             <div
               style={{
-                color: "rgba(255,255,255,0.6)",
+                color: "rgba(246,242,234,0.68)",
                 fontSize: 20,
                 marginTop: 6,
               }}

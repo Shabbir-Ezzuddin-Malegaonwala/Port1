@@ -18,7 +18,7 @@ const NAV = [
 
 export function Footer() {
   return (
-    <footer className="mt-32 border-t border-hairline">
+    <footer className="border-t border-hairline bg-canvas">
       <div className="mx-auto max-w-6xl px-6 py-16 sm:px-10">
         <div className="flex flex-col gap-12 md:flex-row md:justify-between">
           <div className="max-w-sm">

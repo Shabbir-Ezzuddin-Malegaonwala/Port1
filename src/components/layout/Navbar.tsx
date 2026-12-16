@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowUpRight, Menu, X } from "lucide-react";
@@ -16,7 +17,14 @@ const LINKS = [
 
 const TAP_SCALE = { whileHover: { scale: 1.02 }, whileTap: { scale: 0.98 } };
 
+/** "page" on the route itself, "true" on anything nested under it. */
+function currentState(pathname: string, href: string) {
+  if (pathname === href) return "page";
+  return pathname.startsWith(`${href}/`) ? "true" : undefined;
+}
+
 export function Navbar() {
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -65,15 +73,15 @@ export function Navbar() {
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-50 border-b transition-colors duration-500",
+        "fixed inset-x-0 top-0 z-50 transition-colors duration-500 max-md:border-b md:pointer-events-none md:px-4 md:pt-4",
         scrolled
-          ? "border-hairline bg-canvas/85 backdrop-blur-xl"
-          : "border-transparent bg-transparent",
+          ? "max-md:border-hairline max-md:bg-canvas/85 max-md:backdrop-blur-xl"
+          : "max-md:border-transparent",
       )}
     >
       <nav
         aria-label="Primary"
-        className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4 sm:px-10"
+        className="flex items-center justify-between px-6 py-4 sm:max-md:px-10 md:pointer-events-auto md:mx-auto md:grid md:w-full md:max-w-3xl md:grid-cols-[1fr_auto_1fr] md:rounded-full md:border md:border-hairline md:bg-canvas/75 md:py-2 md:pl-6 md:pr-2 md:backdrop-blur-xl"
       >
         <Link href="/" className="group flex items-baseline gap-2.5">
           <span className="text-gold transition-transform duration-300 group-hover:-translate-y-0.5">
@@ -84,25 +92,27 @@ export function Navbar() {
           </span>
         </Link>
 
-        <div className="hidden items-center gap-7 md:flex">
+        <div className="hidden items-center gap-1 md:flex">
           {LINKS.map((l) => (
             <Link
               key={l.href}
               href={l.href}
-              className="hud hover:text-gold transition-colors"
+              aria-current={currentState(pathname, l.href)}
+              className="rounded-full px-3.5 py-2 text-sm font-medium text-muted transition-colors hover:text-ink aria-[current]:bg-gold/12 aria-[current]:text-gold"
             >
               {l.label}
             </Link>
           ))}
-          <motion.a
-            href={profile.ctaHref}
-            className="btn-primary !px-5 !py-2.5"
-            {...TAP_SCALE}
-          >
-            {profile.ctaLabel}
-            <ArrowUpRight className="size-3" />
-          </motion.a>
         </div>
+
+        <motion.a
+          href={profile.ctaHref}
+          className="btn-primary hidden justify-self-end whitespace-nowrap px-5 py-3 md:inline-flex"
+          {...TAP_SCALE}
+        >
+          {profile.ctaLabel}
+          <ArrowUpRight className="size-3" />
+        </motion.a>
 
         <div className="flex items-center gap-1 md:hidden">
           <button
@@ -130,7 +140,8 @@ export function Navbar() {
               <Link
                 href={l.href}
                 onClick={() => setOpen(false)}
-                className="block text-lg text-ink/90 transition-colors hover:text-gold"
+                aria-current={currentState(pathname, l.href)}
+                className="block text-lg text-ink/90 transition-colors hover:text-gold aria-[current]:text-gold"
               >
                 {l.label}
               </Link>
