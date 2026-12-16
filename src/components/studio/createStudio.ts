@@ -7,6 +7,7 @@ import { UnrealBloomPass } from "three/examples/jsm/postprocessing/UnrealBloomPa
 import { OutputPass } from "three/examples/jsm/postprocessing/OutputPass.js";
 import { createCharacter, type Pose } from "./character";
 import { LOGOS } from "./logos";
+import { COMPACT_WIDTH } from "./scrollMap";
 import {
   H,
   W,
@@ -67,11 +68,12 @@ const WORK_X = 18.2;
 const RACK_X = 24.6;
 const STACK_X = 30;
 const FRAME_X = 35.6;
+const PLINTH_Z = -1.5;
 
 export function createStudio(o: StudioOptions) {
   const { canvas, state } = o;
   setScreenFont(o.fontFamily);
-  const compact = () => window.innerWidth < 900;
+  const compact = () => window.innerWidth < COMPACT_WIDTH;
   const light = compact() || (navigator.hardwareConcurrency ?? 8) <= 4;
 
   const renderer = new THREE.WebGLRenderer({
@@ -79,7 +81,8 @@ export function createStudio(o: StudioOptions) {
     antialias: true,
     powerPreference: "high-performance",
   });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, light ? 1.4 : 1.75));
+  const maxRatio = () => Math.min(window.devicePixelRatio, light ? 1.4 : 1.75);
+  renderer.setPixelRatio(maxRatio());
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.12;
   renderer.shadowMap.enabled = true;
@@ -88,10 +91,17 @@ export function createStudio(o: StudioOptions) {
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(0x0a0b10);
   scene.fog = new THREE.Fog(0x0a0b10, 11, 26);
-  const pmrem = new THREE.PMREMGenerator(renderer);
-  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  let envTarget: THREE.WebGLRenderTarget | null = null;
+  /** Also runs after a lost context, which takes the rendered map with it. */
+  const buildEnvironment = () => {
+    envTarget?.dispose();
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    envTarget = pmrem.fromScene(new RoomEnvironment(), 0.04);
+    scene.environment = envTarget.texture;
+    pmrem.dispose();
+  };
+  buildEnvironment();
   scene.environmentIntensity = 0.32;
-  pmrem.dispose();
 
   const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 80);
 
@@ -240,7 +250,7 @@ export function createStudio(o: StudioOptions) {
   moonGlow.material.fog = false;
   moonGlow.position.z = -0.05;
   moon.add(disc, moonGlow);
-  add(moon, -1.6, 3.95, -12.8);
+  scene.add(moon);
 
   const ww = WIN.x1 - WIN.x0;
   const wc = (WIN.x0 + WIN.x1) / 2;
@@ -496,12 +506,13 @@ export function createStudio(o: StudioOptions) {
     return { g, i };
   });
   const plinth = mesh(new THREE.CylinderGeometry(1.15, 1.2, 0.12, 64), std(0x23262f, 0.4, { metalness: 0.5 }));
-  add(plinth, STACK_X, 0.06, -1.5);
+  add(plinth, STACK_X, 0.06, PLINTH_Z);
   const ring = new THREE.Mesh(new THREE.TorusGeometry(1.16, 0.012, 8, 90), glowMat(GOLD, 1.6));
   ring.rotation.x = Math.PI / 2;
-  add(ring, STACK_X, 0.125, -1.5);
+  add(ring, STACK_X, 0.125, PLINTH_Z);
 
   // ---------------------------------------------------------------- recognition wall
+  let disposed = false;
   const loader = new THREE.TextureLoader();
   const framePos: [number, number][] = [
     [-1.2, 2.2],
@@ -521,6 +532,10 @@ export function createStudio(o: StudioOptions) {
     );
     add(pic, x, y, WALL_Z + 0.07);
     loader.load(src, (tex) => {
+      if (disposed) {
+        tex.dispose();
+        return;
+      }
       tex.colorSpace = THREE.SRGBColorSpace;
       tex.anisotropy = 8;
       const img = tex.image as HTMLImageElement;
@@ -542,6 +557,8 @@ export function createStudio(o: StudioOptions) {
   // ---------------------------------------------------------------- the line
   // One track of light joins every station; agents carry the work along it.
   const TRACK_Z = 0.3;
+  /** Further back, where the closer wall shots still see an agent head to foot. */
+  const AGENT_BACK_Z = -0.85;
   const trackX0 = -3.6;
   const trackX1 = 38.4;
   add(mesh(new THREE.BoxGeometry(trackX1 - trackX0, 0.012, 0.16), darkMetal, false), (trackX0 + trackX1) / 2, 0.006, TRACK_Z);
@@ -634,7 +651,7 @@ export function createStudio(o: StudioOptions) {
       case "stack":
         return { ...still, x: STACK_X, z: -1.5, yaw: 0.1, headPitch: -0.22 };
       case "recognition":
-        return { ...still, x: FRAME_X + 2.05, z: -1.9, yaw: -0.75, headYaw: -0.45, headPitch: -0.12 };
+        return { ...still, x: FRAME_X + 1.8, z: -1.9, yaw: -0.75, headYaw: -0.45, headPitch: -0.12 };
       default:
         return { ...still, x: 0, z: -1.24, yaw: 0.1, sit: 1, wave: 1 };
     }
@@ -658,7 +675,7 @@ export function createStudio(o: StudioOptions) {
       case "experience":
         return { p: [RACK_X + 1.3 - nudge(0.45), 1.6, 3.7], t: [RACK_X + 0.6 - nudge(0.45), 1.1, -2.4] };
       case "stack":
-        return { p: [STACK_X + 0.6 - nudge(0.25), 1.75, 4.1], t: [STACK_X - nudge(0.25), 1.3, -1.5] };
+        return { p: [STACK_X + 0.6 - nudge(0.25), 1.75, 4.5], t: [STACK_X - nudge(0.25), 1.3, -1.5] };
       case "recognition":
         return { p: [FRAME_X + 0.9 - nudge(0.5), 1.65, 4.1], t: [FRAME_X + 0.75 - nudge(0.5), 1.28, -3] };
       default:
@@ -689,7 +706,7 @@ export function createStudio(o: StudioOptions) {
     camera.aspect = w / h;
     // The copy sits on the left on wide screens and below on phones, so the
     // projection is shifted instead of re-aiming every camera.
-    shift = compact() ? { x: 0, y: 0.23 } : { x: -0.19, y: 0.01 };
+    shift = compact() ? { x: 0, y: 0.29 } : { x: -0.19, y: 0.01 };
     camera.fov = compact() ? 58 : clamp(36 * (1.6 / camera.aspect), 34, 50);
     camera.setViewOffset(w, h, w * shift.x, h * shift.y, w, h);
     camera.updateProjectionMatrix();
@@ -789,18 +806,25 @@ export function createStudio(o: StudioOptions) {
     near.position.x = 0.6 + camera.position.x * 0.12;
     far.position.x = camera.position.x * 0.3;
     sky.position.x = camera.position.x * 0.36;
-    moon.position.x = -1.6 + camera.position.x * 0.36;
+    // Wide: right of the nav pill and below it. Phones have no clear sky there.
+    if (compact()) moon.position.set(-1.6, 3.95, -12.8);
+    else moon.position.set(0.25, 3, -12.8);
+    moon.position.x += camera.position.x * 0.36;
 
     // ---- agents patrol the track around whatever is on screen, keeping to the
     // side clear of the copy on wide screens
     const span = compact() ? 7.5 : 5.4;
     const patrolX = tgt.x - (compact() ? span / 2 : 1.0);
+    const setBack = compact() ? 0 : smooth(clamp((tgt.x - 3) / 3));
     agents.forEach(({ g, headG, eyes }, i) => {
       const raw = time * 0.42 + i * (span / 3);
       const u = ((raw % span) + span) % span;
       const x = clamp(patrolX + u, trackX0 + 0.2, trackX1 - 0.2);
       const edge = Math.min(u, span - u);
-      g.position.set(x, 0.02 + Math.abs(Math.sin(time * 3 + i)) * 0.012, TRACK_Z);
+      // The plinth fills x 28.5..31.5, so agents swing round the front of it.
+      const clearOfPlinth = smooth(clamp(Math.abs(x - STACK_X) - 1.5));
+      const z = lerp(TRACK_Z, AGENT_BACK_Z, setBack * clearOfPlinth);
+      g.position.set(x, 0.02 + Math.abs(Math.sin(time * 3 + i)) * 0.012, z);
       g.scale.setScalar(clamp(edge * 2.5) * 1.05 + 0.0001);
       const glance = Math.sin(time * 0.7 + i * 2) > 0.45 ? 1 : 0;
       g.rotation.y = 1.15;
@@ -810,23 +834,21 @@ export function createStudio(o: StudioOptions) {
       eyes.forEach((e) => (e.scale.y = blink));
     });
 
-    // ---- keycaps orbit him on the plinth
+    // ---- keycaps float in a grid either side of him
     const showCaps = s > 3.7 && s < 6.3;
     const open = smooth(clamp(1 - Math.abs(s - 5) * 1.3 + 0.25));
+    const colX = compact() ? [0.66, 1.16] : [0.8, 1.36];
     caps.forEach(({ g, i }) => {
       g.visible = showCaps;
       if (!showCaps) return;
-      const ringI = i % 2;
-      const n = caps.length / 2;
-      const ang = (Math.floor(i / 2) / n) * Math.PI * 2 + time * (ringI ? -0.16 : 0.2) + ringI * 0.4;
-      const rad = (ringI ? 1.5 : 1.25) * (0.35 + 0.65 * open);
-      g.position.set(
-        STACK_X + Math.cos(ang) * rad,
-        (ringI ? 2.2 : 1.02) + Math.sin(time * 0.9 + i) * 0.07,
-        -1.5 + Math.sin(ang) * rad * 0.72,
-      );
-      g.scale.setScalar(Math.max(0.001, open));
-      g.rotation.set(Math.sin(time * 0.6 + i) * 0.12, Math.sin(time * 0.5 + i * 1.7) * 0.4, 0);
+      const side = i % 2 ? 1 : -1;
+      const outer = Math.floor(i / 2) % 2;
+      const x = STACK_X + side * colX[outer];
+      // Tiles stay shut while he walks through their column.
+      const clear = smooth(clamp((Math.abs(x - place.x) - 0.5) / 0.15));
+      g.position.set(x, 0.78 + Math.floor(i / 4) * 0.64 + Math.sin(time * 0.9 + i) * 0.025, -1.45);
+      g.scale.setScalar(Math.max(0.001, open * clear));
+      g.rotation.set(Math.sin(time * 0.6 + i) * 0.05, Math.sin(time * 0.5 + i * 1.7) * 0.07, 0);
     });
 
     steam.forEach((p, i) => {
@@ -872,18 +894,26 @@ export function createStudio(o: StudioOptions) {
 
   // Slower GPUs trade a little sharpness for a steady frame rate. If a step down
   // buys no speed, the browser is capping frames (battery saver), so undo it.
-  const fullRatio = renderer.getPixelRatio();
   let tuning = true;
   let sampled = 0;
   let slow = 0;
   let total = 0;
   let before = 0;
+  let previousRatio = renderer.getPixelRatio();
+  let windowStation = state.station;
+  let deviceRatio = window.devicePixelRatio;
   const setRatio = (ratio: number) => {
     renderer.setPixelRatio(ratio);
     resize();
   };
   const tune = (ms: number) => {
-    if (!tuning || ms > 250) return;
+    if (!tuning) return;
+    // Mid-journey frames say nothing about how either station performs.
+    if (Math.abs(state.station - windowStation) > 0.3) {
+      windowStation = state.station;
+      sampled = slow = total = 0;
+      return;
+    }
     sampled++;
     total += ms;
     if (ms > 21) slow++;
@@ -893,21 +923,23 @@ export function createStudio(o: StudioOptions) {
     const struggling = slow > 40;
     const stepFailed = before > 0 && average > before * 0.9;
     sampled = slow = total = before = 0;
+    windowStation = state.station;
 
     if (stepFailed) {
       tuning = false;
-      setRatio(fullRatio);
+      setRatio(previousRatio);
       return;
     }
     const ratio = renderer.getPixelRatio();
     if (!struggling || ratio <= 0.8) return;
     before = average;
+    previousRatio = ratio;
     setRatio(Math.max(0.8, ratio * 0.86));
   };
 
   const loop = (now: number) => {
     raf = requestAnimationFrame(loop);
-    tune(now - last);
+    tune(Math.min(now - last, 250));
     const dt = Math.min((now - last) / 1000, 0.05);
     last = now;
     update(dt, false);
@@ -924,10 +956,23 @@ export function createStudio(o: StudioOptions) {
   };
   const onVisibility = () => (document.hidden ? stop() : start());
   const onResize = () => {
+    // Browser zoom or a move to another screen: start again from the new cap.
+    if (window.devicePixelRatio !== deviceRatio) {
+      deviceRatio = window.devicePixelRatio;
+      renderer.setPixelRatio(maxRatio());
+      tuning = true;
+      sampled = slow = total = before = 0;
+    }
     resize();
     if (o.reduced) update(0, true);
   };
 
+  const onContextRestored = () => {
+    buildEnvironment();
+    update(0, true);
+  };
+
+  canvas.addEventListener("webglcontextrestored", onContextRestored);
   window.addEventListener("resize", onResize);
   window.addEventListener("pointermove", onMove, { passive: true });
   document.addEventListener("visibilitychange", onVisibility);
@@ -938,7 +983,9 @@ export function createStudio(o: StudioOptions) {
     /** Reduced motion has no loop: the page asks for a still per section. */
     still: () => update(0, true),
     dispose() {
+      disposed = true;
       stop();
+      canvas.removeEventListener("webglcontextrestored", onContextRestored);
       window.removeEventListener("resize", onResize);
       window.removeEventListener("pointermove", onMove);
       document.removeEventListener("visibilitychange", onVisibility);
@@ -951,7 +998,7 @@ export function createStudio(o: StudioOptions) {
           mat.dispose();
         });
       });
-      scene.environment?.dispose();
+      envTarget?.dispose();
       composer?.dispose();
       bloom?.dispose();
       renderer.dispose();

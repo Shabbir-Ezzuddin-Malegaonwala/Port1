@@ -10,8 +10,8 @@ type Props = {
   band?: ReactNode;
   /** Whatever follows is opaque, so the phone panel must not fade out. */
   flush?: boolean;
-  /** Replaces the default vertical rhythm of the wide layout. */
-  wideSpacing?: string;
+  /** The first stop: tighter, so headline and action open in the first viewport. */
+  lead?: boolean;
 };
 
 /**
@@ -25,19 +25,22 @@ export function Station({
   children,
   band,
   flush = Boolean(band),
-  wideSpacing = "min-[900px]:py-[22vh]",
+  lead = false,
 }: Props) {
   return (
     <section data-station={name} aria-label={label}>
       <div
         className={cn(
-          "mx-auto max-w-[1400px] pt-[54svh] min-[900px]:flex min-[900px]:min-h-svh min-[900px]:flex-col min-[900px]:justify-center min-[900px]:px-10",
-          wideSpacing,
+          "mx-auto max-w-[1400px] min-[1024px]:flex min-[1024px]:min-h-svh min-[1024px]:flex-col min-[1024px]:justify-center min-[1024px]:px-10",
+          lead
+            ? "pt-[36svh] min-[1024px]:pb-12 min-[1024px]:pt-28"
+            : "pt-[40svh] min-[1024px]:py-[22vh]",
         )}
       >
         <div
           className={cn(
-            "station-copy px-6 pt-16 sm:max-[900px]:px-10 min-[900px]:w-[min(560px,42vw)] min-[900px]:p-0",
+            "station-copy px-6 sm:max-[1024px]:px-10 min-[1024px]:w-[min(560px,42vw)] min-[1024px]:p-0",
+            lead ? "station-copy-lead pt-8" : "pt-16",
             flush ? "station-copy-flush pb-16" : "pb-24",
           )}
         >

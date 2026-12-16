@@ -22,7 +22,7 @@ export function WorkCard({ study }: { study: CaseStudy }) {
     >
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
+        className="pointer-events-none absolute inset-0 -z-10 overflow-hidden rounded-[inherit]"
       >
         <Image
           src={coverImagePath(study.slug)}
@@ -31,10 +31,10 @@ export function WorkCard({ study }: { study: CaseStudy }) {
           sizes="(min-width: 1024px) 50vw, 100vw"
           className={cn(
             coverImageClassName(study.slug),
-            "grayscale contrast-[0.92] brightness-[1.12]",
+            "rounded-[inherit] grayscale contrast-[0.92] brightness-[1.12]",
           )}
         />
-        <div className="cover-card-overlay absolute inset-0" />
+        <div className="cover-card-overlay absolute inset-0 rounded-[inherit]" />
       </div>
 
       {/* Wraps rather than forcing the card wide: some statuses are long. */}
@@ -44,12 +44,12 @@ export function WorkCard({ study }: { study: CaseStudy }) {
         <span className="hud">{study.status}</span>
       </div>
 
-      <h3 className="mt-6 text-[clamp(1.35rem,2.4vw,1.85rem)] font-semibold leading-tight tracking-[-0.025em]">
+      <h2 className="mt-6 text-[clamp(1.35rem,2.4vw,1.85rem)] font-semibold leading-tight tracking-[-0.025em]">
         {study.title}
-      </h3>
+      </h2>
       <p className="accent mt-1.5 text-lg">{study.kicker}</p>
 
-      <p className="mt-4 flex-1 text-sm leading-relaxed text-muted">
+      <p className="mt-4 max-w-xl flex-1 text-sm leading-relaxed text-muted">
         {study.summary}
       </p>
 

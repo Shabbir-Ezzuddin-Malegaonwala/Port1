@@ -28,6 +28,7 @@ export function Navbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -36,21 +37,26 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Drawer: lock scroll, trap focus, close on Escape.
+  // Drawer: lock scroll, trap focus (toggle included), close on Escape, and
+  // hand focus back to the toggle.
   useEffect(() => {
     if (!open) return;
 
+    const toggle = toggleRef.current;
+    const panel = panelRef.current;
+    if (!toggle || !panel) return;
+
     document.body.style.overflow = "hidden";
-    const focusables =
-      panelRef.current?.querySelectorAll<HTMLElement>("a, button");
-    focusables?.[0]?.focus();
+    const items = panel.querySelectorAll<HTMLElement>("a, button");
+    const focusables = [toggle, ...items];
+    items[0]?.focus();
 
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         setOpen(false);
         return;
       }
-      if (e.key !== "Tab" || !focusables?.length) return;
+      if (e.key !== "Tab") return;
 
       const first = focusables[0];
       const last = focusables[focusables.length - 1];
@@ -67,6 +73,7 @@ export function Navbar() {
     return () => {
       document.body.style.overflow = "";
       document.removeEventListener("keydown", onKey);
+      toggle.focus({ preventScroll: true });
     };
   }, [open]);
 
@@ -107,7 +114,7 @@ export function Navbar() {
 
         <motion.a
           href={profile.ctaHref}
-          className="btn-primary hidden justify-self-end whitespace-nowrap px-5 py-3 md:inline-flex"
+          className="btn-primary hidden justify-self-end whitespace-nowrap px-5 py-2.5 md:inline-flex"
           {...TAP_SCALE}
         >
           {profile.ctaLabel}
@@ -116,12 +123,13 @@ export function Navbar() {
 
         <div className="flex items-center gap-1 md:hidden">
           <button
+            ref={toggleRef}
             type="button"
             onClick={() => setOpen((v) => !v)}
             aria-expanded={open}
             aria-controls="mobile-nav"
             aria-label={open ? "Close menu" : "Open menu"}
-            className="grid size-10 place-items-center text-ink transition-colors hover:text-gold"
+            className="-mr-3 grid size-11 place-items-center text-ink transition-colors hover:text-gold"
           >
             {open ? <X className="size-4.5" /> : <Menu className="size-4.5" />}
           </button>
@@ -136,12 +144,12 @@ export function Navbar() {
       >
         <ul className="flex flex-col">
           {LINKS.map((l) => (
-            <li key={l.href} className="ledger-row">
+            <li key={l.href} className="ledger-row py-0">
               <Link
                 href={l.href}
                 onClick={() => setOpen(false)}
                 aria-current={currentState(pathname, l.href)}
-                className="block text-lg text-ink/90 transition-colors hover:text-gold aria-[current]:text-gold"
+                className="block py-5 text-lg text-ink/90 transition-colors hover:text-gold aria-[current]:text-gold"
               >
                 {l.label}
               </Link>

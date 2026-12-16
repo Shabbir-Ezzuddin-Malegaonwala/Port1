@@ -42,7 +42,8 @@ type Props = {
 
 /**
  * Continuous horizontal scroller, CSS-only. The track is duplicated so the
- * loop is seamless; the animation and edge mask live in globals.css.
+ * loop is seamless, with the copy hidden from assistive tech; the animation
+ * and edge mask live in globals.css.
  */
 export function LogoMarquee({ items, direction = "left", className }: Props) {
   return (
@@ -54,16 +55,24 @@ export function LogoMarquee({ items, direction = "left", className }: Props) {
       )}
     >
       <div className="marquee-track">
-        {[...items, ...items].map((item, i) => (
-          <span
-            key={`${item.name}-${i}`}
-            className="flex shrink-0 items-center gap-3 px-6 text-muted transition-colors hover:text-gold"
+        {[false, true].map((duplicate) => (
+          <div
+            key={String(duplicate)}
+            aria-hidden={duplicate || undefined}
+            className="flex shrink-0"
           >
-            <span aria-hidden className="shrink-0">
-              {item.icon}
-            </span>
-            <span className="hud whitespace-nowrap">{item.name}</span>
-          </span>
+            {items.map((item) => (
+              <span
+                key={item.name}
+                className="flex shrink-0 items-center gap-3 px-6 text-muted transition-colors hover:text-gold"
+              >
+                <span aria-hidden className="shrink-0">
+                  {item.icon}
+                </span>
+                <span className="hud whitespace-nowrap">{item.name}</span>
+              </span>
+            ))}
+          </div>
         ))}
       </div>
     </div>

@@ -1,16 +1,17 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { profile } from "@/content/profile";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Resume",
   description: `View ${profile.fullName}'s resume.`,
-};
+  path: "/resume",
+});
 
 export default function ResumePage() {
   return (
-    <div className="mx-auto max-w-5xl px-6 pb-16 pt-32 sm:px-10 md:pt-40">
+    <div className="shell pb-16 pt-32 md:pt-40">
       <header className="flex items-center justify-between gap-4">
         <Link
           href="/"
@@ -19,7 +20,7 @@ export default function ResumePage() {
           <ArrowLeft className="size-4 transition-transform duration-300 group-hover:-translate-x-0.5" />
           Back home
         </Link>
-        <span className="hud text-gold">{profile.fullName}</span>
+        <h1 className="hud text-gold">{profile.fullName}</h1>
       </header>
 
       <div className="panel mt-8 overflow-hidden">

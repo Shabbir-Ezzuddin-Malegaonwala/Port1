@@ -44,12 +44,12 @@ export function Hero() {
   };
 
   return (
-    <Station name="desk" wideSpacing="min-[900px]:pb-12 min-[900px]:pt-28">
+    <Station name="desk" lead>
       <motion.div initial="hidden" animate="visible" variants={container}>
         {/* Telemetry register above the hero. */}
         <motion.div
           variants={item}
-          className="motion-reveal mb-7 flex items-center gap-4 border-b border-hairline pb-4"
+          className="motion-reveal mb-5 flex items-center gap-3 whitespace-nowrap border-b min-[1024px]:mb-7 border-hairline pb-4"
         >
           <span className="hud text-gold">{profile.initials}</span>
           <span className="hud hidden sm:inline">
@@ -65,7 +65,7 @@ export function Hero() {
 
         <motion.h1
           variants={item}
-          className="motion-reveal display mt-6 text-[clamp(2.75rem,4.4vw,4.75rem)]"
+          className="motion-reveal display mt-4 text-[clamp(2.75rem,4.4vw,4.75rem)] min-[1024px]:mt-6"
         >
           <span className="block">AI systems that</span>
           <span className="block">
@@ -75,7 +75,7 @@ export function Hero() {
 
         <motion.p
           variants={item}
-          className="motion-reveal mt-6 text-pretty text-[1.0625rem] leading-relaxed text-muted"
+          className="motion-reveal mt-4 text-pretty text-[1.0625rem] leading-relaxed text-muted min-[1024px]:mt-6"
         >
           AI agents, automation platforms and digital products that take
           repetitive work off people&apos;s desks and turn it into outcomes.
@@ -84,7 +84,7 @@ export function Hero() {
 
         <motion.div
           variants={item}
-          className="motion-reveal mt-8 flex flex-wrap items-center gap-3"
+          className="motion-reveal mt-6 flex flex-wrap items-center gap-3 min-[1024px]:mt-8"
         >
           <MotionLink href="/work" className="btn-primary group" {...TAP_SCALE}>
             View the work
@@ -101,7 +101,7 @@ export function Hero() {
               target="_blank"
               rel="noreferrer"
               aria-label="GitHub"
-              className="grid size-10 place-items-center text-muted transition-colors hover:text-gold"
+              className="grid size-11 place-items-center text-muted transition-colors hover:text-gold"
             >
               <GithubIcon className="size-4.5" />
             </a>
@@ -110,7 +110,7 @@ export function Hero() {
               target="_blank"
               rel="noreferrer"
               aria-label="LinkedIn"
-              className="grid size-10 place-items-center text-muted transition-colors hover:text-gold"
+              className="grid size-11 place-items-center text-muted transition-colors hover:text-gold"
             >
               <LinkedinIcon className="size-4.5" />
             </a>
@@ -119,7 +119,7 @@ export function Hero() {
               target="_blank"
               rel="noreferrer"
               aria-label="Instagram"
-              className="grid size-10 place-items-center text-muted transition-colors hover:text-gold"
+              className="grid size-11 place-items-center text-muted transition-colors hover:text-gold"
             >
               <InstagramIcon className="size-4.5" />
             </a>

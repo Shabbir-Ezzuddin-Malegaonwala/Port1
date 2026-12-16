@@ -13,16 +13,18 @@ function WorkStep({ study, index }: { study: CaseStudy; index: number }) {
   return (
     <div
       data-project={index}
-      className="border-t border-hairline py-10 min-[900px]:flex min-[900px]:min-h-[78vh] min-[900px]:items-center min-[900px]:border-t-0 min-[900px]:py-12"
+      className="border-t border-hairline py-7 min-[1024px]:flex min-[1024px]:min-h-[78vh] min-[1024px]:items-center min-[1024px]:border-t-0 min-[1024px]:py-12"
     >
       <Reveal className="group relative w-full">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
-          <span className="hud text-gold">{study.index}</span>
+          <span className="hud text-gold">
+            {String(index + 1).padStart(2, "0")}
+          </span>
           <span className="rule-fade hidden flex-1 sm:block" aria-hidden />
           <span className="hud">{study.status}</span>
         </div>
 
-        <h3 className="display mt-5 text-balance text-[clamp(1.75rem,3.4vw,3rem)]">
+        <h3 className="display mt-3 text-balance text-[clamp(1.75rem,3.4vw,3rem)] min-[1024px]:mt-5">
           {/* Stretched over the whole step, so all of it is clickable. */}
           <Link
             href={`/work/${study.slug}`}
@@ -31,15 +33,15 @@ function WorkStep({ study, index }: { study: CaseStudy; index: number }) {
             {study.title}
           </Link>
         </h3>
-        <p className="accent mt-2 text-[clamp(1.35rem,2vw,1.75rem)] leading-tight">
+        <p className="accent mt-1.5 text-[clamp(1.35rem,2vw,1.75rem)] leading-tight min-[1024px]:mt-2">
           {study.kicker}
         </p>
 
-        <p className="mt-5 text-pretty leading-relaxed text-muted">
+        <p className="mt-3 text-pretty leading-relaxed text-muted min-[1024px]:mt-5">
           {study.summary}
         </p>
 
-        <ul className="mt-6 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-hairline pt-5">
+        <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-3 border-t border-hairline pt-4 min-[1024px]:mt-6 min-[1024px]:gap-y-4 min-[1024px]:pt-5">
           {study.results.map((r) => (
             <li key={r.label}>
               <span className="tabular block text-xl font-semibold leading-tight text-gold">
@@ -52,7 +54,7 @@ function WorkStep({ study, index }: { study: CaseStudy; index: number }) {
           ))}
         </ul>
 
-        <ul className="mt-6 flex flex-wrap gap-1.5">
+        <ul className="mt-4 flex flex-wrap gap-1.5 min-[1024px]:mt-6">
           {study.stack.slice(0, STACK_SHOWN).map((s) => (
             <li
               key={s}
@@ -68,7 +70,7 @@ function WorkStep({ study, index }: { study: CaseStudy; index: number }) {
           )}
         </ul>
 
-        <span className="mt-6 inline-flex items-center gap-1.5 font-medium text-gold">
+        <span className="mt-4 inline-flex items-center gap-1.5 font-medium text-gold min-[1024px]:mt-6">
           Read the case study
           <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
         </span>

@@ -28,7 +28,7 @@ export function createCharacter() {
     new THREE.MeshStandardMaterial({ color, roughness, ...extra });
 
   const skin = std(0xb9805a, 0.6);
-  const hair = std(0x17110e, 0.95);
+  const hair = std(0x2a1f19, 0.95);
   const navy = std(0x1f2c52, 0.72);
   const navyDark = std(0x17213f, 0.72);
   const shirt = std(0x9fbfe6, 0.75);
@@ -135,6 +135,7 @@ export function createCharacter() {
   // Head.
   const head = new THREE.Group();
   head.position.y = 0.76;
+  head.scale.setScalar(0.93);
   torso.add(head);
   const skull = mesh(new THREE.SphereGeometry(0.165, 48, 36), skin, head);
   skull.scale.set(0.95, 1.12, 1);
@@ -142,8 +143,8 @@ export function createCharacter() {
     const ear = mesh(new THREE.SphereGeometry(0.036, 18, 14), skin, head);
     ear.scale.set(0.45, 1, 0.7);
     ear.position.set(s * 0.158, -0.005, -0.01);
-    const side = mesh(new RoundedBoxGeometry(0.022, 0.1, 0.06, 2, 0.01), hair, head);
-    side.position.set(s * 0.15, -0.02, 0.035);
+    const side = mesh(new RoundedBoxGeometry(0.022, 0.06, 0.06, 2, 0.01), hair, head);
+    side.position.set(s * 0.15, -0.045, 0.035);
   });
 
   // Beard: a sphere cut above the jaw, plus a fuller chin and moustache.
@@ -155,8 +156,8 @@ export function createCharacter() {
   beard.scale.set(0.97, 1.2, 1.04);
   beard.position.set(0, -0.004, 0.006);
   const chin = mesh(new THREE.SphereGeometry(0.106, 32, 24), hair, head);
-  chin.scale.set(1.08, 1, 0.82);
-  chin.position.set(0, -0.172, 0.074);
+  chin.scale.set(1.08, 0.8, 0.82);
+  chin.position.set(0, -0.145, 0.074);
   [-1, 1].forEach((s) => {
     const mo = mesh(new THREE.CapsuleGeometry(0.0135, 0.05, 6, 12), hair, head);
     mo.rotation.z = Math.PI / 2 + s * 0.32;
@@ -166,12 +167,12 @@ export function createCharacter() {
     brow.position.set(s * 0.06, 0.077, 0.146);
   });
   const smile = mesh(
-    new THREE.TorusGeometry(0.032, 0.0095, 10, 24, Math.PI),
-    std(0xfff8ee, 0.3),
+    new THREE.TorusGeometry(0.032, 0.006, 10, 24, Math.PI),
+    std(0xeadbc4, 0.3),
     head,
   );
   smile.rotation.z = Math.PI;
-  smile.scale.set(1.1, 0.5, 0.6);
+  smile.scale.set(1.1, 0.3, 0.6);
   smile.position.set(0, -0.084, 0.174);
   const nose = mesh(new THREE.SphereGeometry(0.024, 18, 14), skin, head);
   nose.scale.set(0.85, 1.25, 1.1);

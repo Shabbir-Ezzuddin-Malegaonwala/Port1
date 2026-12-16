@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { ArrowUpRight, FileText, Mail } from "lucide-react";
 import {
   GithubIcon,
@@ -9,11 +8,13 @@ import { CopyEmail } from "@/components/ui/CopyEmail";
 import { Reveal } from "@/components/ui/Reveal";
 import { StatusChip } from "@/components/ui/StatusChip";
 import { profile } from "@/content/profile";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Contact",
   description: `Get in touch with ${profile.fullName}, AI Engineer, ${profile.location}.`,
-};
+  path: "/contact",
+});
 
 const CHANNELS = [
   {
@@ -55,7 +56,7 @@ const FIT = [
 
 export default function ContactPage() {
   return (
-    <div className="mx-auto max-w-4xl px-6 pb-24 pt-32 sm:px-10 md:pt-40">
+    <div className="shell pb-24 pt-32 md:pt-40">
       <header>
         <div className="flex items-center gap-4">
           <span className="hud text-gold">Contact</span>
@@ -67,7 +68,7 @@ export default function ContactPage() {
           <span className="accent"> work better.</span>
         </h1>
 
-        <p className="mt-6 max-w-xl text-pretty text-lg leading-relaxed text-muted text-justify hyphens-auto">
+        <p className="mt-6 max-w-xl text-pretty text-lg leading-relaxed text-muted">
           I read every message and reply personally. Tell me the problem on your
           plate and what a win looks like, and we can start from there.
         </p>
@@ -78,7 +79,7 @@ export default function ContactPage() {
       </header>
 
       <Reveal className="panel mt-14 bg-elevated/60 p-8 md:p-10">
-        <p className="hud">Email</p>
+        <h2 className="hud">Email</h2>
         <a
           href={`mailto:${profile.email}`}
           className="mt-3 inline-flex items-center gap-3 break-all text-[clamp(1.1rem,3vw,1.75rem)] font-medium tracking-[-0.02em] transition-colors hover:text-gold"
@@ -104,7 +105,7 @@ export default function ContactPage() {
 
       <section className="mt-16">
         <div className="flex items-center gap-4">
-          <span className="hud text-gold">Elsewhere</span>
+          <h2 className="hud text-gold">Elsewhere</h2>
           <span className="rule-fade flex-1" aria-hidden />
         </div>
 
@@ -137,7 +138,7 @@ export default function ContactPage() {
 
       <section className="mt-16">
         <div className="flex items-center gap-4">
-          <span className="hud text-gold">Good fit for</span>
+          <h2 className="hud text-gold">Good fit for</h2>
           <span className="rule-fade flex-1" aria-hidden />
         </div>
 

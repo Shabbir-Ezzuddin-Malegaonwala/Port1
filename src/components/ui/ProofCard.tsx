@@ -1,6 +1,14 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type MouseEvent,
+  type PointerEvent as ReactPointerEvent,
+  type ReactNode,
+} from "react";
+import { Plus } from "lucide-react";
 import { AnimatedMetric } from "@/components/ui/AnimatedMetric";
 
 type Props = {
@@ -13,12 +21,11 @@ type Props = {
 };
 
 /**
- * One proof-strip tile. On hover-capable devices the card scales and tilts
- * (see .proof-card in globals.css, a variant of the .tilt technique) and
- * crossfades its note into the fuller `description`. Touch has no hover, so
- * the same reveal is also driven by a tap-toggled `data-expanded` attribute,
- * collapsed by tapping outside — keyboard users get the same reveal via
- * :focus-visible, for free from the native button.
+ * One proof-strip tile. Hover, keyboard focus or a tap covers the tile with its
+ * fuller `description`; leaving, blurring, tapping outside or Escape closes it.
+ * All of them drive one `expanded` state, so `aria-expanded` is always true to
+ * what is on screen. Both faces share a single grid cell: the tile is as tall
+ * as the longer one, so the description can never be clipped.
  */
 export function ProofCard({
   icon,
@@ -30,6 +37,7 @@ export function ProofCard({
 }: Props) {
   const [expanded, setExpanded] = useState(false);
   const ref = useRef<HTMLButtonElement>(null);
+  const pointerType = useRef("");
   const valueClassName =
     "tabular mt-4 text-[clamp(2rem,3vw,2.6rem)] font-bold leading-none text-gold";
 
@@ -40,38 +48,68 @@ export function ProofCard({
         setExpanded(false);
       }
     };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setExpanded(false);
+    };
     document.addEventListener("pointerdown", onPointerDown);
-    return () => document.removeEventListener("pointerdown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
+    };
   }, [expanded]);
+
+  const onHover = (e: ReactPointerEvent, over: boolean) => {
+    if (e.pointerType === "mouse") setExpanded(over);
+  };
+
+  const onClick = (e: MouseEvent) => {
+    // A mouse is already hovering, so its click must not close the tile.
+    // `detail` is 0 when the click came from the keyboard.
+    const byMouse = e.detail > 0 && pointerType.current === "mouse";
+    setExpanded((v) => byMouse || !v);
+  };
 
   return (
     <button
       ref={ref}
       type="button"
       aria-expanded={description ? expanded : undefined}
-      onClick={() => description && setExpanded((v) => !v)}
-      className="proof-card block h-full w-full rounded-[var(--radius-card)] border border-hairline bg-elevated p-6 text-left"
+      onPointerEnter={(e) => onHover(e, true)}
+      onPointerLeave={(e) => onHover(e, false)}
+      onPointerDown={(e) => {
+        pointerType.current = e.pointerType;
+      }}
+      onFocus={(e) => {
+        if (e.currentTarget.matches(":focus-visible")) setExpanded(true);
+      }}
+      onBlur={() => setExpanded(false)}
+      onClick={onClick}
+      className="proof-card grid h-full w-full content-stretch items-stretch rounded-[var(--radius-card)] border border-hairline bg-elevated text-left"
       data-expanded={expanded}
     >
-      <span className="proof-fade">{icon}</span>
-      {countUp ? (
-        <AnimatedMetric
-          target={countUp.target}
-          suffix={countUp.suffix}
-          className={valueClassName}
-        />
-      ) : (
-        <p className={valueClassName}>{value}</p>
-      )}
-      <p className="mt-3 leading-snug text-ink/85">{label}</p>
-      <div className="relative mt-2">
-        {note && <p className="proof-fade hud">{note}</p>}
-        {description && (
-          <p className="proof-description absolute -inset-x-4 -top-2 rounded-2xl border border-hairline bg-overlay p-4 leading-normal text-ink/90 shadow-[var(--shadow)]">
-            {description}
-          </p>
+      <div className="p-6 [grid-area:1/1]">
+        <div className="flex items-start justify-between">
+          {icon}
+          {description && <Plus className="size-4 text-muted" aria-hidden />}
+        </div>
+        {countUp ? (
+          <AnimatedMetric
+            target={countUp.target}
+            suffix={countUp.suffix}
+            className={valueClassName}
+          />
+        ) : (
+          <p className={valueClassName}>{value}</p>
         )}
+        <p className="mt-3 leading-snug text-ink/85">{label}</p>
+        {note && <p className="hud mt-2">{note}</p>}
       </div>
+      {description && (
+        <p className="proof-description rounded-[inherit] bg-overlay p-5 text-sm leading-snug text-ink/90 [grid-area:1/1]">
+          {description}
+        </p>
+      )}
     </button>
   );
 }

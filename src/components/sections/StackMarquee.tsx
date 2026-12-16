@@ -5,12 +5,13 @@ import {
   educationLogoItems,
   stackLogoItems,
 } from "@/components/ui/LogoMarquee";
+import { MarqueeGroup } from "@/components/ui/MarqueeGroup";
 
 /** Opaque band that closes the stack station (see Stack). */
 export function StackMarquee() {
   return (
     <div className="border-y border-hairline bg-canvas py-20 md:py-24">
-      <div className="mx-auto max-w-[1400px] px-6 sm:px-10">
+      <div className="shell">
         <SectionHeader
           index="06"
           label="In motion"
@@ -19,11 +20,11 @@ export function StackMarquee() {
         />
       </div>
 
-      <div className="space-y-6">
+      <MarqueeGroup>
         <LogoMarquee items={stackLogoItems} direction="left" />
         <LogoMarquee items={certLogoItems} direction="right" />
         <LogoMarquee items={educationLogoItems} direction="left" />
-      </div>
+      </MarqueeGroup>
     </div>
   );
 }

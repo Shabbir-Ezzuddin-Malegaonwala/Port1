@@ -8,6 +8,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { caseStudies, getCaseStudy } from "@/content/work";
 import { profile } from "@/content/profile";
 import { coverImageClassName, coverImagePath } from "@/lib/cover";
+import { pageMetadata } from "@/lib/metadata";
 import { cn } from "@/lib/utils";
 
 export function generateStaticParams() {
@@ -21,15 +22,12 @@ export async function generateMetadata({
   const study = getCaseStudy(slug);
   if (!study) return {};
 
-  return {
+  return pageMetadata({
     title: study.title,
     description: study.summary,
-    openGraph: {
-      title: `${study.title} · ${profile.fullName}`,
-      description: study.summary,
-      type: "article",
-    },
-  };
+    path: `/work/${study.slug}`,
+    type: "article",
+  });
 }
 
 export default async function CaseStudyPage({
@@ -53,7 +51,7 @@ export default async function CaseStudyPage({
   };
 
   return (
-    <article className="mx-auto max-w-4xl px-6 pb-24 pt-32 sm:px-10 md:pt-40">
+    <article className="shell pb-24 pt-32 md:pt-40">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
@@ -67,38 +65,21 @@ export default async function CaseStudyPage({
         All work
       </Link>
 
-      <div aria-hidden className="panel relative mt-10 p-3">
-        <div className="relative aspect-[3/1] overflow-hidden rounded-[calc(var(--radius-card)-12px)]">
-          <Image
-            src={coverImagePath(study.slug)}
-            alt=""
-            fill
-            sizes="(min-width: 1024px) 896px, 100vw"
-            className={cn(
-              coverImageClassName(study.slug),
-              "grayscale contrast-[0.92] brightness-[1.12]",
-            )}
-            priority
-          />
-          <div className="cover-photo-overlay absolute inset-0" />
-        </div>
-      </div>
-
-      <header className="relative mt-8">
+      <header className="mt-10">
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
           <span className="hud text-gold">{study.index}</span>
           <span className="hud">{study.year}</span>
           <span className="hud">{study.role}</span>
-          <span className="rounded-full border border-gold/30 px-3 py-1 text-[0.6875rem] uppercase tracking-[0.18em] text-gold">
+          <span className="rounded-full border border-gold/30 px-3 py-1 text-xs uppercase tracking-[0.12em] text-gold">
             {study.status}
           </span>
         </div>
 
-        <h1 className="mt-6 text-balance text-[clamp(2.1rem,5.2vw,3.6rem)] font-semibold leading-[1.07] tracking-[-0.035em]">
+        <h1 className="mt-6 max-w-4xl text-balance text-[clamp(2.1rem,5.2vw,3.6rem)] font-semibold leading-[1.07] tracking-[-0.035em]">
           {study.title}
         </h1>
         <p className="accent mt-3 text-2xl">{study.kicker}</p>
-        <p className="mt-7 max-w-2xl text-pretty text-lg leading-relaxed text-ink/85 text-justify hyphens-auto">
+        <p className="mt-7 max-w-2xl text-pretty text-lg leading-relaxed text-ink/85">
           {study.summary}
         </p>
 
@@ -114,14 +95,31 @@ export default async function CaseStudyPage({
         </ul>
       </header>
 
+      <div aria-hidden className="panel relative mt-12 p-3">
+        <div className="relative aspect-[3/1] overflow-hidden rounded-[calc(var(--radius-card)-12px)]">
+          <Image
+            src={coverImagePath(study.slug)}
+            alt=""
+            fill
+            sizes="(min-width: 1400px) 1296px, 100vw"
+            className={cn(
+              coverImageClassName(study.slug),
+              "grayscale contrast-[0.92] brightness-[1.12]",
+            )}
+            priority
+          />
+          <div className="cover-photo-overlay absolute inset-0" />
+        </div>
+      </div>
+
       <Section index="01" label="The opportunity">
-        <p className="max-w-2xl text-pretty text-lg leading-relaxed text-ink/85 text-justify hyphens-auto">
+        <p className="max-w-2xl text-pretty text-lg leading-relaxed text-ink/85">
           {study.context}
         </p>
       </Section>
 
       <Section index="02" label="The challenge">
-        <p className="max-w-2xl text-pretty text-lg leading-relaxed text-ink/85 text-justify hyphens-auto">
+        <p className="max-w-2xl text-pretty text-lg leading-relaxed text-ink/85">
           {study.problem}
         </p>
       </Section>
@@ -133,7 +131,7 @@ export default async function CaseStudyPage({
               <span className="hud mt-1 shrink-0 text-gold/70">
                 {String(i + 1).padStart(2, "0")}
               </span>
-              <span className="text-pretty leading-relaxed text-ink/85 text-justify hyphens-auto">
+              <span className="max-w-2xl text-pretty leading-relaxed text-ink/85">
                 {b}
               </span>
             </li>
@@ -149,13 +147,13 @@ export default async function CaseStudyPage({
       </Section>
 
       <Section index="05" label="What sets it apart">
-        <div className="space-y-5">
+        <div className="max-w-4xl space-y-5">
           {study.decisions.map((d) => (
             <div key={d.title} className="panel bg-elevated/50 p-6 md:p-7">
               <h3 className="text-lg font-semibold tracking-[-0.02em]">
                 {d.title}
               </h3>
-              <p className="mt-3 text-pretty leading-relaxed text-muted text-justify hyphens-auto">
+              <p className="mt-3 max-w-2xl text-pretty leading-relaxed text-muted">
                 {d.body}
               </p>
             </div>
@@ -227,7 +225,7 @@ function Section({
     <Reveal as="section" className="mt-16 md:mt-20">
       <div className="mb-6 flex items-center gap-4">
         <span className="hud text-gold">{index}</span>
-        <span className="hud">{label}</span>
+        <h2 className="hud">{label}</h2>
         <span className="rule-fade flex-1" aria-hidden />
       </div>
       {children}

@@ -45,13 +45,13 @@ export function ContactCTA() {
           </Link>
         </div>
 
-        <div className="-ml-2.5 mt-8 flex items-center gap-2">
+        <div className="-ml-3 mt-8 flex items-center gap-2">
           <a
             href={profile.github}
             target="_blank"
             rel="noreferrer"
             aria-label="GitHub"
-            className="grid size-10 place-items-center text-muted transition-colors hover:bg-ink/8 hover:text-ink"
+            className="grid size-11 place-items-center text-muted transition-colors hover:bg-ink/8 hover:text-ink"
           >
             <GithubIcon className="size-4.5" />
           </a>
@@ -60,7 +60,7 @@ export function ContactCTA() {
             target="_blank"
             rel="noreferrer"
             aria-label="LinkedIn"
-            className="grid size-10 place-items-center text-muted transition-colors hover:bg-ink/8 hover:text-ink"
+            className="grid size-11 place-items-center text-muted transition-colors hover:bg-ink/8 hover:text-ink"
           >
             <LinkedinIcon className="size-4.5" />
           </a>
@@ -69,7 +69,7 @@ export function ContactCTA() {
             target="_blank"
             rel="noreferrer"
             aria-label="Instagram"
-            className="grid size-10 place-items-center text-muted transition-colors hover:bg-ink/8 hover:text-ink"
+            className="grid size-11 place-items-center text-muted transition-colors hover:bg-ink/8 hover:text-ink"
           >
             <InstagramIcon className="size-4.5" />
           </a>

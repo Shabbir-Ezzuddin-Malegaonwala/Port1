@@ -13,7 +13,7 @@ type Layout = {
 };
 
 /** Below this width the scene sits above the copy instead of beside it. */
-const COMPACT_WIDTH = 900;
+export const COMPACT_WIDTH = 1024;
 
 /** Viewport fractions between which a section boundary drives the camera. */
 const TRAVEL_START = 0.85;

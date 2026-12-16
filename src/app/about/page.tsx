@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
@@ -6,12 +5,14 @@ import { Reveal } from "@/components/ui/Reveal";
 import { TapScale } from "@/components/ui/TapScale";
 import { profile } from "@/content/profile";
 import { achievements, education, languages } from "@/content/career";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "About",
   description:
     "My story: AI products, automation and data intelligence that remove repetitive work and deliver measurable outcomes.",
-};
+  path: "/about",
+});
 
 const PRINCIPLES = [
   {
@@ -34,7 +35,7 @@ const PRINCIPLES = [
 
 export default function AboutPage() {
   return (
-    <div className="mx-auto max-w-5xl px-6 pb-24 pt-32 sm:px-10 md:pt-40">
+    <div className="shell pb-24 pt-32 md:pt-40">
       <header>
         <div className="flex items-center gap-4">
           <span className="hud text-gold">About</span>
@@ -49,25 +50,28 @@ export default function AboutPage() {
       </header>
 
       <div className="mt-16 grid gap-12 md:grid-cols-[1.25fr_0.75fr] md:items-center md:gap-16">
-        <Reveal className="space-y-6">
+        <Reveal className="max-w-2xl space-y-6">
           {profile.bio.map((para) => (
             <p
               key={para.slice(0, 32)}
-              className="text-pretty text-lg leading-relaxed text-ink/85 text-justify hyphens-auto"
+              className="text-pretty text-lg leading-relaxed text-ink/85"
             >
               {para}
             </p>
           ))}
         </Reveal>
 
-        <Reveal delay={0.1} className="space-y-5">
+        <Reveal
+          delay={0.1}
+          className="space-y-5 md:w-full md:max-w-[340px] md:justify-self-end"
+        >
           <div className="panel overflow-hidden">
             <Image
               src="/portrait-about.webp"
               alt={`${profile.firstName} outdoors`}
               width={514}
               height={643}
-              sizes="(max-width: 768px) 60vw, 300px"
+              sizes="(max-width: 768px) 280px, 340px"
               className="mx-auto h-auto w-full max-w-[280px] object-cover md:max-w-none"
             />
           </div>
@@ -77,7 +81,7 @@ export default function AboutPage() {
 
       <section className="mt-24">
         <div className="flex items-center gap-4">
-          <span className="hud text-gold">How I work</span>
+          <h2 className="hud text-gold">How I work</h2>
           <span className="rule-fade flex-1" aria-hidden />
         </div>
 
@@ -91,7 +95,7 @@ export default function AboutPage() {
               <h3 className="text-lg font-semibold tracking-[-0.02em]">
                 {p.title}
               </h3>
-              <p className="mt-3 text-sm leading-relaxed text-muted">
+              <p className="mt-3 max-w-lg text-sm leading-relaxed text-muted">
                 {p.body}
               </p>
             </Reveal>
@@ -101,7 +105,7 @@ export default function AboutPage() {
 
       <section className="mt-24">
         <div className="flex items-center gap-4">
-          <span className="hud text-gold">Beyond the code</span>
+          <h2 className="hud text-gold">Beyond the code</h2>
           <span className="rule-fade flex-1" aria-hidden />
         </div>
 
@@ -117,8 +121,8 @@ export default function AboutPage() {
             />
           </div>
 
-          <div>
-            <p className="text-pretty text-lg leading-relaxed text-ink/85 text-justify hyphens-auto">
+          <div className="max-w-2xl">
+            <p className="text-pretty text-lg leading-relaxed text-ink/85">
               I have hosted annual college programmes, competed in the Smart
               India Hackathon, and spent years translating technical systems for
               people who do not read code. Making complex work legible to
@@ -143,7 +147,7 @@ export default function AboutPage() {
 
       <section className="mt-24">
         <div className="flex items-center gap-4">
-          <span className="hud text-gold">Education</span>
+          <h2 className="hud text-gold">Education</h2>
           <span className="rule-fade flex-1" aria-hidden />
         </div>
 
@@ -187,7 +191,7 @@ export default function AboutPage() {
         </div>
 
         <Reveal className="mt-8">
-          <p className="hud">Languages</p>
+          <h3 className="hud">Languages</h3>
           <ul className="mt-4 flex flex-wrap gap-2">
             {languages.map((l) => (
               <li

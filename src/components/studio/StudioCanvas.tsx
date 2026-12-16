@@ -138,7 +138,7 @@ function Stage() {
       <div ref={mountRef} className="absolute inset-0" />
       {/* Keeps the copy column legible over the scene on wide screens. */}
       <div
-        className="absolute inset-0 hidden min-[900px]:block"
+        className="absolute inset-0 hidden min-[1024px]:block"
         style={{
           background: `linear-gradient(90deg, ${canvasAlpha(95)} 0%, ${canvasAlpha(88)} 32%, ${canvasAlpha(45)} 44%, transparent 58%)`,
         }}

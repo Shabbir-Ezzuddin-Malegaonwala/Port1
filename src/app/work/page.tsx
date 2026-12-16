@@ -1,18 +1,19 @@
-import type { Metadata } from "next";
 import { ArrowUpRight } from "lucide-react";
 import { WorkCard } from "@/components/work/WorkCard";
 import { Reveal } from "@/components/ui/Reveal";
 import { caseStudies, sideProjects } from "@/content/work";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Work",
   description:
     "A portfolio of AI products, automation platforms and data systems, with the opportunity, the product and the outcome behind each.",
-};
+  path: "/work",
+});
 
 export default function WorkPage() {
   return (
-    <div className="mx-auto max-w-6xl px-6 pb-24 pt-32 sm:px-10 md:pt-40">
+    <div className="shell pb-24 pt-32 md:pt-40">
       <header>
         <div className="flex items-center gap-4">
           <span className="hud text-gold">Work</span>
@@ -24,7 +25,7 @@ export default function WorkPage() {
           Products built for
           <span className="accent"> the real world.</span>
         </h1>
-        <p className="mt-6 max-w-2xl text-pretty text-lg leading-relaxed text-muted text-justify hyphens-auto">
+        <p className="mt-6 max-w-2xl text-pretty text-lg leading-relaxed text-muted">
           Each case study follows the same thread: the opportunity, what the
           product does, and the difference it made.
         </p>

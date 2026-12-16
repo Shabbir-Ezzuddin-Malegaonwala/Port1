@@ -18,9 +18,9 @@ export function ProofStrip() {
         <span className="rule-fade flex-1" aria-hidden />
       </Reveal>
       <Reveal delay={0.05}>
-        <p className="display mt-6 text-balance text-[clamp(1.75rem,3.2vw,2.75rem)]">
+        <h2 className="display mt-6 text-balance text-[clamp(1.75rem,3.2vw,2.75rem)]">
           A track record measured in outcomes.
-        </p>
+        </h2>
       </Reveal>
 
       <div className="mt-8 grid gap-3 sm:grid-cols-2">
@@ -31,7 +31,7 @@ export function ProofStrip() {
             ? { target: Number(match[1]), suffix: match[2] }
             : null;
           return (
-            <Reveal key={m.label} delay={0.1 + i * 0.06} className="proof-cell">
+            <Reveal key={m.label} delay={0.1 + i * 0.06}>
               <ProofCard
                 icon={<Icon className="size-4 text-gold/70" aria-hidden />}
                 value={m.value}

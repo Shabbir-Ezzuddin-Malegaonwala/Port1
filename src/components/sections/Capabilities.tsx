@@ -14,14 +14,14 @@ export function Capabilities() {
         lede="Automate the work, build the product, and turn data into a decision you can defend."
       />
 
-      <div className="space-y-4 min-[900px]:space-y-0">
+      <div className="space-y-4 min-[1024px]:space-y-0">
         {capabilities.map((c, i) => (
           <div
             key={c.index}
             data-capability={i}
-            className="min-[900px]:flex min-[900px]:min-h-[78vh] min-[900px]:items-center"
+            className="min-[1024px]:flex min-[1024px]:min-h-[78vh] min-[1024px]:items-center"
           >
-            <Reveal className="max-[900px]:rounded-[var(--radius-card)] max-[900px]:border max-[900px]:border-hairline max-[900px]:bg-elevated max-[900px]:p-6">
+            <Reveal className="max-[1024px]:rounded-[var(--radius-card)] max-[1024px]:border max-[1024px]:border-hairline max-[1024px]:bg-elevated max-[1024px]:p-6">
               <span className="hud text-gold">{c.index}</span>
               <h3 className="display mt-4 text-[clamp(1.75rem,3.2vw,2.75rem)]">
                 {c.title}
