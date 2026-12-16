@@ -45,7 +45,8 @@ already tokens there. It replaced two earlier systems ("Cinematic Night", then t
 
 `.display` `.accent` `.hud` `.tabular` · `.panel` `.radial-lift` ·
 `.rule` `.rule-fade` · `.btn-primary` `.btn-ghost` `.chip` `.link-rule` `.ledger-row` ·
-`Reveal` (Framer Motion scroll reveal, class marker `.motion-reveal`)
+`Reveal` (Framer Motion scroll reveal, class marker `.motion-reveal`) ·
+`LogoPlate` (third-party logos: always large, never in a circle)
 
 ---
 
@@ -54,12 +55,21 @@ already tokens there. It replaced two earlier systems ("Cinematic Night", then t
 One fixed Three.js scene sits behind the home page. Each section is a **station**, and
 scrolling moves the camera between them.
 
-- `studio/createStudio.ts` is the scene. `STATIONS` lists the stops; the sections'
-  `data-station` order must match it.
+- `studio/createStudio.ts` is the scene. `STATIONS` lists the stops: desk, proof, capabilities,
+  work, experience, education, stack, certifications, languages, contact. The sections'
+  `data-station` order must match it. A new stop also needs a place in the room (the `*_X`
+  constants), a case in `markFor` and one in `viewFor`. Look stations up with `stationIndex()`,
+  never by number.
+- `studio/character.ts` is him, `studio/agents.ts` the six robot workers (three on the track at a
+  time, one baked vertex-coloured mesh per solid part), `studio/sky.ts` the window's 60 second
+  day. Daylight there is capped, and dimmed on the left, so the copy keeps AA contrast.
 - `studio/Station.tsx` wraps each section: copy in the left column from 1024px, and below a
   54svh window onto the scene on phones.
 - `studio/scrollMap.ts` is the pure scroll → `{ station, capability, project }` mapping, fed by
-  `data-station`, `data-capability` and `data-project`.
+  `data-station`, `data-capability` and, through `projectRun.ts`, the project run.
+- `sections/WorkTrack.tsx` moves the projects sideways: a pinned stage from 1024px, a native
+  swipe below. Its position comes from `scrollMap.ts` too, so copy and wall screen agree. No
+  ancestor may get `overflow: hidden`, which would break the sticky stage.
 - `studio/StudioCanvas.tsx` mounts it from the **root layout**, because `PageTransition`
   transforms its children and that breaks `position: fixed`. Three loads lazily; import only
   types from `createStudio` anywhere else.
@@ -91,7 +101,7 @@ Layers do not reach past each other. Adding a seventh case study is a `src/conte
 edit and nothing else.
 
 **Server components by default.** `"use client"` only on genuinely interactive leaves
-(StatusChip, CopyEmail, Navbar, Preloader, Reveal, SmoothScroll, StudioCanvas, ProofCard, Hero
+(StatusChip, CopyEmail, Navbar, Preloader, Reveal, SmoothScroll, StudioCanvas, WorkTrack, ProofCard, Hero
 for its mount-triggered stagger, WorkCard, which calls `motion.create()` at module scope for its tap micro-interaction, Footer
 and TapScale — both for their `whileHover`/`whileTap` CTAs).
 

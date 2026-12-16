@@ -57,7 +57,7 @@ engineer explaining a diff: what it does, who it serves, and the difference it m
 > **Current direction (2026-12): "night studio".** The home page is one fixed Three.js scene, a
 > studio after dark, and each section is a station the camera travels to. Blue-black canvas,
 > ivory ink, lamplight gold, Manrope with Instrument Serif italic accents. `CLAUDE.md` holds the
-> rules, including how to add a project screen in `screens.ts`. The split layout, copy on the
+> rules, including how to add a project screen in `screens.ts` or a real screenshot. The split layout, copy on the
 > left and scene on the right, starts at 1024px. The rest of this section is the
 > original brief, kept for context.
 
@@ -116,11 +116,13 @@ Below the home page, each page's canonical URL and social card come from `pageMe
 | 01 | **Hero** | Positioning line, status pill, two CTAs, beside the 3D figure at his desk |
 | 02 | **Proof strip** | Four hard numbers, each with an explanation on hover, tap or focus |
 | 03 | **Three pillars** | Agents · Automation · Full-stack AI |
-| 04 | **Selected work** | One step per featured case study, matched by the wall screen |
+| 04 | **Selected work** | Featured case studies moving sideways, matched by the wall screen |
 | 05 | **Experience** | Rubikon Labs timeline, numbered achievements |
-| 06 | **Stack** | Grouped technologies — only ones with evidence |
-| 07 | **Recognition** | Certifications, hackathon, stage hosting |
-| 08 | **Contact** | Email CTA, socials, availability |
+| 06 | **Education** | Both degrees, with the university logos and subjects |
+| 07 | **Stack** | Grouped technologies — only ones with evidence |
+| 08 | **Certifications** | Three certificates, then achievements |
+| 09 | **Languages** | Five languages, each with a letter of its script |
+| 10 | **Contact** | Email CTA, socials, availability |
 | — | **Footer** | Nav, socials, copyright |
 
 ### Case study template
