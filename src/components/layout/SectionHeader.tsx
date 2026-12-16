@@ -20,7 +20,7 @@ export function SectionHeader({ index, label, title, accent, lede }: Props) {
       </Reveal>
 
       <Reveal delay={0.08}>
-        <h2 className="display mt-8 max-w-3xl text-balance text-[clamp(2rem,4.6vw,3.4rem)]">
+        <h2 className="display mt-8 max-w-3xl text-balance text-[clamp(2.25rem,4vw,3.75rem)]">
           {title}
           {accent && <span className="accent"> {accent}</span>}
         </h2>
@@ -28,7 +28,9 @@ export function SectionHeader({ index, label, title, accent, lede }: Props) {
 
       {lede && (
         <Reveal delay={0.14}>
-          <p className="mt-5 max-w-2xl text-balance text-muted">{lede}</p>
+          <p className="mt-5 max-w-2xl text-pretty text-[1.0625rem] leading-relaxed text-muted">
+            {lede}
+          </p>
         </Reveal>
       )}
     </header>

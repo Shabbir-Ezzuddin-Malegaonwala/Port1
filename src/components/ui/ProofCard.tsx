@@ -31,7 +31,7 @@ export function ProofCard({
   const [expanded, setExpanded] = useState(false);
   const ref = useRef<HTMLButtonElement>(null);
   const valueClassName =
-    "tabular mt-4 text-[clamp(1.6rem,3vw,2.1rem)] leading-none text-gold";
+    "tabular mt-4 text-[clamp(2rem,3vw,2.6rem)] font-bold leading-none text-gold";
 
   useEffect(() => {
     if (!expanded) return;
@@ -50,7 +50,7 @@ export function ProofCard({
       type="button"
       aria-expanded={description ? expanded : undefined}
       onClick={() => description && setExpanded((v) => !v)}
-      className="proof-card block h-full w-full bg-canvas px-6 py-8 text-left sm:px-7 sm:py-10"
+      className="proof-card block h-full w-full rounded-[var(--radius-card)] border border-hairline bg-elevated p-6 text-left"
       data-expanded={expanded}
     >
       <span className="proof-fade">{icon}</span>
@@ -63,11 +63,11 @@ export function ProofCard({
       ) : (
         <p className={valueClassName}>{value}</p>
       )}
-      <p className="mt-3 text-sm leading-snug text-ink/85">{label}</p>
+      <p className="mt-3 leading-snug text-ink/85">{label}</p>
       <div className="relative mt-2">
         {note && <p className="proof-fade hud">{note}</p>}
         {description && (
-          <p className="proof-description absolute inset-x-0 top-0 bg-canvas p-3 text-sm leading-relaxed text-ink/80 shadow-[0_24px_48px_-16px_rgba(0,0,0,0.85)]">
+          <p className="proof-description absolute -inset-x-4 -top-2 rounded-2xl border border-hairline bg-overlay p-4 leading-normal text-ink/90 shadow-[var(--shadow)]">
             {description}
           </p>
         )}

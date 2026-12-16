@@ -6,10 +6,11 @@ import {
   stackLogoItems,
 } from "@/components/ui/LogoMarquee";
 
+/** Opaque band that closes the stack station (see Stack). */
 export function StackMarquee() {
   return (
-    <section className="border-y border-hairline bg-elevated/30 py-20 md:py-24">
-      <div className="mx-auto max-w-6xl px-6 sm:px-10">
+    <div className="border-y border-hairline bg-canvas py-20 md:py-24">
+      <div className="mx-auto max-w-[1400px] px-6 sm:px-10">
         <SectionHeader
           index="06"
           label="In motion"
@@ -23,6 +24,6 @@ export function StackMarquee() {
         <LogoMarquee items={certLogoItems} direction="right" />
         <LogoMarquee items={educationLogoItems} direction="left" />
       </div>
-    </section>
+    </div>
   );
 }

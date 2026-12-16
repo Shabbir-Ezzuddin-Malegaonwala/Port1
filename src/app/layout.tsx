@@ -4,6 +4,7 @@ import { MotionConfig } from "framer-motion";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { PageTransition } from "@/components/layout/PageTransition";
+import { StudioCanvas } from "@/components/studio/StudioCanvas";
 import { Aurora } from "@/components/ui/Aurora";
 import { Preloader } from "@/components/ui/Preloader";
 import { SmoothScroll } from "@/components/ui/SmoothScroll";
@@ -116,6 +117,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Preloader />
           <SmoothScroll />
           <Aurora />
+          <StudioCanvas />
           <div className="grain" aria-hidden />
 
           <a

@@ -1,11 +1,12 @@
 import { ArrowUpRight } from "lucide-react";
 import { SectionHeader } from "@/components/layout/SectionHeader";
+import { Station } from "@/components/studio/Station";
 import { Reveal } from "@/components/ui/Reveal";
 import { education, experience } from "@/content/career";
 
 export function Experience() {
   return (
-    <section className="mx-auto max-w-6xl px-6 py-24 sm:px-10 md:py-32">
+    <Station name="experience">
       <SectionHeader
         index="04"
         label="Experience"
@@ -16,7 +17,7 @@ export function Experience() {
       {experience.map((job) => (
         <Reveal
           key={job.company}
-          className="relative border-l border-hairline pl-8 md:pl-12"
+          className="relative border-l border-hairline pl-6 sm:pl-8"
         >
           <span
             className="absolute -left-1 top-1.5 size-2 rounded-full bg-gold"
@@ -24,7 +25,7 @@ export function Experience() {
           />
 
           <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-            <h3 className="text-xl font-semibold tracking-[-0.02em]">
+            <h3 className="text-2xl font-semibold tracking-[-0.03em]">
               {job.href ? (
                 <a
                   href={job.href}
@@ -52,7 +53,7 @@ export function Experience() {
                 <span className="hud mt-1 shrink-0 text-gold/70">
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <span className="max-w-2xl text-pretty text-sm leading-relaxed text-ink/85 text-justify hyphens-auto">
+                <span className="max-w-2xl text-pretty leading-relaxed text-ink/85">
                   {h}
                 </span>
               </li>
@@ -61,12 +62,12 @@ export function Experience() {
         </Reveal>
       ))}
 
-      <div className="mt-16 grid gap-px overflow-hidden rounded-[var(--radius-card)] border border-hairline bg-hairline md:grid-cols-2">
+      <div className="mt-16 grid gap-px overflow-hidden rounded-[var(--radius-card)] border border-hairline bg-hairline">
         {education.map((e, i) => (
           <Reveal
             key={e.degree}
             delay={i * 0.08}
-            className="bg-elevated/60 p-7"
+            className="bg-elevated/90 p-6 sm:p-7"
           >
             <span className="hud">{e.period}</span>
             <h3 className="mt-3 text-lg font-semibold leading-snug tracking-[-0.02em]">
@@ -76,16 +77,14 @@ export function Experience() {
               href={e.href}
               target="_blank"
               rel="noreferrer"
-              className="mt-1 inline-block text-sm text-gold transition-opacity hover:opacity-75"
+              className="mt-1 inline-block text-gold transition-opacity hover:opacity-75"
             >
               {e.school}
             </a>
-            <p className="mt-4 text-sm leading-relaxed text-muted">
-              {e.detail}
-            </p>
+            <p className="mt-4 leading-relaxed text-muted">{e.detail}</p>
           </Reveal>
         ))}
       </div>
-    </section>
+    </Station>
   );
 }

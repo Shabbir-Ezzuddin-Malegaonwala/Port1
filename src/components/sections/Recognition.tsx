@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { Award, BadgeCheck, Mic } from "lucide-react";
 import { SectionHeader } from "@/components/layout/SectionHeader";
+import { Station } from "@/components/studio/Station";
 import { Reveal } from "@/components/ui/Reveal";
 import { achievements, certifications, languages } from "@/content/career";
 
@@ -8,7 +9,7 @@ const ICONS = [Award, BadgeCheck, Mic];
 
 export function Recognition() {
   return (
-    <section className="mx-auto max-w-6xl px-6 py-24 sm:px-10 md:py-32">
+    <Station name="recognition">
       <SectionHeader
         index="07"
         label="Recognition"
@@ -16,7 +17,7 @@ export function Recognition() {
         accent="comfortable on a stage"
       />
 
-      <div className="grid gap-12 lg:grid-cols-[1fr_1fr]">
+      <div className="space-y-12">
         <div>
           <p className="hud">Certifications</p>
           <ul className="mt-5 space-y-px overflow-hidden rounded-[var(--radius-card)] border border-hairline bg-hairline">
@@ -35,7 +36,9 @@ export function Recognition() {
                     </span>
                   )}
                   <span>
-                    <span className="block text-sm font-medium">{c.name}</span>
+                    <span className="block font-medium leading-snug">
+                      {c.name}
+                    </span>
                     <span className="hud mt-0.5 block">{c.issuer}</span>
                   </span>
                 </>
@@ -46,7 +49,7 @@ export function Recognition() {
                   key={c.name}
                   as="li"
                   delay={i * 0.06}
-                  className="tilt bg-elevated/60"
+                  className="tilt bg-elevated/90"
                 >
                   {c.link ? (
                     <a
@@ -72,7 +75,7 @@ export function Recognition() {
             {languages.map((l) => (
               <li
                 key={l}
-                className="rounded-full border border-hairline bg-elevated/60 px-3 py-1.5 text-sm text-ink/80"
+                className="rounded-full border border-hairline bg-elevated/90 px-3 py-1.5 text-sm text-ink/85"
               >
                 {l}
               </li>
@@ -90,13 +93,13 @@ export function Recognition() {
                   key={a.title}
                   as="li"
                   delay={i * 0.06}
-                  className="panel bg-elevated/60 p-6"
+                  className="panel bg-elevated/90 p-6"
                 >
                   <div className="flex items-center gap-3">
                     <Icon className="size-4.5 text-gold" aria-hidden />
                     <h3 className="font-medium">{a.title}</h3>
                   </div>
-                  <p className="mt-2.5 text-sm leading-relaxed text-muted">
+                  <p className="mt-2.5 leading-relaxed text-muted">
                     {a.detail}
                   </p>
                 </Reveal>
@@ -105,6 +108,6 @@ export function Recognition() {
           </ul>
         </div>
       </div>
-    </section>
+    </Station>
   );
 }
