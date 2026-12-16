@@ -70,6 +70,13 @@ const STACK_X = 30;
 const FRAME_X = 35.6;
 const PLINTH_Z = -1.5;
 
+/** The logo rings round him: two of six, squashed so they clear the wall. */
+const ORBIT_SIZE = 6;
+const ORBIT_SQUASH = 0.8;
+const STACK_CAMERA_Z = 5.1;
+
+const stationIndex = (name: (typeof STATIONS)[number]) => STATIONS.indexOf(name);
+
 export function createStudio(o: StudioOptions) {
   const { canvas, state } = o;
   setScreenFont(o.fontFamily);
@@ -507,18 +514,21 @@ export function createStudio(o: StudioOptions) {
       while (c.measureText(name).width > 210);
       c.fillText(name, 128, 222);
     });
-  const caps = LOGOS.map((l, i) => {
+  const capBody = new RoundedBoxGeometry(0.46, 0.46, 0.17, 3, 0.05);
+  const capPlane = new THREE.PlaneGeometry(0.38, 0.38);
+  const CAP_SIDE = new THREE.Color(0xbdb5a6);
+  const caps = LOGOS.slice(0, ORBIT_SIZE * 2).map((l) => {
     const g = new THREE.Group();
     const side = std(0xbdb5a6, 0.5);
-    g.add(rbox(0.46, 0.46, 0.17, 0.05, side));
+    g.add(mesh(capBody, side));
     const face = new THREE.Mesh(
-      new THREE.PlaneGeometry(0.38, 0.38),
+      capPlane,
       new THREE.MeshStandardMaterial({ map: capFace(l.name, l.hex, l.path), roughness: 0.5 }),
     );
     face.position.z = 0.0862;
     g.add(face);
     scene.add(g);
-    return { g, i };
+    return { g, side, face };
   });
   const plinth = mesh(new THREE.CylinderGeometry(1.15, 1.2, 0.12, 64), std(0x23262f, 0.4, { metalness: 0.5 }));
   add(plinth, STACK_X, 0.06, PLINTH_Z);
@@ -690,7 +700,10 @@ export function createStudio(o: StudioOptions) {
       case "experience":
         return { p: [RACK_X + 1.3 - nudge(0.45), 1.6, 3.7], t: [RACK_X + 0.6 - nudge(0.45), 1.1, -2.4] };
       case "stack":
-        return { p: [STACK_X + 0.6 - nudge(0.25), 1.75, 4.5], t: [STACK_X - nudge(0.25), 1.3, -1.5] };
+        // Phones aim higher: the upper ring has to clear the page header.
+        return compact()
+          ? { p: [STACK_X + 0.6, 1.95, STACK_CAMERA_Z], t: [STACK_X, 1.65, PLINTH_Z] }
+          : { p: [STACK_X + 0.38, 1.75, STACK_CAMERA_Z], t: [STACK_X - 0.22, 1.3, PLINTH_Z] };
       case "recognition":
         return { p: [FRAME_X + 0.9 - nudge(0.5), 1.65, 4.1], t: [FRAME_X + 0.75 - nudge(0.5), 1.28, -3] };
       default:
@@ -718,6 +731,7 @@ export function createStudio(o: StudioOptions) {
   };
 
   let shift = { x: 0, y: 0 };
+  let orbitRadius = 1.45;
   const resize = () => {
     const w = window.innerWidth;
     const h = window.innerHeight;
@@ -733,6 +747,11 @@ export function createStudio(o: StudioOptions) {
     camera.setViewOffset(w, h, w * shift.x, h * shift.y, w, h);
     camera.updateProjectionMatrix();
     renderer.shadowMap.needsUpdate = true;
+
+    // Narrow windows tighten the rings, so a tile never reaches the copy column.
+    const halfWidth =
+      Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.aspect * (STACK_CAMERA_Z - PLINTH_Z);
+    orbitRadius = compact() ? Math.min(1.1, halfWidth - 0.27) : Math.min(1.45, halfWidth * 0.53 - 0.27);
   };
   resize();
 
@@ -857,22 +876,32 @@ export function createStudio(o: StudioOptions) {
       eyes.forEach((e) => (e.scale.y = blink));
     });
 
-    // ---- keycaps float in a grid either side of him
-    const showCaps = s > 3.7 && s < 6.3;
-    const open = smooth(clamp(1 - Math.abs(s - 5) * 1.3 + 0.25));
-    const colX = compact() ? [0.66, 1.16] : [0.8, 1.36];
-    caps.forEach(({ g, i }) => {
-      g.visible = showCaps;
-      if (!showCaps) return;
-      const side = i % 2 ? 1 : -1;
-      const outer = Math.floor(i / 2) % 2;
-      const x = STACK_X + side * colX[outer];
-      // Tiles stay shut while he walks through their column.
-      const clear = smooth(clamp((Math.abs(x - place.x) - 0.5) / 0.15));
-      g.position.set(x, 0.78 + Math.floor(i / 4) * 0.64 + Math.sin(time * 0.9 + i) * 0.025, -1.45);
-      g.scale.setScalar(Math.max(0.001, open * clear));
-      g.rotation.set(Math.sin(time * 0.6 + i) * 0.05, Math.sin(time * 0.5 + i * 1.7) * 0.07, 0);
-    });
+    // ---- two rings of keycaps circle him in opposite directions, one at his
+    // thighs and one above his topi, so no tile ever crosses his face or chest
+    const fromStack = Math.abs(s - stationIndex("stack"));
+    const showCaps = fromStack < 1.3;
+    if (showCaps) {
+      // Closed until he has stepped inside the rings.
+      const inside = smooth(clamp((1.1 - Math.abs(place.x - STACK_X)) / 0.7));
+      const open = smooth(clamp(1.25 - fromStack * 1.3)) * inside;
+      const tile = compact() ? 0.8 : 1;
+      caps.forEach(({ g, side, face }, i) => {
+        const upper = i >= ORBIT_SIZE;
+        const a = (upper ? -1 : 1) * time * 0.32 + ((i % ORBIT_SIZE) + (upper ? 0.5 : 0)) * (Math.PI / 3);
+        const near = Math.sin(a) * 0.5 + 0.5;
+        g.position.set(
+          STACK_X + Math.cos(a) * orbitRadius,
+          (upper ? (compact() ? 2.25 : 2.45) : 0.8) + Math.sin(time * 0.9 + i) * 0.02,
+          PLINTH_Z + Math.sin(a) * orbitRadius * ORBIT_SQUASH,
+        );
+        g.scale.setScalar(Math.max(0.001, open * tile * lerp(0.8, 1, near)));
+        g.lookAt(camera.position);
+        const shade = lerp(0.45, 1, near);
+        side.color.copy(CAP_SIDE).multiplyScalar(shade);
+        face.material.color.setScalar(shade);
+      });
+    }
+    caps.forEach(({ g }) => (g.visible = showCaps));
 
     steam.forEach((p, i) => {
       const u = (time * 0.35 + i / 4) % 1;
@@ -884,16 +913,16 @@ export function createStudio(o: StudioOptions) {
 
     // ---- screens: only what is in shot is redrawn
     if (frame % 3 === 0 || snap) {
-      if (s < 1.6 || s > 6.5) {
+      if (s < 1.6 || s > stationIndex("contact") - 0.5) {
         drawCode(codeCtx, snap ? 6 : time, o.code);
         codeTex.needsUpdate = true;
       }
-      if (s > 1.4 && s < 2.8) {
+      if (Math.abs(s - stationIndex("capabilities")) < 0.8) {
         const c = capScreens[state.capability];
         drawCapability(c.ctx, snap ? 6.5 : time, state.capability, o.capabilities[state.capability] ?? "");
         c.tex.needsUpdate = true;
       }
-      if (s > 2.2 && s < 3.9) {
+      if (Math.abs(s - stationIndex("work")) < 0.9) {
         if (shown !== state.project) {
           shown = state.project;
           shownAt = time;
@@ -904,7 +933,7 @@ export function createStudio(o: StudioOptions) {
         workScreen.ctx.globalAlpha = 1;
         workScreen.tex.needsUpdate = true;
       }
-      if (s > 3.3 && s < 4.8) paintLeds(time);
+      if (Math.abs(s - stationIndex("experience")) < 0.8) paintLeds(time);
     }
     capScreens.forEach((c, i) => {
       const on = i === state.capability || s < 1.5 ? 1 : 0.34;
