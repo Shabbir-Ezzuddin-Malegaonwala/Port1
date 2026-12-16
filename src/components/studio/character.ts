@@ -245,14 +245,20 @@ export function createCharacter() {
     elbow.add(hand);
     const palm = mesh(new THREE.SphereGeometry(0.044, 20, 16), skin, hand);
     palm.scale.set(0.95, 1.15, 0.55);
-    for (let i = 0; i < 4; i++) {
-      const f = mesh(new THREE.CapsuleGeometry(0.0095, 0.04, 4, 8), skin, hand);
-      f.position.set((i - 1.5) * 0.02, -0.062 + Math.abs(i - 1.5) * 0.006, 0);
-    }
+    // Each finger hangs from its own knuckle so it can curl towards the palm (-z).
+    const fingers = Array.from({ length: 4 }, (_, i) => {
+      const knuckle = new THREE.Group();
+      knuckle.position.set((i - 1.5) * 0.02, -0.036 + Math.abs(i - 1.5) * 0.006, 0);
+      hand.add(knuckle);
+      mesh(new THREE.CapsuleGeometry(0.0095, 0.04, 4, 8), skin, knuckle).position.y = -0.026;
+      return knuckle;
+    });
     const thumb = mesh(new THREE.CapsuleGeometry(0.011, 0.03, 4, 8), skin, hand);
     thumb.position.set(-s * 0.044, -0.012, 0.008);
     thumb.rotation.z = -s * 0.7;
-    return { shoulder, elbow, hand };
+    // The index finger is the one beside the thumb.
+    const index = s > 0 ? fingers[0] : fingers[3];
+    return { shoulder, elbow, hand, index, others: fingers.filter((f) => f !== index) };
   };
   const right = makeArm(-1);
   const left = makeArm(1);
@@ -316,6 +322,14 @@ export function createCharacter() {
       0,
       mix(0, 0.55 + Math.sin(t * 7) * 0.36, p.wave),
     );
+
+    // The thumb sits on the inner side of the hand, so the wrist turns it:
+    // forward at rest, inwards on the keys, up when pointing, to the head waving.
+    right.hand.rotation.y = mix(mix(-Math.PI / 2, 0, p.type), -Math.PI, p.point);
+    left.hand.rotation.y = mix(mix(Math.PI / 2, 0, p.type), Math.PI, p.wave);
+    for (const f of right.others) f.rotation.x = mix(0.12, 2.1, p.point);
+    right.index.rotation.x = mix(0.12, 0, p.point);
+    right.index.scale.y = mix(1, 1.35, p.point);
 
     head.rotation.y = p.headYaw;
     head.rotation.x = p.headPitch + mix(0, 0.1, p.type);
