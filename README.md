@@ -5,8 +5,9 @@ and data intelligence.
 
 Twelve case studies, each framed around the opportunity, the product and the outcome.
 
-The CV is deliberately **not** committed — it carries personal details. The site invites
-visitors to start a project by email instead.
+The CV **is** committed, as `public/resume.pdf`, and shown at `/resume`. That route is
+deliberately left out of the sitemap until the owner approves the personal details in it. The
+main call to action is still to start a project by email.
 
 ---
 
@@ -58,6 +59,10 @@ Every later `git push` redeploys automatically; pull requests get preview URLs.
 After the first deploy, set the real domain in `src/content/profile.ts` → `siteUrl`, so the
 sitemap, canonical URLs and social cards point at the right place.
 
+A plain static export is **not** configured. Hosting the site as bare files would need
+`output: "export"` and unoptimised images in `next.config.ts`, plus a replacement for its
+`redirects()`, which a static export does not support.
+
 ---
 
 ## Where the content lives
@@ -89,8 +94,14 @@ src/
 │  ├─ layout/           navbar, footer, section header
 │  └─ ui/               reusable primitives
 ├─ content/             all facts
-└─ lib/                 types, utils
+└─ lib/                 types, utils, per-page metadata helper
 ```
+
+Each page below the home page builds its canonical URL and social card with `pageMetadata()` from
+`src/lib/metadata.ts`.
+
+On the home page the split layout, copy on the left and scene on the right, starts at 1024px.
+Below that the scene shows above each section's copy.
 
 ---
 
@@ -102,7 +113,7 @@ npm run lint
 npm run build
 ```
 
-Verify at 390px, 768px and 1440px: no horizontal overflow,
+Verify at 390px, 768px, 1024px and 1440px: no horizontal overflow,
 one `h1` per route, alt text on every image, an accessible name on every link, visible focus
 rings, and `prefers-reduced-motion` honoured throughout.
 

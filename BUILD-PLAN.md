@@ -57,7 +57,8 @@ engineer explaining a diff: what it does, who it serves, and the difference it m
 > **Current direction (2026-12): "night studio".** The home page is one fixed Three.js scene, a
 > studio after dark, and each section is a station the camera travels to. Blue-black canvas,
 > ivory ink, lamplight gold, Manrope with Instrument Serif italic accents. `CLAUDE.md` holds the
-> rules, including how to add a project screen in `screens.ts`. The rest of this section is the
+> rules, including how to add a project screen in `screens.ts`. The split layout, copy on the
+> left and scene on the right, starts at 1024px. The rest of this section is the
 > original brief, kept for context.
 
 **The feeling, stated by the client:** futuristic, premium, cinematic — advanced AI
@@ -99,8 +100,14 @@ shapes — is extracted from Stitch and becomes the authority for the build.
 /work/[slug]          deep case study ×12
 /about                story, photographs, beyond the code
 /contact              email-first, availability
-                      (reserved, not built: /resume, /blog)
+/resume               the CV, embedded from public/resume.pdf
+                      (reserved, not built: /blog)
 ```
+
+`/resume` is deliberately absent from the sitemap until the owner approves the personal
+details in the CV.
+
+Below the home page, each page's canonical URL and social card come from `pageMetadata()` in `src/lib/metadata.ts`.
 
 ### Home — section order
 
@@ -197,7 +204,9 @@ is route-level code-splitting (`next/dynamic`) for the heavier motion-driven sec
 than removing the library.
 
 **Deployment:** Vercel, zero config, no environment variables. Repo:
-`github.com/Shabbir-Ezzuddin-Malegaonwala/Port1`.
+`github.com/Shabbir-Ezzuddin-Malegaonwala/Port1`. A plain static export is not configured: it
+would need `output: "export"`, unoptimised images and a replacement for `redirects()` in
+`next.config.ts`.
 
 ---
 
