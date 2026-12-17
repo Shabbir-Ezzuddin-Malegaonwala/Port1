@@ -13,14 +13,14 @@ export function ArchitectureDiagram({ caption, layers }: Props) {
       <div className="space-y-2">
         {layers.map((layer, i) => (
           <div key={layer.label}>
-            <div className="grid gap-3 border border-hairline bg-canvas/60 p-4 md:grid-cols-[132px_1fr] md:items-center md:gap-5 md:p-5">
+            <div className="grid gap-3 rounded-[var(--radius-card)] border border-hairline bg-canvas/60 p-4 md:grid-cols-[132px_1fr] md:items-center md:gap-5 md:p-5">
               <p className="hud text-gold">{layer.label}</p>
               <ul className="flex flex-wrap gap-2">
                 {/* Node labels repeat across layers by design, so key on position. */}
                 {layer.nodes.map((node, n) => (
                   <li
                     key={`${node}-${n}`}
-                    className="border border-hairline bg-elevated px-3 py-1.5 text-[0.8125rem] text-ink/85"
+                    className="rounded-full border border-hairline bg-elevated px-3 py-1.5 text-[0.8125rem] text-ink/85"
                   >
                     {node}
                   </li>

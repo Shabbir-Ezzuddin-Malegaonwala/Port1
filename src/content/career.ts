@@ -1,11 +1,16 @@
-import type { ExperienceEntry, StackGroup } from "@/lib/types";
+import type {
+  Certification,
+  Education,
+  ExperienceEntry,
+  StackGroup,
+} from "@/lib/types";
 
 export const experience: ExperienceEntry[] = [
   {
     company: "Rubikon Labs Pvt. Ltd.",
     href: "https://rubikonlabs.com/",
     role: "AI Engineer",
-    period: "Sep 2025 – Present",
+    period: "Jan 2025 – Dec 2026",
     location: "Dubai, UAE",
     summary:
       "Building the AI products and automation behind an enterprise agentic platform, from a sentence-to-workflow assistant to a cost programme that cut AI spend by 67%.",
@@ -22,7 +27,7 @@ export const experience: ExperienceEntry[] = [
   },
 ];
 
-export const education = [
+export const education: Education[] = [
   {
     degree: "Master of Computer Applications (Science)",
     school: "MIT World Peace University",
@@ -30,6 +35,7 @@ export const education = [
     period: "2024 – 2026",
     detail:
       "Machine Learning · Big Data · Data Structures and Algorithms · Python · RDBMS · Research Methodology",
+    logo: "/logos/mitwpu.png",
   },
   {
     degree: "Bachelor of Computer Applications",
@@ -37,6 +43,7 @@ export const education = [
     href: "https://www.tmv.edu.in/",
     period: "2021 – 2024",
     detail: "Programming · DBMS · Web Development · Cloud Technology",
+    logo: "/logos/tmv.png",
   },
 ];
 
@@ -129,18 +136,23 @@ export const stackGroups: StackGroup[] = [
   },
 ];
 
-export const certifications = [
-  {
-    name: "IBM Generative AI Engineering",
-    issuer: "Coursera · Professional Certificate",
-  },
+export const certifications: Certification[] = [
   {
     name: "Google Data Analytics",
-    issuer: "Coursera · Professional Certificate",
+    issuer: "Google · via Coursera",
+    link: "https://coursera.org/verify/professional-cert/0IGHXB6N0M3A",
+    logo: "/logos/google.png",
   },
   {
-    name: "Data Science and AI",
-    issuer: "I.T. Vedant",
+    name: "IBM Generative AI Engineering",
+    issuer: "IBM · via Coursera",
+    link: "https://coursera.org/verify/professional-cert/LE2QOY01LHRO",
+    logo: "/logos/ibm.png",
+  },
+  {
+    name: "Master in Data Science & Analytics with AI",
+    issuer: "I.T.Vedant",
+    logo: "/logos/itvedant.png",
   },
 ];
 
@@ -151,7 +163,7 @@ export const achievements = [
       "Built a data-driven product prototype and presented it to a national judging panel inside 24 hours.",
   },
   {
-    title: "Founder, SEM Corp",
+    title: "Independent practice",
     detail:
       "Building AI agents, automation and software products that remove repetitive work for real businesses.",
   },

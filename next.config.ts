@@ -24,6 +24,9 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  experimental: {
+    agentUpgrade: false,
+  },
 };
 
 export default nextConfig;

@@ -2,6 +2,7 @@ export type Metric = {
   value: string;
   label: string;
   note?: string;
+  description?: string;
 };
 
 export type ArchitectureLayer = {
@@ -33,6 +34,11 @@ export type CaseStudy = {
   decisions: { title: string; body: string }[];
   results: Metric[];
   links?: { label: string; href: string }[];
+  /**
+   * A real capture of the product: public/projects/<slug>.webp, 1600x1000. It
+   * replaces the stock cover and the drawn illustration on the wall screen.
+   */
+  screenshot?: { src: string; alt: string };
 };
 
 export type SideProject = {
@@ -55,6 +61,22 @@ export type ExperienceEntry = {
 export type StackGroup = {
   label: string;
   items: string[];
+};
+
+export type Certification = {
+  name: string;
+  issuer: string;
+  link?: string;
+  logo?: string;
+};
+
+export type Education = {
+  degree: string;
+  school: string;
+  href: string;
+  period: string;
+  detail: string;
+  logo?: string;
 };
 
 export type Capability = {

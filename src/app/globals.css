@@ -1,53 +1,35 @@
 @import "tailwindcss";
 
 /* ==========================================================================
-   SEM Corp — "Cinematic Night"
-   Design system generated in Google Stitch and transcribed here as the
-   authority for the build. Midnight navy canvas, champagne gold treated as
-   practical rim light, hairline dividers, zero border-radius, letterbox rhythm.
+   SEM Corp — "Night studio" design system
+   A studio after dark: blue-black canvas, warm ivory ink, one lamplight-gold
+   accent, rounded flat surfaces. Manrope throughout, with Instrument Serif
+   italic for the accent phrase. Single always-dark theme — no toggle.
    ========================================================================== */
 
-:root,
-[data-theme="dark"] {
-  --canvas: #060913;
-  --elevated: #0b1120;
-  --overlay: #11192c;
-  --hairline: #1a2338;
-  --hairline-strong: #273046;
+:root {
+  --canvas: #0a0b10;
+  --elevated: #14161e;
+  --overlay: #1c1f29;
+  --hairline: rgba(246, 242, 234, 0.12);
+  --hairline-strong: rgba(246, 242, 234, 0.2);
 
-  --ink: #f3efe6; /* warm parchment */
-  --ink-cool: #c5ceea;
-  --muted: #8e99b5;
-  --faint: #4a5568;
+  --ink: #f6f2ea;
+  --ink-cool: #dcd9d2;
+  --muted: rgba(246, 242, 234, 0.68);
+  --faint: rgba(246, 242, 234, 0.42);
 
-  --gold: #d4af37;
-  --gold-bright: #e5c365;
-  --gold-dim: #735c00;
-  --gold-rgb: 212 175 55;
+  --gold: #e7bd6f;
+  --gold-bright: #f3d597;
+  --gold-dim: #a8823f;
+  --gold-rgb: 231 189 111;
 
   --live: #6f8f6a;
-  --shadow: 0 24px 48px -12px rgb(2 4 8 / 0.85);
-}
+  --shadow-rgb: 4 5 9;
+  --shadow: 0 24px 48px -12px rgb(var(--shadow-rgb) / 0.85);
 
-[data-theme="light"] {
-  --canvas: #f3efe6;
-  --elevated: #faf7f0;
-  --overlay: #fffdf8;
-  --hairline: #ddd3bf;
-  --hairline-strong: #c4b89c;
-
-  --ink: #060913;
-  --ink-cool: #1b2338;
-  --muted: #5a6578;
-  --faint: #8b93a4;
-
-  --gold: #8a6d1f;
-  --gold-bright: #6f5616;
-  --gold-dim: #b9a05c;
-  --gold-rgb: 138 109 31;
-
-  --live: #4a6f4d;
-  --shadow: 0 24px 48px -16px rgb(17 25 44 / 0.18);
+  --radius-pill: 999px;
+  --radius-card: 20px;
 }
 
 @theme inline {
@@ -65,12 +47,9 @@
   --color-gold-dim: var(--gold-dim);
   --color-live: var(--live);
 
-  --font-display: var(--font-newsreader), ui-serif, Georgia, serif;
   --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-space-mono), ui-monospace, SFMono-Regular, monospace;
 
   --ease-reveal: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-load: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /* ==========================================================================
@@ -80,24 +59,23 @@
    ========================================================================== */
 
 html {
-  background: #060913;
-  color: #f3efe6;
+  background: #0a0b10;
+  color: #f6f2ea;
+  color-scheme: dark;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(246, 242, 234, 0.28) #0a0b10;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
 }
 
-html[data-theme="light"] {
-  background: #f3efe6;
-  color: #060913;
-}
-
+/* No background here: an opaque body would hide the fixed -z-10 layers (the
+   studio scene and Aurora) that sit between it and html. */
 body {
-  background: var(--canvas);
   color: var(--ink);
   font-family: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
   font-size: 1rem;
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.7;
   overflow-x: hidden;
 }
@@ -108,275 +86,218 @@ body {
 }
 
 :focus-visible {
-  outline: 1px solid var(--gold);
+  outline: 2px solid var(--gold);
   outline-offset: 3px;
 }
 
-/* ==========================================================================
+/* Primitives live in the components layer so a utility on the same element
+   (`hud text-gold`, `panel bg-elevated/60`) wins over the primitive's default. */
+@layer components {
+  /* ==========================================================================
    Typography primitives
    ========================================================================== */
 
-.display {
-  font-family: var(--font-newsreader), ui-serif, Georgia, serif;
-  font-weight: 300;
-  line-height: 1.05;
-  letter-spacing: -0.02em;
-}
+  .display {
+    font-family: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+    font-weight: 700;
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+  }
 
-/* The signature move: one italic gold phrase inside a serif headline. */
-.accent {
-  font-family: var(--font-newsreader), ui-serif, Georgia, serif;
-  font-style: italic;
-  font-weight: 300;
-  color: var(--gold);
-}
+  /* The signature move: one gold serif phrase inside an otherwise ivory headline. */
+  .accent {
+    font-family: var(--font-instrument-serif), ui-serif, Georgia, serif;
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    color: var(--gold);
+  }
 
-.hud {
-  font-family: var(--font-space-mono), ui-monospace, monospace;
-  font-size: 0.625rem;
-  font-weight: 400;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  color: var(--muted);
-  line-height: 1.4;
-}
+  .hud {
+    font-family: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    line-height: 1.4;
+  }
 
-.tabular {
-  font-family: var(--font-space-mono), ui-monospace, monospace;
-  font-variant-numeric: tabular-nums;
-  font-feature-settings: "tnum" 1;
-  letter-spacing: -0.01em;
-}
+  .tabular {
+    font-family: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1;
+    letter-spacing: -0.01em;
+  }
 
-/* ==========================================================================
-   Structure — hairlines, letterbox frames, corner brackets
+  /* ==========================================================================
+   Structure — page container, hairlines, flat rounded panels
    ========================================================================== */
 
-.rule {
-  height: 1px;
-  background: var(--hairline);
-}
+  /* The one outer container: every page and the footer share the home
+   column's left edge. Limit text measure inside it, not here. */
+  .shell {
+    width: 100%;
+    max-width: 1400px;
+    margin-inline: auto;
+    padding-inline: 1.5rem;
+  }
 
-.rule-fade {
-  height: 1px;
-  background: linear-gradient(
-    to right,
-    var(--hairline-strong),
-    var(--hairline) 40%,
-    transparent
-  );
-}
+  @media (width >= 40rem) {
+    .shell {
+      padding-inline: 2.5rem;
+    }
+  }
 
-/* Cards and panels: flat, hairline-bounded, square. */
-.panel {
-  background: var(--elevated);
-  border: 1px solid var(--hairline);
-  position: relative;
-}
+  .rule {
+    height: 1px;
+    background: var(--hairline);
+  }
 
-/* Gold hairline illumination along the top edge of an active container. */
-.lit::after {
-  content: "";
-  position: absolute;
-  inset-inline: 0;
-  top: 0;
-  height: 1px;
-  background: linear-gradient(
-    90deg,
-    rgb(var(--gold-rgb) / 0.5) 0%,
-    rgb(var(--gold-rgb) / 0) 62%
-  );
-  pointer-events: none;
-}
+  .rule-fade {
+    height: 1px;
+    background: linear-gradient(
+      to right,
+      var(--hairline-strong),
+      var(--hairline) 40%,
+      transparent
+    );
+  }
 
-/* Engraved corner crosshairs on cinematic frames. */
-.brackets::before,
-.brackets::after {
-  content: "";
-  position: absolute;
-  width: 16px;
-  height: 16px;
-  border-color: var(--gold);
-  pointer-events: none;
-  opacity: 0.9;
-  /* Pseudo-elements sit behind children by default; lift them over the image. */
-  z-index: 2;
-}
+  /* Cards and panels: flat fill, soft-large radius, a hint of a border for
+   definition against the canvas rather than a bounding hairline. */
+  .panel {
+    background: var(--elevated);
+    border: 1px solid rgba(246, 242, 234, 0.08);
+    border-radius: var(--radius-card);
+    position: relative;
+  }
 
-.brackets::before {
-  top: 5px;
-  left: 5px;
-  border-top: 1px solid;
-  border-left: 1px solid;
-}
+  .radial-lift {
+    background-image: radial-gradient(
+      ellipse at 50% 0%,
+      rgb(var(--gold-rgb) / 0.05) 0%,
+      transparent 70%
+    );
+  }
 
-.brackets::after {
-  bottom: 5px;
-  right: 5px;
-  border-bottom: 1px solid;
-  border-right: 1px solid;
-}
+  .grain {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    pointer-events: none;
+    opacity: 0.03;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
 
-.radial-lift {
-  background-image: radial-gradient(
-    ellipse at 50% 0%,
-    rgb(var(--gold-rgb) / 0.05) 0%,
-    transparent 70%
-  );
-}
-
-.grain {
-  position: fixed;
-  inset: 0;
-  z-index: 60;
-  pointer-events: none;
-  opacity: 0.03;
-  mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
-/* ==========================================================================
-   Controls
+  /* ==========================================================================
+   Controls — pill-shaped, flat fill
    ========================================================================== */
 
-.btn-primary {
-  font-family: var(--font-space-mono), ui-monospace, monospace;
-  font-size: 0.6875rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  background: var(--gold);
-  color: #060913;
-  padding: 0.95rem 1.6rem;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  transition:
-    background 0.35s var(--ease-reveal),
-    box-shadow 0.35s var(--ease-reveal);
-}
+  .btn-primary {
+    font-family: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+    font-size: 0.875rem;
+    font-weight: 700;
+    background: var(--gold);
+    color: var(--canvas);
+    border-radius: var(--radius-pill);
+    padding: 0.8rem 1.5rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    transition:
+      background 0.35s var(--ease-reveal),
+      box-shadow 0.35s var(--ease-reveal);
+  }
 
-.btn-primary:hover {
-  background: var(--gold-bright);
-  box-shadow: 0 0 12px rgb(var(--gold-rgb) / 0.25);
-}
+  .btn-primary:hover {
+    background: var(--gold-bright);
+    box-shadow: 0 0 16px rgb(var(--gold-rgb) / 0.35);
+  }
 
-.btn-ghost {
-  font-family: var(--font-space-mono), ui-monospace, monospace;
-  font-size: 0.6875rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  background: transparent;
-  color: var(--ink);
-  border: 1px solid var(--hairline);
-  padding: 0.95rem 1.6rem;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  transition:
-    border-color 0.35s var(--ease-reveal),
-    background 0.35s var(--ease-reveal);
-}
+  .btn-ghost {
+    font-family: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+    font-size: 0.875rem;
+    font-weight: 700;
+    background: var(--elevated);
+    color: var(--ink);
+    border-radius: var(--radius-pill);
+    padding: 0.8rem 1.5rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    transition:
+      background 0.35s var(--ease-reveal),
+      color 0.35s var(--ease-reveal);
+  }
 
-.btn-ghost:hover {
-  border-color: var(--gold);
-  background: rgb(var(--gold-rgb) / 0.05);
-}
+  .btn-ghost:hover {
+    background: rgb(var(--gold-rgb) / 0.12);
+    color: var(--gold);
+  }
 
-.chip {
-  font-family: var(--font-space-mono), ui-monospace, monospace;
-  font-size: 0.5625rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--ink-cool);
-  border: 1px solid var(--hairline);
-  background: color-mix(in srgb, var(--elevated) 80%, transparent);
-  padding: 0.4rem 0.6rem;
-  white-space: nowrap;
-}
+  .chip {
+    font-family: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+    font-size: 0.5625rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-cool);
+    background: var(--elevated);
+    border-radius: var(--radius-pill);
+    padding: 0.4rem 0.75rem;
+    white-space: nowrap;
+  }
 
-/* Editorial link: hairline rule offset below, warms and extends on hover. */
-.link-rule {
-  position: relative;
-  color: var(--ink);
-  transition: color 0.3s var(--ease-reveal);
-}
+  /* Editorial link: hairline rule offset below, warms and extends on hover. */
+  .link-rule {
+    position: relative;
+    color: var(--ink);
+    transition: color 0.3s var(--ease-reveal);
+  }
 
-.link-rule::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: -6px;
-  width: 1.75rem;
-  height: 1px;
-  background: var(--hairline-strong);
-  transition:
-    width 0.4s var(--ease-reveal),
-    background 0.4s var(--ease-reveal);
-}
+  .link-rule::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 1.75rem;
+    height: 1px;
+    background: var(--hairline-strong);
+    transition:
+      width 0.4s var(--ease-reveal),
+      background 0.4s var(--ease-reveal);
+  }
 
-.link-rule:hover {
-  color: var(--gold);
-}
+  .link-rule:hover {
+    color: var(--gold);
+  }
 
-.link-rule:hover::after {
-  width: 100%;
-  background: var(--gold);
-}
+  .link-rule:hover::after {
+    width: 100%;
+    background: var(--gold);
+  }
 
-/* Ledger rows: hairline-separated index, warms on hover. */
-.ledger-row {
-  border-top: 1px solid var(--hairline);
-  padding-block: 1.25rem;
-  transition: background 0.35s var(--ease-reveal);
-}
+  /* Ledger rows: hairline-separated index, warms on hover. */
+  .ledger-row {
+    border-top: 1px solid var(--hairline);
+    padding-block: 1.25rem;
+    transition: background 0.35s var(--ease-reveal);
+  }
 
-.ledger-row:last-child {
-  border-bottom: 1px solid var(--hairline);
-}
+  .ledger-row:last-child {
+    border-bottom: 1px solid var(--hairline);
+  }
 
-.ledger-row:hover {
-  background: rgb(var(--gold-rgb) / 0.03);
-}
-
-/* Theme toggle: both icons render, CSS picks one. Stacked so the button
-   does not change size between themes. */
-.icon-light,
-.icon-dark {
-  grid-area: 1 / 1;
-}
-
-.icon-dark {
-  display: none;
-}
-
-[data-theme="light"] .icon-light {
-  display: none;
-}
-
-[data-theme="light"] .icon-dark {
-  display: block;
+  .ledger-row:hover {
+    background: rgb(var(--gold-rgb) / 0.05);
+  }
 }
 
 /* ==========================================================================
    Motion
    ========================================================================== */
-
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(28px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.animate-rise {
-  animation: rise 1s var(--ease-load) both;
-}
 
 @keyframes pulse-dot {
   0%,
@@ -392,20 +313,6 @@ body {
   animation: pulse-dot 2.6s var(--ease-reveal) infinite;
 }
 
-/* Scroll reveal. Class-driven so the no-JS fallback in layout can override. */
-.reveal {
-  opacity: 0;
-  transform: translateY(24px);
-  transition:
-    opacity 0.9s var(--ease-reveal),
-    transform 0.9s var(--ease-reveal);
-}
-
-.reveal-in {
-  opacity: 1;
-  transform: none;
-}
-
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -416,9 +323,240 @@ body {
     scroll-behavior: auto !important;
   }
 
-  .reveal {
-    opacity: 1;
+  .motion-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* CSS-only depth: perspective lives inside the transform itself, so no
+   parent wrapper is needed. Fixed hover angle, not mouse-tracked. */
+.tilt {
+  transform-style: preserve-3d;
+  box-shadow: 0 4px 12px -6px rgb(var(--shadow-rgb) / 0.5);
+  transition:
+    transform 0.4s var(--ease-reveal),
+    box-shadow 0.4s var(--ease-reveal);
+}
+
+.tilt:hover {
+  transform: perspective(900px) translateY(-4px) rotateX(2.5deg)
+    rotateY(-2.5deg);
+  box-shadow:
+    0 30px 50px -16px rgb(var(--shadow-rgb) / 0.85),
+    0 10px 24px -10px rgb(var(--shadow-rgb) / 0.6);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tilt:hover {
     transform: none;
+    box-shadow:
+      0 30px 50px -16px rgb(var(--shadow-rgb) / 0.85),
+      0 10px 24px -10px rgb(var(--shadow-rgb) / 0.6);
+  }
+}
+
+/* Proof tile: ProofCard sets [data-expanded] for hover, focus and tap alike,
+   and the description then fades in over the whole tile. Reduced motion keeps
+   the swap but skips the decorative scale. */
+.proof-card {
+  transition: transform 0.35s var(--ease-reveal);
+}
+
+.proof-card[data-expanded="true"] {
+  transform: scale(1.02);
+}
+
+.proof-description {
+  opacity: 0;
+  transition: opacity 0.3s var(--ease-reveal);
+}
+
+.proof-card[data-expanded="true"] .proof-description {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .proof-card[data-expanded="true"] {
+    transform: none;
+  }
+}
+
+/* ==========================================================================
+   Case-study cover photos — a fixed-alpha wash over a real photograph.
+   Simplified to one treatment now that there is only one (always-dark)
+   theme to support — no theme-adaptive color-mix needed.
+   ========================================================================== */
+
+/* Duotone wash for the case-study page's photo banner. */
+.cover-photo-overlay {
+  background-image:
+    radial-gradient(
+      ellipse at 14% 18%,
+      rgb(var(--gold-rgb) / 0.22),
+      transparent 55%
+    ),
+    linear-gradient(
+      135deg,
+      rgb(10 11 16 / 0.55) 0%,
+      rgb(10 11 16 / 0.3) 55%,
+      rgb(10 11 16 / 0.5) 100%
+    );
+}
+
+/* Wash for WorkCard's cover photo: sits closer to opaque so the photo reads
+   as texture behind the title/kicker/summary/stack text, not competing with it. */
+.cover-card-overlay {
+  background-image:
+    radial-gradient(
+      ellipse at 15% 10%,
+      rgb(var(--gold-rgb) / 0.16),
+      transparent 50%
+    ),
+    linear-gradient(rgb(10 11 16 / 0.9), rgb(10 11 16 / 0.9));
+}
+
+/* ==========================================================================
+   Studio stations — copy over the fixed 3D scene (components/studio)
+   ========================================================================== */
+
+/* Wide: copy sits straight on the scrim, so a soft shadow guards contrast
+   where the scene is bright. */
+.station-copy {
+  text-shadow: 0 0 18px rgb(10 11 16 / 0.9);
+}
+
+.station-copy :is(.btn-primary, .btn-ghost, .bg-gold) {
+  text-shadow: none;
+}
+
+/* Phone: the scene shows through the space above, then this panel takes over. */
+@media (width < 1024px) {
+  .station-copy {
+    --panel: rgb(10 11 16 / 0.94);
+    --ramp: 80px;
+    background: linear-gradient(
+      to bottom,
+      transparent,
+      var(--panel) var(--ramp),
+      var(--panel) calc(100% - 72px),
+      transparent
+    );
+    text-shadow: none;
+  }
+
+  .station-copy-flush {
+    background: linear-gradient(
+      to bottom,
+      transparent,
+      var(--panel) var(--ramp)
+    );
+  }
+
+  .station-copy-lead {
+    --ramp: 32px;
+  }
+}
+
+/* Projects, sideways (sections/WorkTrack.tsx). Phones get a native swipe with
+   the next card peeking in. */
+.work-swipe {
+  --gutter: 1.5rem;
+  margin-inline: calc(var(--gutter) * -1);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-padding-inline: var(--gutter);
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.work-swipe::-webkit-scrollbar {
+  display: none;
+}
+
+.work-track {
+  display: flex;
+  gap: 0.875rem;
+  width: max-content;
+  padding-inline: var(--gutter);
+}
+
+.work-panel {
+  width: min(84vw, 26rem);
+  flex-shrink: 0;
+  scroll-snap-align: start;
+}
+
+.work-fit {
+  height: 100%;
+}
+
+.work-progress {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+@media (width >= 40rem) and (width < 1024px) {
+  .work-swipe {
+    --gutter: 2.5rem;
+  }
+}
+
+/* Wide: the stage is pinned while its tall wrapper scrolls past, about 75vh a
+   project. `clip`, not `hidden`: a scroll container here would let the browser
+   scroll a focused link sideways and fight the transform. */
+@media (width >= 1024px) {
+  .work-run {
+    height: calc(100svh + (var(--panels) - 1) * 75vh);
+  }
+
+  .work-stage {
+    position: sticky;
+    top: 0;
+    display: flex;
+    height: 100svh;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: 5rem;
+    padding-bottom: 1.5rem;
+  }
+
+  .work-swipe {
+    display: flex;
+    min-height: 0;
+    flex: 1;
+    align-items: center;
+    overflow: clip;
+    scroll-snap-type: none;
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      black var(--gutter),
+      black calc(100% - var(--gutter)),
+      transparent
+    );
+  }
+
+  .work-track {
+    width: 100%;
+    flex: none;
+    gap: 0;
+    align-items: center;
+    padding-inline: 0;
+    will-change: transform;
+  }
+
+  .work-panel {
+    width: 100%;
+    padding-inline: var(--gutter);
+  }
+
+  .work-fit {
+    height: auto;
+    transform: scale(var(--fit, 1));
+    transform-origin: left center;
   }
 }
 
@@ -434,4 +572,14 @@ html.lenis body {
 
 .lenis.lenis-stopped {
   overflow: hidden;
+}
+
+/* Opening flight: if its script never runs, the cover lifts by itself. */
+[data-intro] {
+  animation: intro-give-up 0s 12s forwards;
+}
+@keyframes intro-give-up {
+  to {
+    visibility: hidden;
+  }
 }

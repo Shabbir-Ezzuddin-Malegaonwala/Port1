@@ -54,6 +54,13 @@ engineer explaining a diff: what it does, who it serves, and the difference it m
 
 ## 4. Visual direction
 
+> **Current direction (2026-12): "night studio".** The home page is one fixed Three.js scene, a
+> studio after dark, and each section is a station the camera travels to. Blue-black canvas,
+> ivory ink, lamplight gold, Manrope with Instrument Serif italic accents. `CLAUDE.md` holds the
+> rules, including how to add a project screen in `screens.ts` or a real screenshot. The split layout, copy on the
+> left and scene on the right, starts at 1024px. The rest of this section is the
+> original brief, kept for context.
+
 **The feeling, stated by the client:** futuristic, premium, cinematic — advanced AI
 technology.
 
@@ -93,21 +100,29 @@ shapes — is extracted from Stitch and becomes the authority for the build.
 /work/[slug]          deep case study ×12
 /about                story, photographs, beyond the code
 /contact              email-first, availability
-                      (reserved, not built: /resume, /blog)
+/resume               the CV, embedded from public/resume.pdf
+                      (reserved, not built: /blog)
 ```
+
+`/resume` is deliberately absent from the sitemap until the owner approves the personal
+details in the CV.
+
+Below the home page, each page's canonical URL and social card come from `pageMetadata()` in `src/lib/metadata.ts`.
 
 ### Home — section order
 
 | # | Section | Job |
 |---|---|---|
-| 01 | **Hero** | Name, positioning line, portrait, status pill, two CTAs |
-| 02 | **Proof strip** | Five hard numbers, monospace, no commentary |
+| 01 | **Hero** | Positioning line, status pill, two CTAs, beside the 3D figure at his desk |
+| 02 | **Proof strip** | Four hard numbers, each with an explanation on hover, tap or focus |
 | 03 | **Three pillars** | Agents · Automation · Full-stack AI |
-| 04 | **Selected work** | Six case-study cards, asymmetric grid |
+| 04 | **Selected work** | Featured case studies moving sideways, matched by the wall screen |
 | 05 | **Experience** | Rubikon Labs timeline, numbered achievements |
-| 06 | **Stack** | Grouped technologies — only ones with evidence |
-| 07 | **Recognition** | Certifications, hackathon, stage hosting |
-| 08 | **Contact** | Email CTA, socials, availability |
+| 06 | **Education** | Both degrees, with the university logos and subjects |
+| 07 | **Stack** | Grouped technologies — only ones with evidence |
+| 08 | **Certifications** | Three certificates, then achievements |
+| 09 | **Languages** | Five languages, each with a letter of its script |
+| 10 | **Contact** | Email CTA, socials, availability |
 | — | **Footer** | Nav, socials, copyright |
 
 ### Case study template
@@ -149,7 +164,7 @@ Tableau as skills (no evidence), or any feature-branch work described as "in pro
 
 | Asset | Source | Use |
 |---|---|---|
-| **Hero portrait** | `MyPhotos\Official_Photo\PassCrop.jpg` | Studio-grade, 2639×1760, clear glasses so eye contact lands, navy suit. Backdrop already knocked out to transparency; crop 4:5 head-and-shoulders. |
+| **Hero portrait** (retired, the 3D figure replaces it) | `MyPhotos\Official_Photo\PassCrop.jpg` | Studio-grade, 2639×1760, clear glasses so eye contact lands, navy suit. Backdrop already knocked out to transparency; crop 4:5 head-and-shoulders. |
 | **About portrait** | `MyPhotos\SEMHeroCrop.jpeg` | Warm, candid, outdoors. Personality, not authority. |
 | **Speaking photo** | `MyPhotos\Cropped Img.jpeg` | At a podium — evidences the stage-hosting line. Low-res, capped at 160px. |
 
@@ -164,23 +179,36 @@ links, exact prompts and target dimensions, for the client to run manually.
 |---|---|
 | **Next.js 16 App Router + TypeScript** | Vercel's native target: import the repo, zero config, `git push` deploys. Per-case-study routes give real SEO. |
 | **Tailwind CSS v4** | Token-first via `@theme`; the Stitch design system maps directly onto CSS variables. |
-| **CSS + IntersectionObserver motion** | No animation library. Reveals degrade to visible content if JS fails. |
+| **Framer Motion** | Full motion rebuild (2026-12), replacing the original CSS + IntersectionObserver approach: scroll reveals, staggered entrances, count-up metrics and route cross-fades. A client-only `MotionConfig(reducedMotion="user")` at the root plus explicit `useReducedMotion()` checks in individual components honour `prefers-reduced-motion`; a `<noscript>` CSS override (`.motion-reveal`) covers JS being off, since Framer Motion sets its hidden initial state via inline style even during SSR. |
+| **Three.js** | The home page studio scene. Plain `three`, loaded lazily after hydration so it stays out of the initial bundle. |
 | **Lenis** | Inertia scroll, ~3KB — the one thing that makes a site *feel* expensive. |
 | **next/font** | Self-hosted, no CDN request, no layout shift. |
 | **Typed content in `src/content/`** | Facts version-controlled and type-checked; zero runtime cost. |
 
-Deliberately absent: CMS, database, auth, analytics SDK, animation libraries.
+Deliberately absent: CMS, database, auth, analytics SDK.
 
 **Motion brief** (client's words, from the reference prompts): *not crazy animation
 everywhere — just subtle. Hover effects, smooth section reveals, cards lifting slightly,
 buttons feeling responsive.*
 
-**Budgets:** LCP < 1.5s on 4G · CLS < 0.02 · first-load JS < 110KB gzipped · Lighthouse ≥95
-on all four · WCAG 2.2 AA with visible focus rings, full keyboard operation, and
-`prefers-reduced-motion` honoured everywhere.
+**Budgets:** LCP < 1.5s on 4G · CLS < 0.02 · Lighthouse ≥95 on all four · WCAG 2.2 AA with
+visible focus rings, full keyboard operation, and `prefers-reduced-motion` honoured
+everywhere.
+
+First-load JS for `/`, measured as the gzipped sum of every `static/chunks/*.js` the
+server-rendered HTML actually requests (Next 16's Turbopack build no longer prints a
+per-route table): **~192KB before Framer Motion, ~274KB after** (+~81KB, +~42%). The
+original **< 110KB** target in v2.0 of this plan was already missed before this change —
+React 19 + the Next 16/Turbopack runtime alone land around 192KB on this site — so Framer
+Motion made an existing overage worse rather than causing a regression from a passing
+baseline. No further budget is set here; if bundle size becomes a priority, the next lever
+is route-level code-splitting (`next/dynamic`) for the heavier motion-driven sections rather
+than removing the library.
 
 **Deployment:** Vercel, zero config, no environment variables. Repo:
-`github.com/Shabbir-Ezzuddin-Malegaonwala/Port1`.
+`github.com/Shabbir-Ezzuddin-Malegaonwala/Port1`. A plain static export is not configured: it
+would need `output: "export"`, unoptimised images and a replacement for `redirects()` in
+`next.config.ts`.
 
 ---
 

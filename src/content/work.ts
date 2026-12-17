@@ -375,7 +375,10 @@ export const caseStudies: CaseStudy[] = [
       caption:
         "Live traffic in. The real cost drivers out. A smaller bill on the other side.",
       layers: [
-        { label: "Traffic", nodes: ["Live AI conversations", "Every call path"] },
+        {
+          label: "Traffic",
+          nodes: ["Live AI conversations", "Every call path"],
+        },
         {
           label: "Attribution",
           nodes: ["Prompt-level cost map", "Waste identified"],
@@ -542,7 +545,8 @@ export const caseStudies: CaseStudy[] = [
       "Deep coverage of the areas that usually break AI platforms: gateway security, tamper-evident audit trails, partitioned audit data, rate limiting and failure isolation.",
     ],
     architecture: {
-      caption: "Hard-won judgment, distilled into capabilities a team can deploy.",
+      caption:
+        "Hard-won judgment, distilled into capabilities a team can deploy.",
       layers: [
         { label: "Experience", nodes: ["Real platform builds"] },
         {
@@ -713,10 +717,17 @@ export const caseStudies: CaseStudy[] = [
     architecture: {
       caption: "Stock signals in. Clear procurement decisions out.",
       layers: [
-        { label: "Signals", nodes: ["Stock levels", "Supplier data", "Demand"] },
+        {
+          label: "Signals",
+          nodes: ["Stock levels", "Supplier data", "Demand"],
+        },
         {
           label: "Intelligence",
-          nodes: ["Reorder recommendations", "Priority and quantity", "Reasoning"],
+          nodes: [
+            "Reorder recommendations",
+            "Priority and quantity",
+            "Reasoning",
+          ],
         },
         { label: "People", nodes: ["Owner", "Admin", "Manager", "Member"] },
         { label: "Isolation", nodes: ["Every business separate"] },
@@ -803,7 +814,12 @@ export const caseStudies: CaseStudy[] = [
         { label: "Gateway", nodes: ["One entry point", "Shared context"] },
         {
           label: "Services",
-          nodes: ["Conversation", "Identity", "Payments", "Agent orchestration"],
+          nodes: [
+            "Conversation",
+            "Identity",
+            "Payments",
+            "Agent orchestration",
+          ],
         },
         {
           label: "Outcome",
@@ -861,11 +877,7 @@ export const caseStudies: CaseStudy[] = [
     status: "Ready for teams",
     featured: false,
     span: "narrow",
-    stack: [
-      "Hiring intelligence",
-      "Evidence verification",
-      "Explainable AI",
-    ],
+    stack: ["Hiring intelligence", "Evidence verification", "Explainable AI"],
     context:
       "Recruiters spend seconds on a resume, and the cost of a wrong hire lasts months. The information to make a better call is often public, but checking it by hand does not scale.",
     problem:
@@ -1075,8 +1087,7 @@ export const sideProjects: SideProject[] = [
   },
   {
     name: "Text Sentiment Analysis",
-    blurb:
-      "Turns public opinion into a measurable sentiment signal, at scale.",
+    blurb: "Turns public opinion into a measurable sentiment signal, at scale.",
     stack: "Python · NLTK",
     href: "https://github.com/Shabbir-Ezzuddin-Malegaonwala/Text-Sentiment-Analysis",
   },
