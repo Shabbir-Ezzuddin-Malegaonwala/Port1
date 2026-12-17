@@ -4,6 +4,7 @@ import { MotionConfig } from "framer-motion";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { PageTransition } from "@/components/layout/PageTransition";
+import { Intro } from "@/components/sections/Intro";
 import { StudioCanvas } from "@/components/studio/StudioCanvas";
 import { Aurora } from "@/components/ui/Aurora";
 import { Preloader } from "@/components/ui/Preloader";
@@ -115,6 +116,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             individual components. */}
         <MotionConfig reducedMotion="user">
           <Preloader />
+          <Intro />
           <SmoothScroll />
           <Aurora />
           <StudioCanvas />

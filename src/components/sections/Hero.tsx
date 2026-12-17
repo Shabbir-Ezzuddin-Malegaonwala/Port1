@@ -11,6 +11,7 @@ import {
 import { Station } from "@/components/studio/Station";
 import { StatusChip } from "@/components/ui/StatusChip";
 import { profile } from "@/content/profile";
+import { isCovered, useOpeningPhase } from "@/lib/opening";
 
 /** Mirrors globals.css's --ease-reveal cubic-bezier(0.22, 1, 0.36, 1). */
 const EASE_REVEAL = [0.22, 1, 0.36, 1] as const;
@@ -19,6 +20,9 @@ const MotionLink = motion.create(Link);
 const TAP_SCALE = { whileHover: { scale: 1.02 }, whileTap: { scale: 0.98 } };
 
 export function Hero() {
+  // Held back until the opening lands, so the copy arrives with the desk.
+  const covered = isCovered(useOpeningPhase());
+
   /**
    * `hidden`/`visible` always render the same opacity/y values regardless of
    * `useReducedMotion()` — that hook resolves differently between the server
@@ -45,7 +49,11 @@ export function Hero() {
 
   return (
     <Station name="desk" lead>
-      <motion.div initial="hidden" animate="visible" variants={container}>
+      <motion.div
+        initial="hidden"
+        animate={covered ? "hidden" : "visible"}
+        variants={container}
+      >
         {/* Telemetry register above the hero. */}
         <motion.div
           variants={item}

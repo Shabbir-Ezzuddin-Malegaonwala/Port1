@@ -573,3 +573,13 @@ html.lenis body {
 .lenis.lenis-stopped {
   overflow: hidden;
 }
+
+/* Opening flight: if its script never runs, the cover lifts by itself. */
+[data-intro] {
+  animation: intro-give-up 0s 12s forwards;
+}
+@keyframes intro-give-up {
+  to {
+    visibility: hidden;
+  }
+}

@@ -1,6 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import {
+  framesReady,
+  openingPlays,
+  openingReadiness,
+  setOpeningPhase,
+} from "@/lib/opening";
 import { cn } from "@/lib/utils";
 
 const BOOT_LINES = [
@@ -12,10 +18,13 @@ const BOOT_LINES = [
 
 const RUN_MS = 1200;
 const FADE_MS = 450;
+/** A connection too slow for the opening flight goes straight to the page. */
+const GIVE_UP_MS = 7000;
 
 /**
- * Short boot sequence. Once per session, capped at ~1.6s including the fade,
- * and skipped entirely for reduced-motion visitors and repeat arrivals.
+ * Short boot sequence. Ahead of the opening flight it counts the real download,
+ * then starts it. Elsewhere it runs once per session, capped at ~1.6s including
+ * the fade, and is skipped for reduced-motion visitors and repeat arrivals.
  */
 export function Preloader() {
   const [state, setState] = useState<"idle" | "running" | "leaving">("idle");
@@ -31,35 +40,42 @@ export function Preloader() {
     } catch {
       seen = false;
     }
-    if (reduced || seen) return;
+    const opening = openingPlays();
+    if (!opening) {
+      setOpeningPhase("done");
+      if (reduced || seen) return;
+    }
 
     setState("running");
     document.body.style.overflow = "hidden";
 
+    let done: ReturnType<typeof setTimeout> | undefined;
+    const leave = () => {
+      setState("leaving");
+      if (opening) setOpeningPhase(framesReady() ? "flying" : "done");
+      done = setTimeout(() => {
+        setState("idle");
+        document.body.style.overflow = "";
+        try {
+          sessionStorage.setItem("booted", "1");
+        } catch {
+          // Storage blocked: the boot screen simply shows again next load.
+        }
+      }, FADE_MS);
+    };
+
     const started = performance.now();
     let frame = requestAnimationFrame(function step() {
-      const pct = Math.min(
-        100,
-        Math.round(((performance.now() - started) / RUN_MS) * 100),
-      );
-      setProgress(pct);
-      if (pct < 100) frame = requestAnimationFrame(step);
+      const elapsed = performance.now() - started;
+      const loaded = opening ? openingReadiness() : 1;
+      const share = Math.min(1, elapsed / RUN_MS, loaded);
+      setProgress(Math.floor(share * 100));
+      if (share < 1 && elapsed < GIVE_UP_MS) frame = requestAnimationFrame(step);
+      else leave();
     });
-
-    const fade = setTimeout(() => setState("leaving"), RUN_MS);
-    const done = setTimeout(() => {
-      setState("idle");
-      document.body.style.overflow = "";
-      try {
-        sessionStorage.setItem("booted", "1");
-      } catch {
-        // Storage blocked: the boot screen simply shows again next load.
-      }
-    }, RUN_MS + FADE_MS);
 
     return () => {
       cancelAnimationFrame(frame);
-      clearTimeout(fade);
       clearTimeout(done);
       document.body.style.overflow = "";
     };

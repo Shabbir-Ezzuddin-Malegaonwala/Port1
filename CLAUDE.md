@@ -63,9 +63,10 @@ scrolling moves the camera between them.
 - `studio/character.ts` is him, `studio/agents.ts` the six robot workers (three on the track at a
   time, one baked vertex-coloured mesh per solid part), `studio/sky.ts` the window's 60 second
   day. Daylight there is capped, and dimmed on the left, so the copy keeps AA contrast.
-- `sections/Intro.tsx` is the opening flight: WebP frames in `public/intro/{wide,tall}` drawn by scroll.
-  It overlaps the hero by one screen and fades into the live desk shot, so `viewFor("desk")` and the
-  last wide frame must keep matching. The scene sleeps while the flight covers it.
+- `sections/Intro.tsx` is the opening flight: WebP frames in `public/intro/{wide,tall}` that play by
+  themselves after `ui/Preloader.tsx` has counted them in, then fade into the live desk shot, so
+  `viewFor("desk")` and the last wide frame must keep matching. `lib/opening.ts` holds the phase
+  (loading, flying, landing, done): the hero copy and the scene both wait for "landing".
 - `studio/Station.tsx` wraps each section: copy in the left column from 1024px, and below a
   54svh window onto the scene on phones.
 - `studio/scrollMap.ts` is the pure scroll → `{ station, capability, project }` mapping, fed by

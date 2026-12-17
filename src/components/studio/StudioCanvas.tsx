@@ -2,6 +2,12 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
+import {
+  isCovered,
+  onOpeningPhase,
+  openingPhase,
+  reportReady,
+} from "@/lib/opening";
 import type { StudioState } from "./createStudio";
 import { readProjectRun } from "./projectRun";
 import { stageFromLayout, type Span } from "./scrollMap";
@@ -32,13 +38,6 @@ function readStage(reduced: boolean): StudioState {
   return stage;
 }
 
-/** Whether the opening flight still hides the scene (see sections/Intro.tsx). */
-function coveredByIntro(): boolean {
-  const intro = document.querySelector("[data-intro]");
-  if (!intro) return false;
-  return intro.getBoundingClientRect().bottom > window.innerHeight * 1.8;
-}
-
 /**
  * The home page's 3D studio. Rendered by the root layout rather than the page:
  * PageTransition transforms everything inside it, and a transformed ancestor
@@ -64,6 +63,10 @@ function Stage() {
         import("./stageContent"),
         document.fonts.ready,
       ]);
+      // Building the room blocks the page for a moment: let the loader show first.
+      await new Promise((resolve) =>
+        requestAnimationFrame(() => setTimeout(resolve, 50)),
+      );
       if (cancelled) return;
 
       const reduced = window.matchMedia(
@@ -83,7 +86,10 @@ function Stage() {
         ...stageContent,
       });
 
-      studio.sleep(coveredByIntro());
+      // Asleep behind the opening flight (see sections/Intro.tsx).
+      const rest = () => studio.sleep(isCovered(openingPhase()));
+      rest();
+      const unsubscribe = onOpeningPhase(rest);
 
       let frame = 0;
       const sync = () => {
@@ -94,7 +100,6 @@ function Stage() {
           next.capability !== state.capability ||
           next.project !== state.project;
         Object.assign(state, next);
-        studio.sleep(coveredByIntro());
         if (reduced && changed) studio.still();
       };
       const schedule = () => {
@@ -115,6 +120,7 @@ function Stage() {
         window.removeEventListener("scroll", schedule, { capture: true });
         window.removeEventListener("resize", schedule);
         layoutObserver.disconnect();
+        unsubscribe();
         studio.dispose();
         // Browsers cap live contexts; don't wait for garbage collection.
         canvas
@@ -131,9 +137,11 @@ function Stage() {
       });
     };
 
-    init().catch((error: unknown) => {
-      console.warn("Studio scene unavailable, showing the backdrop", error);
-    });
+    init()
+      .catch((error: unknown) => {
+        console.warn("Studio scene unavailable, showing the backdrop", error);
+      })
+      .finally(() => reportReady("scene", 1));
 
     return () => {
       cancelled = true;
