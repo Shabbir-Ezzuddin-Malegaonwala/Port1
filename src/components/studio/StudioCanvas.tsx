@@ -1,6 +1,5 @@
 "use client";
 
-import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 import {
   isCovered,
@@ -8,7 +7,7 @@ import {
   openingPhase,
   reportReady,
 } from "@/lib/opening";
-import type { StudioState } from "./createStudio";
+import type { STATIONS, StudioOptions, StudioState } from "./createStudio";
 import { readProjectRun } from "./projectRun";
 import { stageFromLayout, type Span } from "./scrollMap";
 
@@ -25,7 +24,30 @@ function spansOf(attribute: string): Span[] {
   );
 }
 
-function readStage(reduced: boolean): StudioState {
+type Scene = {
+  stations: typeof STATIONS;
+  projects: StudioOptions["projects"];
+};
+
+const pageHero = () => document.querySelector<HTMLElement>("[data-page-hero]");
+
+function readStage(reduced: boolean, scene: Scene): StudioState {
+  const hero = pageHero();
+  if (hero) {
+    const { pageHero: name, pageProject: slug } = hero.dataset;
+    return {
+      station: Math.max(
+        0,
+        scene.stations.findIndex((s) => s === name),
+      ),
+      capability: 0,
+      project: Math.max(
+        0,
+        scene.projects.findIndex((p) => p.slug === slug),
+      ),
+    };
+  }
+
   const stage = stageFromLayout({
     viewportWidth: window.innerWidth,
     viewportHeight: window.innerHeight,
@@ -38,16 +60,22 @@ function readStage(reduced: boolean): StudioState {
   return stage;
 }
 
+/** Behind the opening flight, or scrolled past on an inner page. */
+function outOfSight(): boolean {
+  const hero = pageHero();
+  return (
+    isCovered(openingPhase()) ||
+    (hero !== null && hero.getBoundingClientRect().bottom < 0)
+  );
+}
+
 /**
- * The home page's 3D studio. Rendered by the root layout rather than the page:
+ * The 3D studio behind every page: scroll moves it on the home page, inner pages
+ * hold one station (see PageHero), and changing page flies between them. Rendered by the root layout rather than the page:
  * PageTransition transforms everything inside it, and a transformed ancestor
  * turns `position: fixed` into `absolute`.
  */
 export function StudioCanvas() {
-  return usePathname() === "/" ? <Stage /> : null;
-}
-
-function Stage() {
   const mountRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -58,11 +86,12 @@ function Stage() {
     let teardown: (() => void) | undefined;
 
     const init = async () => {
-      const [{ createStudio }, { stageContent }] = await Promise.all([
-        import("./createStudio"),
-        import("./stageContent"),
-        document.fonts.ready,
-      ]);
+      const [{ createStudio, STATIONS: stations }, { stageContent }] =
+        await Promise.all([
+          import("./createStudio"),
+          import("./stageContent"),
+          document.fonts.ready,
+        ]);
       // Building the room blocks the page for a moment: let the loader show first.
       await new Promise((resolve) =>
         requestAnimationFrame(() => setTimeout(resolve, 50)),
@@ -72,7 +101,8 @@ function Stage() {
       const reduced = window.matchMedia(
         "(prefers-reduced-motion: reduce)",
       ).matches;
-      const state = readStage(reduced);
+      const scene: Scene = { stations, projects: stageContent.projects };
+      const state = readStage(reduced, scene);
 
       // A disposed WebGL context cannot be reused, so every mount gets its own
       // canvas element.
@@ -86,20 +116,20 @@ function Stage() {
         ...stageContent,
       });
 
-      // Asleep behind the opening flight (see sections/Intro.tsx).
-      const rest = () => studio.sleep(isCovered(openingPhase()));
+      const rest = () => studio.sleep(outOfSight());
       rest();
       const unsubscribe = onOpeningPhase(rest);
 
       let frame = 0;
       const sync = () => {
         frame = 0;
-        const next = readStage(reduced);
+        const next = readStage(reduced, scene);
         const changed =
           next.station !== state.station ||
           next.capability !== state.capability ||
           next.project !== state.project;
         Object.assign(state, next);
+        rest();
         if (reduced && changed) studio.still();
       };
       const schedule = () => {

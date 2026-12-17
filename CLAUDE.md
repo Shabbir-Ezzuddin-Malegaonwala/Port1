@@ -67,6 +67,8 @@ scrolling moves the camera between them.
   themselves after `ui/Preloader.tsx` has counted them in, then fade into the live desk shot, so
   `viewFor("desk")` and the last wide frame must keep matching. `lib/opening.ts` holds the phase
   (loading, flying, landing, done): the hero copy and the scene both wait for "landing".
+- `studio/PageHero.tsx` opens every inner page at one station of the same room (`data-page-hero`,
+  `data-page-project`). The scene stays mounted between pages, so a page change flies the camera.
 - `studio/Station.tsx` wraps each section: copy in the left column from 1024px, and below a
   54svh window onto the scene on phones.
 - `studio/scrollMap.ts` is the pure scroll → `{ station, capability, project }` mapping, fed by

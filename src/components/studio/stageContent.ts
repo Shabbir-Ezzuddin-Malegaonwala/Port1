@@ -1,6 +1,6 @@
 import { certifications, education, languages } from "@/content/career";
 import { capabilities, profile } from "@/content/profile";
-import { featuredWork } from "@/content/work";
+import { caseStudies, featuredWork } from "@/content/work";
 import { scriptSymbol } from "@/lib/scripts";
 import type { StudioOptions } from "./createStudio";
 
@@ -16,7 +16,8 @@ export const stageContent: Pick<
   "capabilities" | "projects" | "code" | "schools" | "certificates" | "scripts"
 > = {
   capabilities: capabilities.map((c) => c.title),
-  projects: featuredWork.map(
+  // The home page's run first, by position; case study pages look up their slug.
+  projects: [...new Set([...featuredWork, ...caseStudies])].map(
     ({ slug, title, architecture, results, screenshot }) => ({
       slug,
       title,

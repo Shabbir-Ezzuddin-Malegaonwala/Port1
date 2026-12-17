@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
+import { PageHero } from "@/components/studio/PageHero";
 import { profile } from "@/content/profile";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -11,7 +12,7 @@ export const metadata = pageMetadata({
 
 export default function ResumePage() {
   return (
-    <div className="shell pb-16 pt-32 md:pt-40">
+    <PageHero station="education" className="min-[1024px]:w-[min(820px,60vw)]">
       <header className="flex items-center justify-between gap-4">
         <Link
           href="/"
@@ -30,9 +31,9 @@ export default function ResumePage() {
         <iframe
           src="/resume.pdf#toolbar=0&navpanes=0"
           title={`${profile.fullName} — Resume`}
-          className="h-[80vh] w-full md:h-[85vh]"
+          className="aspect-[1/1.42] w-full min-[1024px]:aspect-auto min-[1024px]:h-[85vh]"
         />
       </div>
-    </div>
+    </PageHero>
   );
 }
