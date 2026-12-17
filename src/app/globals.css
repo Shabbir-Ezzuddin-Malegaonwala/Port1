@@ -404,18 +404,6 @@ body {
     );
 }
 
-/* Wash for WorkCard's cover photo: sits closer to opaque so the photo reads
-   as texture behind the title/kicker/summary/stack text, not competing with it. */
-.cover-card-overlay {
-  background-image:
-    radial-gradient(
-      ellipse at 15% 10%,
-      rgb(var(--gold-rgb) / 0.16),
-      transparent 50%
-    ),
-    linear-gradient(rgb(10 11 16 / 0.9), rgb(10 11 16 / 0.9));
-}
-
 /* ==========================================================================
    Studio stations — copy over the fixed 3D scene (components/studio)
    ========================================================================== */
