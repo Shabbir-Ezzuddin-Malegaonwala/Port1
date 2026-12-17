@@ -8,7 +8,7 @@ import type {
 export const experience: ExperienceEntry[] = [
   {
     company: "Rubikon Labs Pvt. Ltd.",
-    href: "https://rubikonlabs.com/",
+    href: "https://www.rubikonlabs.com/",
     role: "AI Engineer",
     period: "Jan 2025 – Dec 2026",
     location: "Dubai, UAE",
