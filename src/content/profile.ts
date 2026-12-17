@@ -6,24 +6,25 @@ export const profile = {
   legalName: "Shabbir Shk.Ezzuddin Malegaonwala",
   firstName: "Shabbir",
   accentName: "Malegaonwala",
-  initials: "S.M.",
+  initials: "SEM",
   role: "AI Engineer",
   roleLong: "AI Engineer · AI Products · Automation",
-  location: "Pune (India) | Dubai (UAE)",
+  location: "Dubai, UAE | Pune, India",
   timezone: "Asia/Kolkata",
   available: true,
-  availabilityLine: "Available for new projects and consulting work",
+  availabilityLine:
+    "Open to full-time AI Engineer roles, and new projects and consulting work",
 
   headline: "AI systems that run the work.",
   subhead:
-    "I design and build AI agents, automation platforms and full-stack products that turn repetitive work into outcomes, live in production and built to scale.",
+    "I'm an AI Engineer and Claude specialist. I design and build AI agents, automation platforms and full-stack products that turn repetitive work into outcomes, live in production and built to scale.",
 
   /** Used for meta description and the about intro. Humanised, first person, no em-dashes. */
   bio: [
     "I build AI products and automation that remove repetitive work and give people their time back. My path ran through a Bachelor's in Computer Applications, a Master's at MIT World Peace University, and into AI and automation as a discipline.",
     "I learned by owning the full data lifecycle: scraping, cleaning, feature engineering, modelling, and turning the results into decisions for people who do not read code. That set my standard. A model in a notebook is a starting point; a system in production is the deliverable.",
-    "Today I am an AI Engineer at Rubikon Labs, building on an enterprise agentic AI platform. My focus is making models answer correctly, cheaply and consistently at scale. Getting an agent to respond once is a demo; keeping it reliable, fast and cost-efficient under real demand is the engineering I own.",
-    "Outside the day job, I run SEM Corp, the same mission in product form: AI agents, automation and software that take repetitive work off people's desks. One touch or one voice, and the result simply appears.",
+    "I am an AI Engineer and have worked at Rubikon Labs, building on an enterprise agentic AI platform with Claude at the core. My focus is making models answer correctly, cheaply and consistently at scale. Getting an agent to respond once is a demo; keeping it reliable, fast and cost-efficient under real demand is the engineering I own.",
+    "Outside the day job, I build on the same mission in product form: AI agents, automation and software that take repetitive work off people's desks. One touch or one voice, and the result simply appears.",
   ],
 
   email: "shabbirmalegaon786@gmail.com",
@@ -48,21 +49,29 @@ export const proofMetrics: Metric[] = [
     value: "67%",
     label: "Lower AI operating cost",
     note: "proven on live production traffic",
+    description:
+      "An enterprise AI platform's model and token spend, traced to the exact prompt and call path creating it, then cut by removing the calls adding no value to the user and picking the right model for each job.",
   },
   {
     value: "Zero",
     label: "Users disrupted by a platform-wide AI upgrade",
     note: "four experiences, one seamless switch",
+    description:
+      "Four live AI products were each running their own real-time delivery system. All four were moved onto one shared, more reliable pipeline underneath them, and not a single user noticed the switch.",
   },
   {
     value: "6 → 1",
     label: "Marketplaces unified into one intelligence engine",
     note: "every recommendation explained",
+    description:
+      "Six real-estate marketplaces, each with their own inconsistent listings, merged into one clean market view, so every price recommendation traces straight back to the real listings behind it.",
   },
   {
     value: "100+",
     label: "Production-ready AI capabilities",
     note: "built, proven and reused",
+    description:
+      "A reusable library covering the hard parts of an AI platform — agent orchestration, cost control, security, data — each piece ready to drop into a new build without starting over.",
   },
 ];
 
@@ -97,7 +106,8 @@ export const capabilities: Capability[] = [
       "Market and competitor intelligence from scattered sources",
       "Valuation, pricing and forecasting models with explainable outputs",
       "Document, voice and image data turned into structured records",
-      "Reporting that shows the evidence behind every number",
+      "Power BI and Tableau dashboards that put the evidence behind every number in front of decision-makers",
+      "Deployed on AWS, GCP and Azure, containerised with Docker",
     ],
   },
 ];

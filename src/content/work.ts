@@ -92,6 +92,10 @@ export const caseStudies: CaseStudy[] = [
         note: "in a channel owners already use",
       },
     ],
+    screenshot: {
+      src: "/projects/furat.webp",
+      alt: "FURAT home page showing a shop owner speaking a bill into a phone",
+    },
     links: [{ label: "Visit furat.io", href: "https://furat.io/" }],
   },
 
@@ -375,7 +379,10 @@ export const caseStudies: CaseStudy[] = [
       caption:
         "Live traffic in. The real cost drivers out. A smaller bill on the other side.",
       layers: [
-        { label: "Traffic", nodes: ["Live AI conversations", "Every call path"] },
+        {
+          label: "Traffic",
+          nodes: ["Live AI conversations", "Every call path"],
+        },
         {
           label: "Attribution",
           nodes: ["Prompt-level cost map", "Waste identified"],
@@ -542,7 +549,8 @@ export const caseStudies: CaseStudy[] = [
       "Deep coverage of the areas that usually break AI platforms: gateway security, tamper-evident audit trails, partitioned audit data, rate limiting and failure isolation.",
     ],
     architecture: {
-      caption: "Hard-won judgment, distilled into capabilities a team can deploy.",
+      caption:
+        "Hard-won judgment, distilled into capabilities a team can deploy.",
       layers: [
         { label: "Experience", nodes: ["Real platform builds"] },
         {
@@ -673,6 +681,10 @@ export const caseStudies: CaseStudy[] = [
         note: "serving support teams",
       },
     ],
+    screenshot: {
+      src: "/projects/nexadesk.webp",
+      alt: "NexaDesk showing a suggested reply to a support ticket",
+    },
     links: [
       {
         label: "Explore the project",
@@ -713,10 +725,17 @@ export const caseStudies: CaseStudy[] = [
     architecture: {
       caption: "Stock signals in. Clear procurement decisions out.",
       layers: [
-        { label: "Signals", nodes: ["Stock levels", "Supplier data", "Demand"] },
+        {
+          label: "Signals",
+          nodes: ["Stock levels", "Supplier data", "Demand"],
+        },
         {
           label: "Intelligence",
-          nodes: ["Reorder recommendations", "Priority and quantity", "Reasoning"],
+          nodes: [
+            "Reorder recommendations",
+            "Priority and quantity",
+            "Reasoning",
+          ],
         },
         { label: "People", nodes: ["Owner", "Admin", "Manager", "Member"] },
         { label: "Isolation", nodes: ["Every business separate"] },
@@ -759,6 +778,10 @@ export const caseStudies: CaseStudy[] = [
         note: "inventory and suppliers stay private",
       },
     ],
+    screenshot: {
+      src: "/projects/stockpilot.webp",
+      alt: "StockPilot dashboard with stock alerts and recent activity",
+    },
     links: [
       {
         label: "Explore the project",
@@ -803,7 +826,12 @@ export const caseStudies: CaseStudy[] = [
         { label: "Gateway", nodes: ["One entry point", "Shared context"] },
         {
           label: "Services",
-          nodes: ["Conversation", "Identity", "Payments", "Agent orchestration"],
+          nodes: [
+            "Conversation",
+            "Identity",
+            "Payments",
+            "Agent orchestration",
+          ],
         },
         {
           label: "Outcome",
@@ -847,6 +875,10 @@ export const caseStudies: CaseStudy[] = [
         note: "add capabilities without rebuilding",
       },
     ],
+    screenshot: {
+      src: "/projects/buddyai-platform.webp",
+      alt: "BuddyAI chat beside the code it generated for a timer page",
+    },
   },
 
   {
@@ -861,11 +893,7 @@ export const caseStudies: CaseStudy[] = [
     status: "Ready for teams",
     featured: false,
     span: "narrow",
-    stack: [
-      "Hiring intelligence",
-      "Evidence verification",
-      "Explainable AI",
-    ],
+    stack: ["Hiring intelligence", "Evidence verification", "Explainable AI"],
     context:
       "Recruiters spend seconds on a resume, and the cost of a wrong hire lasts months. The information to make a better call is often public, but checking it by hand does not scale.",
     problem:
@@ -929,6 +957,10 @@ export const caseStudies: CaseStudy[] = [
         note: "candidate data never leaves your environment",
       },
     ],
+    screenshot: {
+      src: "/projects/resume-evidence-reconciliation.webp",
+      alt: "Hiring report scoring a sample candidate on readiness, risk and evidence",
+    },
   },
 
   {
@@ -1016,6 +1048,10 @@ export const caseStudies: CaseStudy[] = [
         note: "no manual notification setup",
       },
     ],
+    screenshot: {
+      src: "/projects/loopr-finance-dashboard.webp",
+      alt: "Loopr Finance dashboard with balance cards and an income and expenses chart",
+    },
     links: [
       {
         label: "Explore the project",
@@ -1075,8 +1111,7 @@ export const sideProjects: SideProject[] = [
   },
   {
     name: "Text Sentiment Analysis",
-    blurb:
-      "Turns public opinion into a measurable sentiment signal, at scale.",
+    blurb: "Turns public opinion into a measurable sentiment signal, at scale.",
     stack: "Python · NLTK",
     href: "https://github.com/Shabbir-Ezzuddin-Malegaonwala/Text-Sentiment-Analysis",
   },

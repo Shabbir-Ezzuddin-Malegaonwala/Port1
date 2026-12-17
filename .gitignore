@@ -39,3 +39,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# private documents
+/CV/
+/Certificates/
+/vercel-recovery-codes.txt
+/Screenshots/
+/temp-3dimage/

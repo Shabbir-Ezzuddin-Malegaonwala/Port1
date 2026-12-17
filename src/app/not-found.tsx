@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
+import { PageHero } from "@/components/studio/PageHero";
 
 export default function NotFound() {
   return (
-    <div className="mx-auto grid max-w-2xl place-items-center px-6 py-40 text-center sm:px-10">
+    <PageHero station="desk">
       <span className="hud text-gold">Error 404</span>
 
-      <p className="tabular mt-6 text-[clamp(4rem,14vw,9rem)] leading-none text-gold/20">
+      <p className="tabular mt-6 text-[clamp(4rem,14vw,9rem)] leading-none text-gold-dim">
         404
       </p>
 
@@ -22,11 +23,11 @@ export default function NotFound() {
 
       <Link
         href="/"
-        className="group mt-10 inline-flex items-center gap-2 bg-gold px-6 py-3 text-sm font-medium text-canvas transition-transform duration-200 hover:scale-[0.98]"
+        className="group mt-10 inline-flex items-center gap-2 rounded-full bg-gold px-6 py-3 text-sm font-medium text-canvas transition-transform duration-200 hover:scale-[0.98]"
       >
         <ArrowLeft className="size-4 transition-transform duration-300 group-hover:-translate-x-0.5" />
         Back home
       </Link>
-    </div>
+    </PageHero>
   );
 }

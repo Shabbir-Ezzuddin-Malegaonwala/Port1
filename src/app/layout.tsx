@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
-import { Manrope, Newsreader, Space_Mono } from "next/font/google";
+import { Instrument_Serif, Manrope } from "next/font/google";
+import { MotionConfig } from "framer-motion";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { PageTransition } from "@/components/layout/PageTransition";
+import { Intro } from "@/components/sections/Intro";
+import { StudioCanvas } from "@/components/studio/StudioCanvas";
 import { Aurora } from "@/components/ui/Aurora";
 import { Preloader } from "@/components/ui/Preloader";
 import { SmoothScroll } from "@/components/ui/SmoothScroll";
@@ -11,22 +15,15 @@ import "./globals.css";
 const manrope = Manrope({
   variable: "--font-manrope",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
   display: "swap",
 });
 
-const newsreader = Newsreader({
-  variable: "--font-newsreader",
+/** The .accent phrase only. */
+const instrumentSerif = Instrument_Serif({
+  variable: "--font-instrument-serif",
   subsets: ["latin"],
-  weight: ["300", "400"],
-  style: ["normal", "italic"],
-  display: "swap",
-});
-
-const spaceMono = Space_Mono({
-  variable: "--font-space-mono",
-  subsets: ["latin"],
-  weight: ["400", "700"],
+  weight: "400",
+  style: "italic",
   display: "swap",
 });
 
@@ -68,9 +65,6 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
-/** Applies the stored theme before first paint so there is no flash. */
-const THEME_SCRIPT = `(function(){try{var t=localStorage.getItem('theme');if(!t){t=window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','dark')}})()`;
-
 const PERSON_SCHEMA = {
   "@context": "https://schema.org",
   "@type": "Person",
@@ -102,37 +96,45 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${manrope.variable} ${newsreader.variable} ${spaceMono.variable} h-full antialiased`}
+      className={`${manrope.variable} ${instrumentSerif.variable} h-full antialiased`}
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(PERSON_SCHEMA) }}
         />
-        {/* Without JS nothing can reveal itself, so show everything. */}
+        {/* Framer Motion sets initial state (opacity:0) via inline style even
+            during SSR. Without JS that never animates in, so force it visible. */}
         <noscript>
-          <style>{`.reveal{opacity:1!important;transform:none!important;filter:none!important}`}</style>
+          <style>{`.motion-reveal{opacity:1!important;transform:none!important;filter:none!important}.work-swipe{overflow-x:auto!important}[data-intro]{display:none}`}</style>
         </noscript>
       </head>
       <body className="flex min-h-full flex-col">
-        <Preloader />
-        <SmoothScroll />
-        <Aurora />
-        <div className="grain" aria-hidden />
+        {/* Global safety net: disables transform-based Framer Motion
+            animations (hover/tap scale, parallax) for prefers-reduced-motion
+            users, on top of the explicit useReducedMotion() checks in
+            individual components. */}
+        <MotionConfig reducedMotion="user">
+          <Preloader />
+          <Intro />
+          <SmoothScroll />
+          <Aurora />
+          <StudioCanvas />
+          <div className="grain" aria-hidden />
 
-        <a
-          href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[90] focus: focus:bg-gold focus:px-4 focus:py-2 focus:text-sm focus:text-canvas"
-        >
-          Skip to content
-        </a>
+          <a
+            href="#main"
+            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[90] focus: focus:bg-gold focus:px-4 focus:py-2 focus:text-sm focus:text-canvas"
+          >
+            Skip to content
+          </a>
 
-        <Navbar />
-        <main id="main" className="flex-1">
-          {children}
-        </main>
-        <Footer />
+          <Navbar />
+          <main id="main" className="flex-1">
+            <PageTransition>{children}</PageTransition>
+          </main>
+          <Footer />
+        </MotionConfig>
       </body>
     </html>
   );
