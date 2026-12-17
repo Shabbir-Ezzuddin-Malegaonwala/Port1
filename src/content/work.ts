@@ -92,6 +92,10 @@ export const caseStudies: CaseStudy[] = [
         note: "in a channel owners already use",
       },
     ],
+    screenshot: {
+      src: "/projects/furat.webp",
+      alt: "FURAT home page showing a shop owner speaking a bill into a phone",
+    },
     links: [{ label: "Visit furat.io", href: "https://furat.io/" }],
   },
 
@@ -677,6 +681,10 @@ export const caseStudies: CaseStudy[] = [
         note: "serving support teams",
       },
     ],
+    screenshot: {
+      src: "/projects/nexadesk.webp",
+      alt: "NexaDesk showing a suggested reply to a support ticket",
+    },
     links: [
       {
         label: "Explore the project",
@@ -770,6 +778,10 @@ export const caseStudies: CaseStudy[] = [
         note: "inventory and suppliers stay private",
       },
     ],
+    screenshot: {
+      src: "/projects/stockpilot.webp",
+      alt: "StockPilot dashboard with stock alerts and recent activity",
+    },
     links: [
       {
         label: "Explore the project",
@@ -863,6 +875,10 @@ export const caseStudies: CaseStudy[] = [
         note: "add capabilities without rebuilding",
       },
     ],
+    screenshot: {
+      src: "/projects/buddyai-platform.webp",
+      alt: "BuddyAI chat beside the code it generated for a timer page",
+    },
   },
 
   {
@@ -941,6 +957,10 @@ export const caseStudies: CaseStudy[] = [
         note: "candidate data never leaves your environment",
       },
     ],
+    screenshot: {
+      src: "/projects/resume-evidence-reconciliation.webp",
+      alt: "Hiring report scoring a sample candidate on readiness, risk and evidence",
+    },
   },
 
   {
@@ -1028,6 +1048,10 @@ export const caseStudies: CaseStudy[] = [
         note: "no manual notification setup",
       },
     ],
+    screenshot: {
+      src: "/projects/loopr-finance-dashboard.webp",
+      alt: "Loopr Finance dashboard with balance cards and an income and expenses chart",
+    },
     links: [
       {
         label: "Explore the project",

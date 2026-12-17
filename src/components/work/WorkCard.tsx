@@ -20,34 +20,22 @@ export function WorkCard({ study }: { study: CaseStudy }) {
       whileTap={{ scale: 0.98 }}
       className="panel tilt group relative flex h-full flex-col bg-elevated/60 p-7 transition-all duration-500 hover:bg-elevated md:p-9"
     >
-      {study.screenshot ? (
-        <div className="relative mb-7 aspect-[16/10] overflow-hidden rounded-[calc(var(--radius-card)-8px)] border border-hairline">
-          <Image
-            src={study.screenshot.src}
-            alt={study.screenshot.alt}
-            fill
-            sizes="(min-width: 1024px) 50vw, 100vw"
-            className="object-cover object-top"
-          />
-        </div>
-      ) : (
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 -z-10 overflow-hidden rounded-[inherit]"
-        >
-          <Image
-            src={coverImagePath(study.slug)}
-            alt=""
-            fill
-            sizes="(min-width: 1024px) 50vw, 100vw"
-            className={cn(
-              coverImageClassName(study.slug),
-              "rounded-[inherit] grayscale contrast-[0.92] brightness-[1.12]",
-            )}
-          />
-          <div className="cover-card-overlay absolute inset-0 rounded-[inherit]" />
-        </div>
-      )}
+      <div className="relative mb-7 aspect-[16/10] overflow-hidden rounded-[calc(var(--radius-card)-8px)] border border-hairline">
+        <Image
+          src={study.screenshot?.src ?? coverImagePath(study.slug)}
+          alt={study.screenshot?.alt ?? ""}
+          fill
+          sizes="(min-width: 1024px) 50vw, 100vw"
+          className={
+            study.screenshot
+              ? "object-cover object-top"
+              : cn(
+                  coverImageClassName(study.slug),
+                  "grayscale contrast-[0.92] brightness-[0.6]",
+                )
+          }
+        />
+      </div>
 
       {/* Wraps rather than forcing the card wide: some statuses are long. */}
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
