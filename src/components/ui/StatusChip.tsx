@@ -4,11 +4,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { profile } from "@/content/profile";
 import { cn } from "@/lib/utils";
 
-/** Dubai first, matching profile.location's "Dubai, UAE | Pune, India" order. */
-const CLOCK_ZONES = [
-  { timeZone: "Asia/Dubai", label: "DXB" },
-  { timeZone: "Asia/Kolkata", label: "IST" },
-] as const;
+const CLOCK_ZONES = [{ timeZone: "Asia/Dubai", label: "DXB" }] as const;
 
 function formatZoneTime(date: Date, timeZone: string) {
   return new Intl.DateTimeFormat("en-GB", {
@@ -59,14 +55,16 @@ export function StatusChip() {
 
   return (
     <div className="hud inline-flex items-center gap-2.5 rounded-full border border-hairline bg-elevated/70 px-3.5 py-1.5 backdrop-blur-md">
-      <span className="pulse-dot size-1.5 shrink-0 rounded-full bg-live" aria-hidden />
+      <span
+        className="pulse-dot size-1.5 shrink-0 rounded-full bg-live"
+        aria-hidden
+      />
       <span className="overflow-hidden">
         <span className="-ml-6 flex flex-wrap gap-y-1">
           <Segment className="text-ink/70">Open for projects</Segment>
           <Segment>{profile.location}</Segment>
-          {/* Clock pair is decoration: dropped on narrow screens as one unit
-              (never just one city), and aria-hidden because a ticking time
-              read aloud is noise. */}
+          {/* The clock is decoration: dropped on narrow screens, and
+              aria-hidden because a ticking time read aloud is noise. */}
           <Segment className="hidden sm:inline">
             <span className="tabular tracking-normal" aria-hidden>
               {CLOCK_ZONES.map(

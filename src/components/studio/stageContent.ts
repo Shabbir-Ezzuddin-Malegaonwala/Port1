@@ -29,9 +29,10 @@ export const stageContent: Pick<
   code: [
     profile.fullName,
     profile.role,
-    "AI Products",
-    "Automation",
-    ...profile.location.split(" | "),
+    "Generative AI",
+    "Agentic AI",
+    "Enterprise Automation",
+    "Dubai, UAE",
   ],
   schools: logosOf(education),
   certificates: logosOf(certifications),
