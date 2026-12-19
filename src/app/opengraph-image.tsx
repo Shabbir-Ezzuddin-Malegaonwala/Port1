@@ -70,7 +70,7 @@ export default function OpengraphImage() {
             marginTop: 28,
           }}
         >
-          AI Engineer · AI Products · Automation
+          {profile.roleLong}
         </div>
       </div>
 

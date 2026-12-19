@@ -9,14 +9,13 @@ export const experience: ExperienceEntry[] = [
   {
     company: "Rubikon Labs Pvt. Ltd.",
     href: "https://www.rubikonlabs.com/",
-    role: "AI Engineer",
+    role: "Generative AI Engineer",
     period: "Jan 2025 – Dec 2026",
-    location: "Dubai, UAE",
+    location: "Dubai, United Arab Emirates",
     summary:
-      "Building the AI products and automation behind an enterprise agentic platform, from a sentence-to-workflow assistant to a cost programme that cut AI spend by 67%.",
+      "Built the AI products and automation behind an enterprise agentic platform, from a sentence-to-workflow assistant to a cost programme that cut AI spend by 67%.",
     highlights: [
       "Built an AI assistant that turns a plain-English requirement into a complete, runnable automation workflow, backed by a library of 10+ node types.",
-      "Delivered a Dubai operations platform that runs an international client's order-to-billing lifecycle across nine roles, plus six sales automations.",
       "Cut AI operating costs by 67% by tracing live production traffic and rebuilding how the platform used models.",
       "Upgraded the real-time delivery layer behind four AI experiences with zero disruption to users.",
       "Raised the platform's Skill Builder to the industry's published specification, strengthening security and portability.",
@@ -165,7 +164,7 @@ export const achievements = [
   {
     title: "Independent practice",
     detail:
-      "Building AI agents, automation and software products that remove repetitive work for real businesses.",
+      "Independent AI agents, automation and software products, including the Dubai Operations Platform, that remove repetitive work for real businesses.",
   },
   {
     title: "Stage host and anchor",
