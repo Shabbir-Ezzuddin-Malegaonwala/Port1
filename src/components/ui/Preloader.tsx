@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import {
-  framesReady,
   openingPhase,
   openingPlays,
   openingReadiness,
@@ -51,10 +50,11 @@ export function Preloader() {
     document.body.style.overflow = "hidden";
 
     let done: ReturnType<typeof setTimeout> | undefined;
-    const leave = () => {
+    // Only a fully loaded flight plays: a half-loaded one would stall the page.
+    const leave = (ready: boolean) => {
       setState("leaving");
       if (opening && openingPhase() === "loading")
-        setOpeningPhase(framesReady() ? "flying" : "done");
+        setOpeningPhase(ready ? "flying" : "done");
       done = setTimeout(() => {
         setState("idle");
         document.body.style.overflow = "";
@@ -75,7 +75,7 @@ export function Preloader() {
       const skipped = opening && openingPhase() === "done";
       if (share < 1 && elapsed < GIVE_UP_MS && !skipped)
         frame = requestAnimationFrame(step);
-      else leave();
+      else leave(share === 1);
     });
 
     return () => {
