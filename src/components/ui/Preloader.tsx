@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import {
   framesReady,
+  openingPhase,
   openingPlays,
   openingReadiness,
   setOpeningPhase,
@@ -19,7 +20,7 @@ const BOOT_LINES = [
 const RUN_MS = 1200;
 const FADE_MS = 450;
 /** A connection too slow for the opening flight goes straight to the page. */
-const GIVE_UP_MS = 7000;
+const GIVE_UP_MS = 5000;
 
 /**
  * Short boot sequence. Ahead of the opening flight it counts the real download,
@@ -52,7 +53,8 @@ export function Preloader() {
     let done: ReturnType<typeof setTimeout> | undefined;
     const leave = () => {
       setState("leaving");
-      if (opening) setOpeningPhase(framesReady() ? "flying" : "done");
+      if (opening && openingPhase() === "loading")
+        setOpeningPhase(framesReady() ? "flying" : "done");
       done = setTimeout(() => {
         setState("idle");
         document.body.style.overflow = "";
@@ -70,7 +72,9 @@ export function Preloader() {
       const loaded = opening ? openingReadiness() : 1;
       const share = Math.min(1, elapsed / RUN_MS, loaded);
       setProgress(Math.floor(share * 100));
-      if (share < 1 && elapsed < GIVE_UP_MS) frame = requestAnimationFrame(step);
+      const skipped = opening && openingPhase() === "done";
+      if (share < 1 && elapsed < GIVE_UP_MS && !skipped)
+        frame = requestAnimationFrame(step);
       else leave();
     });
 

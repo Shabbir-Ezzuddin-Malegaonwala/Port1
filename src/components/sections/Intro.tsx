@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useSyncExternalStore } from "react";
 import {
   isCovered,
   onOpeningPhase,
@@ -55,7 +55,7 @@ const frameUrl = (set: FrameSet, i: number) =>
 
 const easeInOut = (t: number) => 0.5 - Math.cos(Math.PI * t) / 2;
 
-/** Every 16th frame first, then the gaps: half the set already plays well. */
+/** Every 16th frame first, then the gaps, so any prefix covers the whole flight. */
 function loadOrder(count: number): number[] {
   const order = new Set([0, count - 1]);
   for (let step = 16; step >= 1; step /= 2)
@@ -63,18 +63,34 @@ function loadOrder(count: number): number[] {
   return [...order];
 }
 
+/** Every 8th frame is enough to start: the rest stream in while it plays. */
+const KEY_STEP = 8;
+const keyFrames = (count: number) => Math.ceil((count - 1) / KEY_STEP) + 1;
+
 /**
  * Flies from outside the tower to the desk by itself once the loader is done.
  * Rendered by the root layout: it has to cover the navbar too.
  */
 export function Intro() {
   const phase = useOpeningPhase();
-  return usePathname() === "/" && phase !== "done" ? <Flight /> : null;
+  return usePathname() === "/" && phase !== "done" ? (
+    <Flight covered={isCovered(phase)} />
+  ) : null;
 }
 
-function Flight() {
+const skip = () => setOpeningPhase("done");
+const never = () => () => {};
+
+function Flight({ covered }: { covered: boolean }) {
   const coverRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const skipRef = useRef<HTMLButtonElement>(null);
+  // The skip button shows once the script can answer it, never before.
+  const live = useSyncExternalStore(
+    never,
+    () => true,
+    () => false,
+  );
 
   useEffect(() => {
     const cover = coverRef.current;
@@ -97,19 +113,19 @@ function Flight() {
     let elapsed = 0;
     let rate = 1;
 
-    const nearestLoaded = (index: number) => {
-      for (let gap = 0; gap < set.count; gap++) {
-        if (images[index - gap]) return images[index - gap];
-        if (images[index + gap]) return images[index + gap];
-      }
-      return undefined;
+    const nearestLoaded = (from: number, step: number) => {
+      for (let i = from; i >= 0 && i < set.count; i += step)
+        if (images[i]) return i;
+      return -1;
     };
 
     const draw = () => {
       const flown = easeInOut(Math.min(1, elapsed / FLIGHT_MS));
       const position = flown * (set.count - 1);
-      const index = Math.floor(position);
-      const image = nearestLoaded(index);
+      // Frames still on their way are bridged by fading between loaded ones.
+      const before = nearestLoaded(Math.floor(position), -1);
+      const after = nearestLoaded(Math.ceil(position), 1);
+      const image = images[before] ?? images[after];
       if (!image) return;
       const { width, height } = canvas;
       const scale = Math.max(width / set.width, height / set.height);
@@ -122,9 +138,9 @@ function Flight() {
       context.globalAlpha = 1;
       context.drawImage(image, x, y, w, h);
       // Blending into the next frame keeps the slow start and end from stepping.
-      const next = images[index + 1];
-      if (!next) return;
-      context.globalAlpha = position - index;
+      const next = images[after];
+      if (before < 0 || after === before || !next) return;
+      context.globalAlpha = (position - before) / (after - before);
       context.drawImage(next, x, y, w, h);
     };
 
@@ -162,7 +178,7 @@ function Flight() {
       images = [];
       const mine = ++generation;
       const queue = loadOrder(set.count);
-      const enough = Math.ceil(set.count / 2);
+      const enough = keyFrames(set.count);
       let loaded = 0;
       const next = () => {
         const index = queue.shift();
@@ -197,13 +213,19 @@ function Flight() {
     /** The page must not scroll away underneath the cover. */
     const hold = (event: Event) => {
       if (!isCovered(openingPhase())) return;
+      const key = event instanceof KeyboardEvent ? event.key : "";
       if (event instanceof KeyboardEvent) {
         const shortcut = event.ctrlKey || event.metaKey || event.altKey;
-        if (shortcut || !HURRY_KEYS.has(event.key)) return;
+        if (shortcut || !HURRY_KEYS.has(key)) return;
+        // The skip button must still answer the keyboard.
+        const onSkip = event.target === skipRef.current;
+        if (onSkip && (key === "Enter" || key === " ")) return;
       }
       event.preventDefault();
       event.stopImmediatePropagation();
-      hurry();
+      if (key === "Escape") skip();
+      else if (key === "Tab") skipRef.current?.focus();
+      else hurry();
     };
 
     const observer = new ResizeObserver(resize);
@@ -232,13 +254,25 @@ function Flight() {
   }, []);
 
   return (
-    <div
-      ref={coverRef}
-      data-intro
-      aria-hidden
-      className="pointer-events-none fixed inset-0 z-60 overflow-hidden bg-canvas motion-reduce:hidden"
-    >
-      <canvas ref={canvasRef} className="block size-full" />
-    </div>
+    <>
+      <div
+        ref={coverRef}
+        data-intro
+        aria-hidden
+        className="pointer-events-none fixed inset-0 z-60 overflow-hidden bg-canvas motion-reduce:hidden"
+      >
+        <canvas ref={canvasRef} className="block size-full" />
+      </div>
+      {live && covered && (
+        <button
+          ref={skipRef}
+          type="button"
+          onClick={skip}
+          className="btn-ghost fixed bottom-6 right-6 z-90 motion-reduce:hidden"
+        >
+          Skip intro
+        </button>
+      )}
+    </>
   );
 }
