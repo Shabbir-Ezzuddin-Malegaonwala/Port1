@@ -8,23 +8,23 @@ export const profile = {
   accentName: "Malegaonwala",
   initials: "SEM",
   role: "AI Engineer",
-  roleLong: "AI Engineer · AI Products · Automation",
-  location: "Dubai, UAE | Pune, India",
-  timezone: "Asia/Kolkata",
+  roleLong: "AI Engineer · Generative AI · Agentic AI · Enterprise Automation",
+  location: "Dubai, United Arab Emirates",
+  timezone: "Asia/Dubai",
   available: true,
   availabilityLine:
     "Open to full-time AI Engineer roles, and new projects and consulting work",
 
   headline: "AI systems that run the work.",
   subhead:
-    "I'm an AI Engineer and Claude specialist. I design and build AI agents, automation platforms and full-stack products that turn repetitive work into outcomes, live in production and built to scale.",
+    "I'm a Dubai-based AI Engineer working across generative AI, agentic AI and forward deployed engineering. I design and build AI agents, enterprise automation and AI-native software that turn repetitive work into outcomes, live in production and built to scale.",
 
   /** Used for meta description and the about intro. Humanised, first person, no em-dashes. */
   bio: [
-    "I build AI products and automation that remove repetitive work and give people their time back. My path ran through a Bachelor's in Computer Applications, a Master's at MIT World Peace University, and into AI and automation as a discipline.",
+    "I build AI products and automation that remove repetitive work and give people their time back. My path ran through a Bachelor's in Computer Applications, a completed Master of Computer Applications (MCA) at MIT World Peace University, and into AI and automation as a discipline.",
     "I learned by owning the full data lifecycle: scraping, cleaning, feature engineering, modelling, and turning the results into decisions for people who do not read code. That set my standard. A model in a notebook is a starting point; a system in production is the deliverable.",
-    "I am an AI Engineer and have worked at Rubikon Labs, building on an enterprise agentic AI platform with Claude at the core. My focus is making models answer correctly, cheaply and consistently at scale. Getting an agent to respond once is a demo; keeping it reliable, fast and cost-efficient under real demand is the engineering I own.",
-    "Outside the day job, I build on the same mission in product form: AI agents, automation and software that take repetitive work off people's desks. One touch or one voice, and the result simply appears.",
+    "From January 2025 to December 2026 I worked as a Generative AI Engineer at Rubikon Labs, building on an enterprise agentic AI platform with Claude at the core. My focus is making models answer correctly, cheaply and consistently at scale. Getting an agent to respond once is a demo; keeping it reliable, fast and cost-efficient under real demand is the engineering I own.",
+    "I also build independent products on the same mission: AI agents, automation and software that take repetitive work off people's desks. One touch or one voice, and the result simply appears.",
   ],
 
   email: "shabbirmalegaon786@gmail.com",

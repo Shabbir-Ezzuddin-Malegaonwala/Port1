@@ -30,37 +30,39 @@ const instrumentSerif = Instrument_Serif({
 export const metadata: Metadata = {
   metadataBase: new URL(profile.siteUrl),
   title: {
-    default: `${profile.fullName} · AI Products & Automation`,
+    default: `${profile.fullName} · AI Engineer, Generative AI & Agentic AI`,
     template: `%s · ${profile.fullName}`,
   },
   description:
-    "AI products, automation and data intelligence that remove repetitive work and deliver measurable outcomes. Explore the work.",
+    "Dubai-based AI Engineer building generative AI, agentic AI and enterprise automation that remove repetitive work and deliver measurable outcomes. Explore the work.",
   keywords: [
     "AI Engineer",
-    "LLM Engineer",
-    "Machine Learning Engineer",
-    "Data Scientist",
+    "Generative AI Engineer",
+    "Forward Deployed Engineer",
     "Agentic AI",
+    "AI-Native Software Development",
+    "Enterprise Automation",
+    "LLM Engineer",
     "RAG",
-    "Pune",
+    "Dubai",
     "Shabbir Ezzuddin Malegaonwala",
   ],
   authors: [{ name: profile.fullName, url: profile.siteUrl }],
   creator: profile.fullName,
   openGraph: {
     type: "website",
-    locale: "en_IN",
+    locale: "en_AE",
     url: profile.siteUrl,
     siteName: profile.fullName,
-    title: `${profile.fullName} · AI Products & Automation`,
+    title: `${profile.fullName} · AI Engineer, Generative AI & Agentic AI`,
     description:
-      "AI products, automation and data intelligence, built to run in the real world.",
+      "Dubai-based AI Engineer: generative AI, agentic AI and enterprise automation, built to run in the real world.",
   },
   twitter: {
     card: "summary_large_image",
-    title: `${profile.fullName} · AI Products & Automation`,
+    title: `${profile.fullName} · AI Engineer, Generative AI & Agentic AI`,
     description:
-      "AI products, automation and data intelligence, built to run in the real world.",
+      "Dubai-based AI Engineer: generative AI, agentic AI and enterprise automation, built to run in the real world.",
   },
   robots: { index: true, follow: true },
 };
@@ -74,8 +76,8 @@ const PERSON_SCHEMA = {
   email: `mailto:${profile.email}`,
   address: {
     "@type": "PostalAddress",
-    addressLocality: "Pune",
-    addressCountry: "IN",
+    addressLocality: "Dubai",
+    addressCountry: "AE",
   },
   sameAs: [profile.github, profile.linkedin, profile.instagram],
   alumniOf: [
@@ -84,8 +86,10 @@ const PERSON_SCHEMA = {
   ],
   knowsAbout: [
     "Artificial Intelligence",
+    "Generative AI",
     "Large Language Models",
     "Agentic AI",
+    "Enterprise Automation",
     "Machine Learning",
     "Data Engineering",
   ],

@@ -36,7 +36,7 @@ export function pageMetadata({
     alternates: { canonical: path },
     openGraph: {
       type,
-      locale: "en_IN",
+      locale: "en_AE",
       siteName: profile.fullName,
       url: path,
       title: shareTitle,

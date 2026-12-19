@@ -12,7 +12,7 @@ import { pageMetadata } from "@/lib/metadata";
 export const metadata = pageMetadata({
   title: "About",
   description:
-    "My story: AI products, automation and data intelligence that remove repetitive work and deliver measurable outcomes.",
+    "My story: a Dubai-based AI Engineer building generative AI, agentic AI and enterprise automation that remove repetitive work and deliver measurable outcomes.",
   path: "/about",
 });
 

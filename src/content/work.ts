@@ -201,7 +201,7 @@ export const caseStudies: CaseStudy[] = [
     summary:
       "An enterprise operations platform that runs an international client's order-to-billing lifecycle end to end. Nine distinct roles, one shared source of truth, and every approval in the right hands.",
     year: "2026",
-    role: "Delivery lead, concept to launch",
+    role: "Independent project · delivery lead, concept to launch",
     status: "Delivered to client",
     featured: true,
     span: "wide",
