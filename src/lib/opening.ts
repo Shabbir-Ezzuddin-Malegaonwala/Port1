@@ -51,7 +51,6 @@ export function reportReady(part: keyof typeof ready, share: number) {
   ready[part] = Math.min(1, share);
 }
 
-export const framesReady = () => ready.frames === 1;
 export const openingReadiness = () => ready.frames * 0.75 + ready.scene * 0.25;
 
 export function useOpeningPhase(): OpeningPhase {
