@@ -2,19 +2,27 @@ import type { MetadataRoute } from "next";
 import { caseStudies } from "@/content/work";
 import { profile } from "@/content/profile";
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
+/** When each page's content last really changed. Update with the content. */
+const UPDATED: Record<string, string> = {
+  "": "2026-12-21",
+  "/work": "2026-12-21",
+  "/about": "2026-12-21",
+  "/contact": "2026-12-21",
+};
+/** Case studies without their own `updated` date last changed here. */
+const STUDIES_UPDATED = "2026-12-19";
 
-  const staticRoutes = ["", "/work", "/about", "/contact"].map((path) => ({
+export default function sitemap(): MetadataRoute.Sitemap {
+  const staticRoutes = Object.entries(UPDATED).map(([path, date]) => ({
     url: `${profile.siteUrl}${path}`,
-    lastModified: now,
+    lastModified: date,
     changeFrequency: "monthly" as const,
     priority: path === "" ? 1 : 0.8,
   }));
 
   const studyRoutes = caseStudies.map((c) => ({
     url: `${profile.siteUrl}/work/${c.slug}`,
-    lastModified: now,
+    lastModified: c.updated ?? STUDIES_UPDATED,
     changeFrequency: "monthly" as const,
     priority: 0.7,
   }));

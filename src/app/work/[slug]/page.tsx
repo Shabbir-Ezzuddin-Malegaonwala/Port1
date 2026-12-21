@@ -9,7 +9,9 @@ import { Reveal } from "@/components/ui/Reveal";
 import { caseStudies, getCaseStudy } from "@/content/work";
 import { profile } from "@/content/profile";
 import { coverImageClassName, coverImagePath } from "@/lib/cover";
-import { pageMetadata } from "@/lib/metadata";
+import { clipDescription, pageMetadata } from "@/lib/metadata";
+import { JsonLd } from "@/components/ui/JsonLd";
+import { PERSON_ID, WEBSITE_ID, breadcrumbSchema } from "@/lib/schema";
 import { cn } from "@/lib/utils";
 
 export function generateStaticParams() {
@@ -24,8 +26,8 @@ export async function generateMetadata({
   if (!study) return {};
 
   return pageMetadata({
-    title: study.title,
-    description: study.summary,
+    title: study.metaTitle ?? `${study.title}: ${study.kicker}`,
+    description: study.metaDescription ?? clipDescription(study.summary),
     path: `/work/${study.slug}`,
     type: "article",
   });
@@ -41,21 +43,33 @@ export default async function CaseStudyPage({
   const next =
     caseStudies[(caseStudies.indexOf(study) + 1) % caseStudies.length];
 
+  const url = `${profile.siteUrl}/work/${study.slug}`;
   const schema = {
     "@context": "https://schema.org",
     "@type": "CreativeWork",
+    "@id": `${url}#work`,
+    url,
     name: study.title,
-    description: study.summary,
-    author: { "@type": "Person", name: profile.fullName, url: profile.siteUrl },
+    headline: study.metaTitle ?? study.title,
+    description: study.metaDescription ?? clipDescription(study.summary),
+    image: `${profile.siteUrl}${study.screenshot?.src ?? "/opengraph-image"}`,
+    author: { "@id": PERSON_ID },
+    isPartOf: { "@id": WEBSITE_ID },
+    inLanguage: "en",
     dateCreated: study.year,
-    keywords: study.stack.join(","),
+    ...(study.updated && { dateModified: study.updated }),
+    keywords: study.stack.join(", "),
   };
 
   return (
     <article>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+      <JsonLd data={schema} />
+      <JsonLd
+        data={breadcrumbSchema([
+          ["Home", ""],
+          ["Work", "/work"],
+          [study.title, `/work/${study.slug}`],
+        ])}
       />
 
       <PageHero station="work" project={study.slug}>

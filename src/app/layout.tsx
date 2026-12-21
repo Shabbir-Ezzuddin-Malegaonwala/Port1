@@ -10,6 +10,8 @@ import { Aurora } from "@/components/ui/Aurora";
 import { Preloader } from "@/components/ui/Preloader";
 import { SmoothScroll } from "@/components/ui/SmoothScroll";
 import { profile } from "@/content/profile";
+import { siteSchema } from "@/lib/schema";
+import { JsonLd } from "@/components/ui/JsonLd";
 import "./globals.css";
 
 const manrope = Manrope({
@@ -27,14 +29,15 @@ const instrumentSerif = Instrument_Serif({
   display: "swap",
 });
 
+const HOME_TITLE = `${profile.fullName} | AI Engineer & Forward Deployed Engineer in Dubai`;
+
 export const metadata: Metadata = {
   metadataBase: new URL(profile.siteUrl),
   title: {
-    default: `${profile.fullName} · AI Engineer, Generative AI & Agentic AI`,
-    template: `%s · ${profile.fullName}`,
+    default: HOME_TITLE,
+    template: `%s | ${profile.fullName}`,
   },
-  description:
-    "Dubai-based AI Engineer building generative AI, agentic AI and enterprise automation that remove repetitive work and deliver measurable outcomes. Explore the work.",
+  description: profile.metaDescription,
   keywords: [
     "AI Engineer",
     "Generative AI Engineer",
@@ -54,45 +57,15 @@ export const metadata: Metadata = {
     locale: "en_AE",
     url: profile.siteUrl,
     siteName: profile.fullName,
-    title: `${profile.fullName} · AI Engineer, Generative AI & Agentic AI`,
-    description:
-      "Dubai-based AI Engineer: generative AI, agentic AI and enterprise automation, built to run in the real world.",
+    title: HOME_TITLE,
+    description: profile.metaDescription,
   },
   twitter: {
     card: "summary_large_image",
-    title: `${profile.fullName} · AI Engineer, Generative AI & Agentic AI`,
-    description:
-      "Dubai-based AI Engineer: generative AI, agentic AI and enterprise automation, built to run in the real world.",
+    title: HOME_TITLE,
+    description: profile.metaDescription,
   },
   robots: { index: true, follow: true },
-};
-
-const PERSON_SCHEMA = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  name: profile.fullName,
-  url: profile.siteUrl,
-  jobTitle: profile.role,
-  email: `mailto:${profile.email}`,
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Dubai",
-    addressCountry: "AE",
-  },
-  sameAs: [profile.github, profile.linkedin],
-  alumniOf: [
-    { "@type": "CollegeOrUniversity", name: "MIT World Peace University" },
-    { "@type": "CollegeOrUniversity", name: "Tilak Maharashtra Vidyapeeth" },
-  ],
-  knowsAbout: [
-    "Artificial Intelligence",
-    "Generative AI",
-    "Large Language Models",
-    "Agentic AI",
-    "Enterprise Automation",
-    "Machine Learning",
-    "Data Engineering",
-  ],
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -103,10 +76,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${manrope.variable} ${instrumentSerif.variable} h-full antialiased`}
     >
       <head>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(PERSON_SCHEMA) }}
-        />
+        <JsonLd data={siteSchema} />
         {/* Framer Motion sets initial state (opacity:0) via inline style even
             during SSR. Without JS that never animates in, so force it visible. */}
         <noscript>

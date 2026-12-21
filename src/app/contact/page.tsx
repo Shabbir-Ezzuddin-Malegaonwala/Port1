@@ -8,8 +8,8 @@ import { profile } from "@/content/profile";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
-  title: "Contact",
-  description: `Get in touch with ${profile.fullName}, AI Engineer, ${profile.location}.`,
+  title: "Contact: AI Engineer in Dubai",
+  description: `Contact ${profile.fullName}, AI Engineer and Forward Deployed Engineer in Dubai, about full-time roles, AI projects and consulting. CV available.`,
   path: "/contact",
 });
 
