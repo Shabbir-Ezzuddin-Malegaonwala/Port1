@@ -3,7 +3,6 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useSyncExternalStore } from "react";
 import {
-  isCovered,
   onOpeningPhase,
   openingPhase,
   openingPlays,
@@ -30,25 +29,13 @@ const FOCUS_MS = 1300;
 const FOCUS_BLUR = 24;
 /** Last frame into the live scene. */
 const LANDING_MS = 900;
-/** Scrolling, tapping or a key hurries the flight instead of fighting it. */
-const HURRY = 4;
 /** How far right of centre the live scene's desk sits (see createStudio's `shift`). */
 const DESK_SHIFT = 0.19;
 /** Downloads running at once, so the 3D scene's own files are not starved. */
 const PARALLEL = 6;
 
-const HURRY_KEYS = new Set([
-  " ",
-  "Enter",
-  "Escape",
-  "Tab",
-  "ArrowDown",
-  "ArrowUp",
-  "PageDown",
-  "PageUp",
-  "Home",
-  "End",
-]);
+/** Scrolled this far, the visitor is reading: the flight steps aside. */
+const SCROLL_SKIP = 40;
 
 const frameUrl = (set: FrameSet, i: number) =>
   `${set.path}/${String(i + 1).padStart(3, "0")}.webp`;
@@ -69,22 +56,22 @@ const keyFrames = (count: number) => Math.ceil((count - 1) / KEY_STEP) + 1;
 
 /**
  * Flies from outside the tower to the desk by itself once the loader is done.
- * Rendered by the root layout: it has to cover the navbar too.
+ * It plays behind the page, never over it: the hero copy and navbar stay
+ * readable and usable from the first paint.
  */
 export function Intro() {
   const phase = useOpeningPhase();
   return usePathname() === "/" && phase !== "done" ? (
-    <Flight covered={isCovered(phase)} />
+    <Flight flying={phase === "flying"} />
   ) : null;
 }
 
 const skip = () => setOpeningPhase("done");
 const never = () => () => {};
 
-function Flight({ covered }: { covered: boolean }) {
+function Flight({ flying }: { flying: boolean }) {
   const coverRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const skipRef = useRef<HTMLButtonElement>(null);
   // The skip button shows once the script can answer it, never before.
   const live = useSyncExternalStore(
     never,
@@ -102,7 +89,6 @@ function Flight({ covered }: { covered: boolean }) {
     }
     // The script is alive, so the stylesheet's way out is not needed.
     cover.style.animation = "none";
-    window.scrollTo(0, 0);
 
     const query = window.matchMedia(WIDE_QUERY);
     let set: FrameSet = SETS.wide;
@@ -111,7 +97,6 @@ function Flight({ covered }: { covered: boolean }) {
     let raf = 0;
     let last = 0;
     let elapsed = 0;
-    let rate = 1;
 
     const nearestLoaded = (from: number, step: number) => {
       for (let i = from; i >= 0 && i < set.count; i += step)
@@ -146,7 +131,7 @@ function Flight({ covered }: { covered: boolean }) {
 
     const tick = (now: number) => {
       // Capped, so a hitch or a hidden tab pauses the flight, never skips it.
-      elapsed += Math.min(50, now - last) * rate;
+      elapsed += Math.min(50, now - last);
       last = now;
       draw();
 
@@ -155,7 +140,6 @@ function Flight({ covered }: { covered: boolean }) {
       canvas.style.transform = haze ? `scale(${1 + haze * 0.08})` : "";
 
       if (elapsed >= FLIGHT_MS) {
-        rate = 1;
         setOpeningPhase("landing");
         const landed = (elapsed - FLIGHT_MS) / LANDING_MS;
         cover.style.opacity = String(1 - easeInOut(Math.min(1, landed)));
@@ -207,37 +191,20 @@ function Flight({ covered }: { covered: boolean }) {
       draw();
     };
 
-    const hurry = () => {
-      if (openingPhase() === "flying") rate = HURRY;
+    const onScroll = () => {
+      if (window.scrollY > SCROLL_SKIP) skip();
     };
-    /** The page must not scroll away underneath the cover. */
-    const hold = (event: Event) => {
-      if (!isCovered(openingPhase())) return;
-      const key = event instanceof KeyboardEvent ? event.key : "";
-      if (event instanceof KeyboardEvent) {
-        const shortcut = event.ctrlKey || event.metaKey || event.altKey;
-        if (shortcut || !HURRY_KEYS.has(key)) return;
-        // The skip button must still answer the keyboard.
-        const onSkip = event.target === skipRef.current;
-        if (onSkip && (key === "Enter" || key === " ")) return;
-      }
-      event.preventDefault();
-      event.stopImmediatePropagation();
-      if (key === "Escape") skip();
-      else if (key === "Tab") skipRef.current?.focus();
-      else hurry();
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") skip();
     };
 
     const observer = new ResizeObserver(resize);
     const listeners = new AbortController();
     const { signal } = listeners;
-    const held = { capture: true, passive: false, signal };
     observer.observe(canvas);
     query.addEventListener("change", load, { signal });
-    window.addEventListener("wheel", hold, held);
-    window.addEventListener("touchmove", hold, held);
-    window.addEventListener("keydown", hold, held);
-    window.addEventListener("pointerdown", hurry, { signal });
+    window.addEventListener("scroll", onScroll, { passive: true, signal });
+    window.addEventListener("keydown", onKey, { signal });
     const unsubscribe = onOpeningPhase(onPhase);
     load();
     onPhase();
@@ -259,16 +226,17 @@ function Flight({ covered }: { covered: boolean }) {
         ref={coverRef}
         data-intro
         aria-hidden
-        className="pointer-events-none fixed inset-0 z-60 overflow-hidden bg-canvas motion-reduce:hidden"
+        className="pointer-events-none fixed inset-0 -z-[5] overflow-hidden bg-canvas motion-reduce:hidden"
       >
         <canvas ref={canvasRef} className="block size-full" />
+        {/* Shade under the copy, as the live scene dims its own left side. */}
+        <div className="absolute inset-0 bg-linear-to-b from-transparent from-35% to-canvas to-62% min-[1024px]:bg-linear-to-r min-[1024px]:from-canvas/90 min-[1024px]:from-0% min-[1024px]:via-canvas/55 min-[1024px]:via-30% min-[1024px]:to-transparent min-[1024px]:to-55%" />
       </div>
-      {live && covered && (
+      {live && flying && (
         <button
-          ref={skipRef}
           type="button"
           onClick={skip}
-          className="btn-ghost fixed bottom-6 right-6 z-90 motion-reduce:hidden"
+          className="btn-ghost fixed right-4 top-20 z-90 motion-reduce:hidden min-[1024px]:top-auto min-[1024px]:bottom-6 min-[1024px]:right-6"
         >
           Skip intro
         </button>

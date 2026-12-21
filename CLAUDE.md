@@ -60,13 +60,17 @@ scrolling moves the camera between them.
   `data-station` order must match it. A new stop also needs a place in the room (the `*_X`
   constants), a case in `markFor` and one in `viewFor`. Look stations up with `stationIndex()`,
   never by number.
-- `studio/character.ts` is him, `studio/agents.ts` the six capability robots (three on the track at a
-  time, one baked vertex-coloured mesh per solid part), `studio/sky.ts` the window's 60 second
+- `studio/character.ts` is him, `studio/agents.ts` the six capability displays (glass panels with a
+  gold line drawing each, three on the track at a time), `studio/sky.ts` the window's 60 second
   day. Daylight there is capped, and dimmed on the left, so the copy keeps AA contrast.
-- `sections/Intro.tsx` is the opening flight: WebP frames in `public/intro/{wide,tall}` that play by
-  themselves after `ui/Preloader.tsx` has counted them in, then fade into the live desk shot, so
-  `viewFor("desk")` and the last wide frame must keep matching. `lib/opening.ts` holds the phase
-  (loading, flying, landing, done): the hero copy and the scene both wait for "landing".
+- `sections/Intro.tsx` is the opening flight: WebP frames in `public/intro/{wide,tall}` that play
+  **behind** the page (never over it) once `ui/Preloader.tsx` (a hairline, not a screen) has counted
+  them in, then fade into the live desk shot, so `viewFor("desk")` and the last wide frame must keep
+  matching. It plays only if fully loaded within 4.5 s of the request; scrolling or Escape ends it.
+  The hero copy is readable from the first paint (CSS `.hero-rise`, no script). `lib/opening.ts`
+  holds the phase (loading, flying, landing, done); the scene waits for "landing".
+- `createStudio` compiles shaders and uploads textures one per task before its first draw, so
+  building the room never freezes taps on phones. Keep new heavy work out of the first draw.
 - `studio/PageHero.tsx` opens every inner page at one station of the same room (`data-page-hero`,
   `data-page-project`). The scene stays mounted between pages, so a page change flies the camera.
 - `studio/Station.tsx` wraps each section: copy in the left column from 1024px, and below a

@@ -101,6 +101,7 @@ export default async function CaseStudyPage({
       <PageBody>
         {study.screenshot ? (
           <div className="panel relative p-3">
+            <WindowBar />
             <div className="relative aspect-[16/10] overflow-hidden rounded-[calc(var(--radius-card)-12px)]">
               <Image
                 src={study.screenshot.src}
@@ -131,74 +132,107 @@ export default async function CaseStudyPage({
           </div>
         )}
 
-        <Section index="01" label="The opportunity">
-          <p className="max-w-2xl text-pretty text-lg leading-relaxed text-ink/85">
-            {study.context}
-          </p>
-        </Section>
-
-        <Section index="02" label="The challenge">
-          <p className="max-w-2xl text-pretty text-lg leading-relaxed text-ink/85">
-            {study.problem}
-          </p>
-        </Section>
-
-        <Section index="03" label="The product">
-          <ul className="space-y-4">
-            {study.built.map((b, i) => (
-              <li key={b} className="flex gap-4">
-                <span className="hud mt-1 shrink-0 text-gold/70">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <span className="max-w-2xl text-pretty leading-relaxed text-ink/85">
-                  {b}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </Section>
-
-        <Section index="04" label="How it works">
-          <ArchitectureDiagram
-            caption={study.architecture.caption}
-            layers={study.architecture.layers}
-          />
-        </Section>
-
-        <Section index="05" label="What sets it apart">
-          <div className="max-w-4xl space-y-5">
-            {study.decisions.map((d) => (
-              <div key={d.title} className="panel bg-elevated/50 p-6 md:p-7">
-                <h3 className="text-lg font-semibold tracking-[-0.02em]">
-                  {d.title}
-                </h3>
-                <p className="mt-3 max-w-2xl text-pretty leading-relaxed text-muted">
-                  {d.body}
-                </p>
-              </div>
-            ))}
-          </div>
-        </Section>
-
-        <Section index="06" label="The impact">
-          <div className="grid gap-px overflow-hidden rounded-[var(--radius-card)] border border-hairline bg-hairline sm:grid-cols-2 lg:grid-cols-4">
-            {study.results.map((r) => (
-              <div key={r.label} className="bg-elevated/60 p-6">
-                <p className="tabular text-2xl leading-none text-gold">
-                  {r.value}
-                </p>
-                <p className="mt-3 text-sm leading-snug text-ink/85">
-                  {r.label}
-                </p>
-                {r.note && <p className="hud mt-2">{r.note}</p>}
-              </div>
-            ))}
-          </div>
-        </Section>
-
-        {study.links && study.links.length > 0 && (
-          <Section index="07" label="See it live">
-            <ul className="flex flex-wrap gap-3">
+        {numbered([
+          [
+            "Why it matters",
+            <p
+              key="context"
+              className="max-w-2xl text-pretty text-lg leading-relaxed text-ink/85"
+            >
+              {study.context}
+            </p>,
+          ],
+          [
+            "The business challenge",
+            <p
+              key="problem"
+              className="max-w-2xl text-pretty text-lg leading-relaxed text-ink/85"
+            >
+              {study.problem}
+            </p>,
+          ],
+          ["The solution", <Numbered key="built" items={study.built} />],
+          study.contribution && [
+            "My contribution",
+            <Numbered key="contribution" items={study.contribution} />,
+          ],
+          [
+            "How it works",
+            <ArchitectureDiagram
+              key="flow"
+              caption={study.architecture.caption}
+              layers={study.architecture.layers}
+            />,
+          ],
+          study.tech && [
+            "Technical architecture",
+            <ArchitectureDiagram
+              key="tech"
+              caption={study.tech.caption}
+              layers={study.tech.layers}
+            />,
+          ],
+          [
+            "Engineering decisions",
+            <div key="decisions" className="max-w-4xl space-y-5">
+              {study.decisions.map((d) => (
+                <div key={d.title} className="panel bg-elevated/50 p-6 md:p-7">
+                  <h3 className="text-lg font-semibold tracking-[-0.02em]">
+                    {d.title}
+                  </h3>
+                  <p className="mt-3 max-w-2xl text-pretty leading-relaxed text-muted">
+                    {d.body}
+                  </p>
+                </div>
+              ))}
+            </div>,
+          ],
+          study.gallery && [
+            "Inside the product",
+            <ul key="gallery" className="grid gap-5 md:grid-cols-2">
+              {study.gallery.map((g) => (
+                <li key={g.src}>
+                  <figure className="panel p-3">
+                    <WindowBar />
+                    <div className="relative aspect-[16/10] overflow-hidden rounded-[calc(var(--radius-card)-12px)]">
+                      <Image
+                        src={g.src}
+                        alt={g.alt}
+                        fill
+                        sizes="(min-width: 768px) 640px, 100vw"
+                        className="object-cover object-top"
+                      />
+                    </div>
+                    <figcaption className="px-2 pb-1 pt-4 text-sm text-muted">
+                      {g.caption}
+                    </figcaption>
+                  </figure>
+                </li>
+              ))}
+            </ul>,
+          ],
+          [
+            "Business value",
+            <div
+              key="results"
+              className="grid gap-px overflow-hidden rounded-[var(--radius-card)] border border-hairline bg-hairline sm:grid-cols-2 lg:grid-cols-4"
+            >
+              {study.results.map((r) => (
+                <div key={r.label} className="bg-elevated/60 p-6">
+                  <p className="tabular text-2xl leading-none text-gold">
+                    {r.value}
+                  </p>
+                  <p className="mt-3 text-sm leading-snug text-ink/85">
+                    {r.label}
+                  </p>
+                  {r.note && <p className="hud mt-2">{r.note}</p>}
+                </div>
+              ))}
+            </div>,
+          ],
+          study.links?.length && [
+            "See it live",
+            <ul key="links" className="flex flex-wrap gap-3">
               {study.links.map((l) => (
                 <li key={l.href}>
                   <a
@@ -212,9 +246,9 @@ export default async function CaseStudyPage({
                   </a>
                 </li>
               ))}
-            </ul>
-          </Section>
-        )}
+            </ul>,
+          ],
+        ])}
 
         <nav
           className="mt-20 border-t border-hairline pt-8"
@@ -231,6 +265,47 @@ export default async function CaseStudyPage({
         </nav>
       </PageBody>
     </article>
+  );
+}
+
+type Part = [label: string, body: React.ReactNode];
+
+/** Drops the sections a study does not have, then numbers the rest in order. */
+function numbered(parts: (Part | false | 0 | undefined)[]) {
+  return parts
+    .filter((p): p is Part => Boolean(p))
+    .map(([label, body], i) => (
+      <Section key={label} index={String(i + 1).padStart(2, "0")} label={label}>
+        {body}
+      </Section>
+    ));
+}
+
+function Numbered({ items }: { items: string[] }) {
+  return (
+    <ul className="space-y-4">
+      {items.map((b, i) => (
+        <li key={b} className="flex gap-4">
+          <span className="hud mt-1 shrink-0 text-gold/70">
+            {String(i + 1).padStart(2, "0")}
+          </span>
+          <span className="max-w-2xl text-pretty leading-relaxed text-ink/85">
+            {b}
+          </span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** A quiet window frame above a real capture. */
+function WindowBar() {
+  return (
+    <div aria-hidden className="flex gap-1.5 px-2 pb-3 pt-1">
+      {[0, 1, 2].map((i) => (
+        <span key={i} className="size-2 rounded-full bg-ink/15" />
+      ))}
+    </div>
   );
 }
 
