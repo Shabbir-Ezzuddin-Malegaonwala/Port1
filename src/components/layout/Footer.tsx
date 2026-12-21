@@ -5,6 +5,10 @@ import { Mail } from "lucide-react";
 import { motion } from "framer-motion";
 import { GithubIcon, LinkedinIcon } from "@/components/ui/BrandIcons";
 import { profile } from "@/content/profile";
+import { caseStudies } from "@/content/work";
+
+/** The lead case studies, linked from every page. */
+const STUDIES = caseStudies.slice(0, 5);
 
 const NAV = [
   { href: "/work", label: "Work" },
@@ -33,7 +37,7 @@ export function Footer() {
             </motion.a>
           </div>
 
-          <div className="flex gap-16">
+          <div className="flex flex-wrap gap-x-16 gap-y-10">
             <nav aria-label="Footer">
               <p className="hud">Navigate</p>
               <ul className="mt-2">
@@ -44,6 +48,22 @@ export function Footer() {
                       className="inline-flex min-h-11 min-w-11 items-center text-sm text-muted transition-colors hover:text-ink"
                     >
                       {l.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+
+            <nav aria-label="Case studies">
+              <p className="hud">Case studies</p>
+              <ul className="mt-2">
+                {STUDIES.map((c) => (
+                  <li key={c.slug}>
+                    <Link
+                      href={`/work/${c.slug}`}
+                      className="inline-flex min-h-11 items-center text-sm text-muted transition-colors hover:text-ink"
+                    >
+                      {c.title}
                     </Link>
                   </li>
                 ))}

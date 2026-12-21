@@ -12,6 +12,11 @@ export type ArchitectureLayer = {
 
 export type CaseStudy = {
   slug: string;
+  /** Search title and description, when the display copy is too long. */
+  metaTitle?: string;
+  metaDescription?: string;
+  /** Last real content change, YYYY-MM-DD, for the sitemap. */
+  updated?: string;
   index: string;
   title: string;
   kicker: string;

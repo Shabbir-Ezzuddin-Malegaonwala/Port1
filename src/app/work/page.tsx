@@ -6,9 +6,9 @@ import { caseStudies, sideProjects } from "@/content/work";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
-  title: "Work",
+  title: "AI Engineering and Automation Case Studies",
   description:
-    "A portfolio of AI products, automation platforms and data systems, with the opportunity, the product and the outcome behind each.",
+    "Case studies in agentic AI, LLM applications, enterprise automation and full-stack software, each with the business challenge, architecture and outcome.",
   path: "/work",
 });
 

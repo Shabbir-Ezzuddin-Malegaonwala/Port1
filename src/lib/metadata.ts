@@ -1,6 +1,20 @@
 import type { Metadata } from "next";
 import { profile } from "@/content/profile";
 
+/**
+ * Fits display copy into a search description: whole sentences up to `max`
+ * characters, or the text cut at a word when that leaves too little.
+ */
+export function clipDescription(text: string, max = 160) {
+  let out = "";
+  for (const sentence of text.match(/[^.!?]+[.!?]+/g) ?? [text]) {
+    if ((out + sentence).trim().length > max) break;
+    out += sentence;
+  }
+  if (out.trim().length >= max / 2) return out.trim();
+  return `${text.slice(0, max - 1).replace(/\s+\S*$/, "")}…`;
+}
+
 type Page = {
   title: string;
   description: string;
@@ -20,7 +34,7 @@ export function pageMetadata({
   path,
   type = "website",
 }: Page): Metadata {
-  const shareTitle = `${title} · ${profile.fullName}`;
+  const shareTitle = `${title} | ${profile.fullName}`;
   const images = [
     {
       url: "/opengraph-image",

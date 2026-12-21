@@ -10,12 +10,17 @@ import { Certifications } from "@/components/sections/Certifications";
 import { Languages } from "@/components/sections/Languages";
 import { ContactCTA } from "@/components/sections/ContactCTA";
 
+import { JsonLd } from "@/components/ui/JsonLd";
+import { profile } from "@/content/profile";
+import { profilePageSchema } from "@/lib/schema";
+
 /** Title, description and social cards are the site defaults in layout.tsx. */
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default function HomePage() {
   return (
     <>
+      <JsonLd data={profilePageSchema("", profile.fullName)} />
       <Hero />
       <ProofStrip />
       <Capabilities />
