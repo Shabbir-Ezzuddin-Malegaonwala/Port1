@@ -10,6 +10,9 @@ import { achievements, education, languages } from "@/content/career";
 import { pageMetadata } from "@/lib/metadata";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { profilePageSchema } from "@/lib/schema";
+import { resolveImage } from "@/lib/assets";
+
+const portrait = resolveImage("about-portrait");
 
 export const metadata = pageMetadata({
   title: "About: AI Engineer in Dubai",
@@ -75,10 +78,10 @@ export default function AboutPage() {
           >
             <div className="panel overflow-hidden">
               <Image
-                src="/portrait-about.webp"
-                alt={`${profile.firstName} outdoors`}
-                width={514}
-                height={643}
+                src={portrait.src}
+                alt={portrait.alt}
+                width={portrait.width}
+                height={portrait.height}
                 sizes="(max-width: 768px) 280px, 340px"
                 className="mx-auto h-auto w-full max-w-[280px] object-cover md:max-w-none"
               />
