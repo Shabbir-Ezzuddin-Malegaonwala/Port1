@@ -1,6 +1,5 @@
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
-import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { canvasTexture } from "./textures";
 
 /** Shared with the rest of the scene, so bloom on and off treats them alike. */
@@ -10,52 +9,237 @@ type Kit = {
   fontFamily: string;
 };
 
-type Part = [
-  geometry: THREE.BufferGeometry,
-  color: number,
-  position: [number, number, number],
-  rotation?: [number, number, number],
-];
-
+/** One capability display: a glass panel on a lit stand, gliding along the track. */
 export type Agent = {
   root: THREE.Group;
-  head: THREE.Group;
-  eyes: THREE.Mesh;
   label: THREE.Sprite;
-  /** Moves the prop: blinking lights, growing bars. */
-  animate?: (t: number) => void;
+  /** The slow scan across the screen and the panel's float. */
+  animate: (t: number) => void;
 };
 
-const SHELL = 0xc4beb2;
-const DARK = 0x14171f;
-const STEEL = 0x8f939f;
-const IVORY = 0xe9e3d6;
+const GOLD = 0xe7bd6f;
+const PANEL_W = 0.42;
+const PANEL_H = 0.56;
+const SCREEN_W = 0.38;
+const SCREEN_H = 0.52;
+const PANEL_Y = 0.52;
+const TEX_W = 380;
+const TEX_H = 520;
 
-const rounded = (w: number, h: number, d: number, r: number) => new RoundedBoxGeometry(w, h, d, 2, r);
-const cyl = (top: number, bottom: number, h: number, seg = 24, open = false) =>
-  new THREE.CylinderGeometry(top, bottom, h, seg, 1, open);
+type Ctx = CanvasRenderingContext2D;
 
-/** Bakes parts into one vertex-coloured geometry, so a whole body is one draw call. */
-function bake(parts: Part[]) {
-  const color = new THREE.Color();
-  const baked = parts.map(([source, hex, [x, y, z], [rx, ry, rz] = [0, 0, 0]]) => {
-    // Always a copy: parts such as the visor are baked into several workers.
-    const g = source.index ? source.toNonIndexed() : source.clone();
-    g.applyMatrix4(
-      new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(rx, ry, rz)).setPosition(x, y, z),
-    );
-    color.set(hex);
-    const count = g.attributes.position.count;
-    const colors = new Float32Array(count * 3);
-    for (let i = 0; i < count; i++) color.toArray(colors, i * 3);
-    g.setAttribute("color", new THREE.BufferAttribute(colors, 3));
-    return g;
-  });
-  return mergeGeometries(baked);
+/** Gold line drawings, one per capability, drawn in a 200 x 200 box. */
+const GLYPHS: { name: string; draw: (c: Ctx) => void }[] = [
+  {
+    name: "Generative AI & LLMs",
+    draw: (c) => {
+      // A reply being written, and the spark that writes it.
+      c.beginPath();
+      c.roundRect(10, 50, 140, 100, 16);
+      c.moveTo(40, 150);
+      c.lineTo(30, 178);
+      c.lineTo(66, 150);
+      [78, 100, 122].forEach((y, i) => {
+        c.moveTo(34, y);
+        c.lineTo(i === 2 ? 92 : 126, y);
+      });
+      c.stroke();
+      star(c, 168, 44, 26);
+      star(c, 186, 96, 12);
+    },
+  },
+  {
+    name: "Agentic AI",
+    draw: (c) => {
+      // One orchestrator handing work to three agents.
+      const hub: [number, number] = [100, 100];
+      const leaves: [number, number][] = [
+        [30, 40],
+        [170, 40],
+        [100, 182],
+      ];
+      c.beginPath();
+      leaves.forEach(([x, y]) => {
+        c.moveTo(...hub);
+        c.lineTo(x, y);
+      });
+      c.stroke();
+      node(c, ...hub, 26, true);
+      leaves.forEach(([x, y]) => node(c, x, y, 16));
+    },
+  },
+  {
+    name: "Workflow automation",
+    draw: (c) => {
+      // Three steps in order, and the loop that runs them again.
+      c.beginPath();
+      [16, 80, 144].forEach((x) => c.roundRect(x, 74, 40, 40, 9));
+      c.moveTo(56, 94);
+      c.lineTo(80, 94);
+      c.moveTo(120, 94);
+      c.lineTo(144, 94);
+      c.moveTo(164, 120);
+      c.bezierCurveTo(164, 176, 36, 176, 36, 120);
+      c.stroke();
+      arrow(c, 36, 120, -Math.PI / 2);
+      arrow(c, 144, 94, 0);
+      arrow(c, 80, 94, 0);
+    },
+  },
+  {
+    name: "AI-native software",
+    draw: (c) => {
+      // An application window with code inside.
+      c.beginPath();
+      c.roundRect(8, 26, 184, 148, 14);
+      c.moveTo(8, 56);
+      c.lineTo(192, 56);
+      c.moveTo(76, 88);
+      c.lineTo(52, 114);
+      c.lineTo(76, 140);
+      c.moveTo(124, 88);
+      c.lineTo(148, 114);
+      c.lineTo(124, 140);
+      c.moveTo(110, 84);
+      c.lineTo(90, 144);
+      c.stroke();
+      [26, 40, 54].forEach((x) => node(c, x, 41, 3.5, true));
+    },
+  },
+  {
+    name: "Data intelligence",
+    draw: (c) => {
+      // Bars of evidence and the trend read from them.
+      c.beginPath();
+      c.moveTo(14, 180);
+      c.lineTo(190, 180);
+      c.stroke();
+      [
+        [24, 70],
+        [64, 104],
+        [104, 88],
+        [144, 132],
+      ].forEach(([x, h]) => {
+        c.beginPath();
+        c.roundRect(x, 180 - h, 26, h, 5);
+        c.stroke();
+      });
+      c.beginPath();
+      c.moveTo(20, 92);
+      c.lineTo(76, 62);
+      c.lineTo(116, 74);
+      c.lineTo(178, 22);
+      c.stroke();
+      node(c, 178, 22, 7, true);
+    },
+  },
+  {
+    name: "Systems integration",
+    draw: (c) => {
+      // Separate systems, joined through one connector.
+      c.beginPath();
+      [
+        [10, 20],
+        [10, 136],
+        [146, 20],
+        [146, 136],
+      ].forEach(([x, y]) => c.roundRect(x, y, 44, 44, 10));
+      [
+        [54, 42],
+        [54, 158],
+        [146, 42],
+        [146, 158],
+      ].forEach(([x, y]) => {
+        c.moveTo(x, y);
+        c.lineTo(100, 100);
+      });
+      c.stroke();
+      node(c, 100, 100, 18, true);
+    },
+  },
+];
+
+function star(c: Ctx, x: number, y: number, r: number) {
+  c.beginPath();
+  c.moveTo(x, y - r);
+  c.quadraticCurveTo(x, y, x + r, y);
+  c.quadraticCurveTo(x, y, x, y + r);
+  c.quadraticCurveTo(x, y, x - r, y);
+  c.quadraticCurveTo(x, y, x, y - r);
+  c.fill();
 }
 
-/** The floating name plate: a dark pill, outlined in the worker's own colour. */
-function nameTag(name: string, tone: number, fontFamily: string) {
+function node(c: Ctx, x: number, y: number, r: number, filled = false) {
+  c.beginPath();
+  c.arc(x, y, r, 0, Math.PI * 2);
+  c.fillStyle = filled ? c.strokeStyle : "#0d0f16";
+  c.fill();
+  c.stroke();
+  c.fillStyle = c.strokeStyle;
+}
+
+function arrow(c: Ctx, x: number, y: number, angle: number) {
+  c.save();
+  c.translate(x, y);
+  c.rotate(angle);
+  c.beginPath();
+  c.moveTo(0, 0);
+  c.lineTo(-12, -8);
+  c.lineTo(-12, 8);
+  c.closePath();
+  c.fill();
+  c.restore();
+}
+
+/** The screen: dark glass, a register line, the drawing and a quiet grid. */
+function screenTexture(
+  index: number,
+  draw: (c: Ctx) => void,
+  fontFamily: string,
+) {
+  return canvasTexture(TEX_W, TEX_H, (c, w, h) => {
+    const bg = c.createLinearGradient(0, 0, 0, h);
+    bg.addColorStop(0, "#151821");
+    bg.addColorStop(1, "#0b0c12");
+    c.fillStyle = bg;
+    c.fillRect(0, 0, w, h);
+
+    c.strokeStyle = "rgba(246,242,234,.05)";
+    c.lineWidth = 1;
+    for (let x = 30; x < w; x += 40) {
+      c.beginPath();
+      c.moveTo(x, 0);
+      c.lineTo(x, h);
+      c.stroke();
+    }
+
+    c.font = `700 22px ${fontFamily}`;
+    c.textBaseline = "middle";
+    c.fillStyle = "#e7bd6f";
+    c.fillText(String(index + 1).padStart(2, "0"), 30, 44);
+    c.fillStyle = "rgba(246,242,234,.6)";
+    c.fillText("CAPABILITY", 72, 44);
+    c.fillStyle = "rgba(246,242,234,.16)";
+    c.fillRect(30, 70, w - 60, 2);
+
+    c.save();
+    c.translate((w - 260) / 2, 150);
+    c.scale(1.3, 1.3);
+    c.strokeStyle = "#e7bd6f";
+    c.fillStyle = "#e7bd6f";
+    c.lineWidth = 5;
+    c.lineCap = "round";
+    c.lineJoin = "round";
+    draw(c);
+    c.restore();
+
+    c.fillStyle = "rgba(231,189,111,.85)";
+    c.fillRect(30, h - 44, 56, 3);
+  });
+}
+
+/** The floating name plate: a dark pill with a gold hairline. */
+function nameTag(name: string, fontFamily: string) {
   const font = `700 46px ${fontFamily}`;
   const measure = document.createElement("canvas").getContext("2d")!;
   measure.font = font;
@@ -66,8 +250,8 @@ function nameTag(name: string, tone: number, fontFamily: string) {
     c.roundRect(3, 3, w - 6, h - 6, (h - 6) / 2);
     c.fillStyle = "rgba(10,11,16,.9)";
     c.fill();
-    c.lineWidth = 4;
-    c.strokeStyle = `#${tone.toString(16).padStart(6, "0")}`;
+    c.lineWidth = 3;
+    c.strokeStyle = "rgba(231,189,111,.85)";
     c.stroke();
     c.font = font;
     c.fillStyle = "#f6f2ea";
@@ -75,224 +259,111 @@ function nameTag(name: string, tone: number, fontFamily: string) {
     c.textBaseline = "middle";
     c.fillText(name, w / 2, h / 2 + 3);
   });
-  const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map, transparent: true, depthWrite: false, toneMapped: false }));
+  const sprite = new THREE.Sprite(
+    new THREE.SpriteMaterial({
+      map,
+      transparent: true,
+      depthWrite: false,
+      toneMapped: false,
+    }),
+  );
   sprite.userData.aspect = w / h;
   return sprite;
 }
 
-type Spec = {
-  name: string;
-  tone: number;
-  /** Solid head parts, then the ones that glow in the accent colour. */
-  head: Part[];
-  headGlow: Part[];
-  /** Solid prop parts, held in front of the body. */
-  prop: Part[];
-  propGlow?: Part[];
-  extra?: (prop: THREE.Group, kit: Kit, tone: number) => Agent["animate"];
-};
-
-const antenna = (x: number, h: number, top = 0.09): Part => [cyl(0.004, 0.004, h, 6), STEEL, [x, top + h / 2, 0]];
-const tip = (x: number, y: number, r = 0.014): Part => [new THREE.SphereGeometry(r, 10, 8), 0xffffff, [x, y, 0]];
-
-const specs = (): Spec[] => [
-  {
-    name: "AI-native software",
-    tone: 0x8fc0ff,
-    // A wide, flat head, like a display.
-    head: [[rounded(0.31, 0.19, 0.17, 0.035), SHELL, [0, 0, 0]], antenna(0, 0.07)],
-    headGlow: [tip(0, 0.172)],
-    prop: [
-      [rounded(0.29, 0.21, 0.018, 0.008), DARK, [0, 0, 0]],
-      [new THREE.BoxGeometry(0.27, 0.026, 0.004), 0x3a4152, [0, 0.085, 0.01]],
-      [new THREE.BoxGeometry(0.27, 0.152, 0.004), IVORY, [0, -0.011, 0.01]],
-      [new THREE.BoxGeometry(0.07, 0.03, 0.004), 0x2b3350, [-0.085, -0.062, 0.013]],
-      [new THREE.BoxGeometry(0.11, 0.012, 0.004), 0x555d73, [-0.065, 0.032, 0.013]],
-      [new THREE.BoxGeometry(0.08, 0.012, 0.004), 0x9aa0b0, [-0.08, 0.008, 0.013]],
-    ],
-    propGlow: [
-      [new THREE.BoxGeometry(0.1, 0.11, 0.004), 0xffffff, [0.07, -0.011, 0.013]],
-      ...[0, 1, 2].map((i): Part => [new THREE.CircleGeometry(0.006, 10), 0xffffff, [-0.12 + i * 0.018, 0.085, 0.0135]]),
-    ],
-  },
-  {
-    name: "Systems integration",
-    tone: 0x86e3b1,
-    // Square and low, with a pair of antennas.
-    head: [[rounded(0.25, 0.16, 0.22, 0.02), SHELL, [0, -0.01, 0]], antenna(-0.085, 0.11, 0.07), antenna(0.085, 0.11, 0.07)],
-    headGlow: [tip(-0.085, 0.185, 0.011), tip(0.085, 0.185, 0.011)],
-    prop: [
-      [rounded(0.25, 0.2, 0.15, 0.01), DARK, [0, 0, 0]],
-      ...[0, 1, 2].map((i): Part => [new THREE.BoxGeometry(0.225, 0.048, 0.006), 0x2c3140, [0, 0.06 - i * 0.06, 0.077]]),
-      ...[0, 1, 2].map((i): Part => [new THREE.BoxGeometry(0.09, 0.008, 0.004), 0x6a7084, [0.05, 0.06 - i * 0.06, 0.081]]),
-    ],
-    extra: (prop, kit, tone) => {
-      const leds = (odd: number) => {
-        const parts: Part[] = [];
-        for (let i = 0; i < 9; i++)
-          if (i % 2 === odd)
-            parts.push([new THREE.BoxGeometry(0.014, 0.014, 0.004), 0xffffff, [-0.095 + (i % 3) * 0.024, 0.06 - Math.floor(i / 3) * 0.06, 0.082]]);
-        const m = new THREE.Mesh(bake(parts), kit.glowMat(odd ? 0xffcf7d : tone, 1.8));
-        prop.add(m);
-        return m;
-      };
-      const [a, b] = [leds(0), leds(1)];
-      return (t) => {
-        a.visible = t % 0.9 < 0.6;
-        b.visible = t % 0.7 > 0.3;
-      };
-    },
-  },
-  {
-    name: "Generative AI & LLMs",
-    tone: 0xffcf7d,
-    // A drum of a head, capped like a storage cylinder.
-    head: [
-      [cyl(0.125, 0.125, 0.18, 32), SHELL, [0, 0, 0]],
-      [cyl(0.135, 0.135, 0.022, 32), STEEL, [0, 0.09, 0]],
-      [cyl(0.135, 0.135, 0.022, 32), STEEL, [0, -0.085, 0]],
-    ],
-    headGlow: [[new THREE.TorusGeometry(0.05, 0.007, 8, 28), 0xffffff, [0, 0.106, 0], [Math.PI / 2, 0, 0]]],
-    prop: [0, 1, 2].map((i): Part => [cyl(0.105, 0.105, 0.056, 32), i % 2 ? STEEL : IVORY, [0, -0.075 + i * 0.075, 0]]),
-    propGlow: [0, 1].map((i): Part => [cyl(0.097, 0.097, 0.02, 32), 0xffffff, [0, -0.0375 + i * 0.075, 0]]),
-  },
-  {
-    name: "Data intelligence",
-    tone: 0xc4a2ff,
-    // A domed head with a row of rising rods.
-    head: [
-      [new THREE.SphereGeometry(0.135, 28, 12, 0, Math.PI * 2, 0, Math.PI / 2), SHELL, [0, -0.02, 0]],
-      [cyl(0.135, 0.12, 0.07, 28), SHELL, [0, -0.055, 0]],
-      antenna(-0.04, 0.04),
-      antenna(0, 0.07),
-      antenna(0.04, 0.1),
-    ],
-    headGlow: [tip(-0.04, 0.135, 0.011), tip(0, 0.165, 0.011), tip(0.04, 0.195, 0.011)],
-    prop: [
-      [rounded(0.28, 0.22, 0.018, 0.012), DARK, [0, 0, 0]],
-      [new THREE.BoxGeometry(0.23, 0.005, 0.004), STEEL, [0, -0.08, 0.011]],
-    ],
-    extra: (prop, kit, tone) => {
-      const bars = new THREE.InstancedMesh(new THREE.BoxGeometry(0.034, 1, 0.006), kit.glowMat(tone, 1.2), 5);
-      bars.frustumCulled = false;
-      prop.add(bars);
-      const m = new THREE.Matrix4();
-      return (t) => {
-        for (let i = 0; i < 5; i++) {
-          const h = 0.045 + (0.5 + 0.5 * Math.sin(t * 1.6 + i * 1.25)) * 0.09 + i * 0.006;
-          bars.setMatrixAt(i, m.makeScale(1, h, 1).setPosition(-0.09 + i * 0.045, -0.076 + h / 2, 0.013));
-        }
-        bars.instanceMatrix.needsUpdate = true;
-      };
-    },
-  },
-  {
-    name: "Agentic AI",
-    tone: 0xff9d7a,
-    // A tall, narrow head under a broadcast ring.
-    head: [[new THREE.CapsuleGeometry(0.105, 0.07, 8, 26), SHELL, [0, 0.01, 0]], antenna(0, 0.05, 0.145)],
-    headGlow: [
-      [new THREE.TorusGeometry(0.036, 0.006, 8, 26), 0xffffff, [0, 0.225, 0]],
-      tip(0, 0.225, 0.01),
-    ],
-    prop: [
-      [cyl(0.095, 0.03, 0.17, 28, true), IVORY, [0, 0.02, 0.07], [Math.PI / 2, 0, 0]],
-      [cyl(0.08, 0.022, 0.15, 28), 0x8a4a38, [0, 0.02, 0.062], [Math.PI / 2, 0, 0]],
-      [cyl(0.034, 0.034, 0.07, 20), STEEL, [0, 0.02, -0.045], [Math.PI / 2, 0, 0]],
-      [rounded(0.024, 0.09, 0.03, 0.008), DARK, [0, -0.04, -0.03]],
-    ],
-    propGlow: [[new THREE.TorusGeometry(0.095, 0.007, 8, 32), 0xffffff, [0, 0.02, 0.156]]],
-  },
-  {
-    name: "Workflow automation",
-    tone: 0xfff1d6,
-    // A round head wearing headphones.
-    head: [
-      [new THREE.SphereGeometry(0.13, 28, 20), SHELL, [0, 0, 0]],
-      [new THREE.TorusGeometry(0.14, 0.01, 8, 28, Math.PI), DARK, [0, 0.01, 0]],
-      [cyl(0.045, 0.045, 0.035, 20), DARK, [-0.14, 0, 0], [0, 0, Math.PI / 2]],
-      [cyl(0.045, 0.045, 0.035, 20), DARK, [0.14, 0, 0], [0, 0, Math.PI / 2]],
-    ],
-    headGlow: [
-      [new THREE.TorusGeometry(0.03, 0.005, 8, 22), 0xffffff, [-0.16, 0, 0], [0, Math.PI / 2, 0]],
-      [new THREE.TorusGeometry(0.03, 0.005, 8, 22), 0xffffff, [0.16, 0, 0], [0, Math.PI / 2, 0]],
-    ],
-    prop: [
-      [rounded(0.24, 0.16, 0.1, 0.018), DARK, [0, 0, 0]],
-      [rounded(0.09, 0.04, 0.07, 0.01), 0x2c3140, [0, 0.092, 0]],
-      [new THREE.BoxGeometry(0.242, 0.03, 0.102), 0x6b4a33, [0, -0.03, 0]],
-      [cyl(0.062, 0.062, 0.06, 28), STEEL, [0, -0.005, 0.07], [Math.PI / 2, 0, 0]],
-      [cyl(0.052, 0.052, 0.05, 28), 0x0b0d14, [0, -0.005, 0.09], [Math.PI / 2, 0, 0]],
-      [new THREE.SphereGeometry(0.04, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2), 0x2f4a7a, [0, -0.005, 0.098], [Math.PI / 2, 0, 0]],
-    ],
-    extra: (prop, kit) => {
-      const rec = new THREE.Mesh(new THREE.SphereGeometry(0.012, 10, 8), kit.glowMat(0xff3b30, 2));
-      rec.position.set(0.09, 0.055, 0.053);
-      prop.add(rec);
-      return (t) => {
-        rec.visible = t % 1.2 < 0.7;
-      };
-    },
-  },
-];
-
-const ARM = -1.25;
-
-/** Six specialists, each told apart by colour, silhouette and what they carry. */
+/** Six capability displays, alike in build, told apart by what their screen shows. */
 export function createAgents(kit: Kit): Agent[] {
-  // One material for every solid part of every worker: colour lives in the vertices.
-  const solid = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.45 });
-  const body = bake([
-    [new THREE.CapsuleGeometry(0.115, 0.09, 8, 24), SHELL, [0, 0.23, 0]],
-    ...[-1, 1].map((s): Part => [new THREE.CapsuleGeometry(0.022, 0.1, 5, 10), SHELL, [s * 0.125, 0.27, 0.075], [ARM, 0, 0]]),
-  ]);
-  const band = new THREE.TorusGeometry(0.117, 0.006, 6, 32).rotateX(Math.PI / 2);
-  const eyeGeo = bake([-1, 1].map((s): Part => [new THREE.CapsuleGeometry(0.011, 0.018, 4, 8), 0xffffff, [s * 0.043, 0, 0]]));
-  const visor: Part = [rounded(0.2, 0.115, 0.05, 0.014), 0x0d0f16, [0, 0, 0.1]];
+  const glass = new THREE.MeshPhysicalMaterial({
+    color: 0x0d0f16,
+    roughness: 0.18,
+    metalness: 0.55,
+    clearcoat: 1,
+    clearcoatRoughness: 0.08,
+  });
+  const steel = new THREE.MeshStandardMaterial({
+    color: 0x2a2d36,
+    roughness: 0.35,
+    metalness: 0.85,
+  });
+  const trim = kit.glowMat(GOLD, 1.2);
+  const panelGeo = new RoundedBoxGeometry(PANEL_W, PANEL_H, 0.026, 3, 0.022);
+  const screenGeo = new THREE.PlaneGeometry(SCREEN_W, SCREEN_H);
+  const baseGeo = new THREE.CylinderGeometry(0.15, 0.17, 0.03, 40);
+  const ringGeo = new THREE.TorusGeometry(0.16, 0.004, 6, 48).rotateX(
+    Math.PI / 2,
+  );
+  const stemGeo = new THREE.CylinderGeometry(
+    0.009,
+    0.009,
+    PANEL_Y - PANEL_H / 2,
+    12,
+  );
+  const edgeGeo = new THREE.BoxGeometry(PANEL_W * 0.5, 0.004, 0.004);
+  const scanGeo = new THREE.PlaneGeometry(SCREEN_W * 0.92, 0.006);
 
-  const shape = (geo: THREE.BufferGeometry, parent: THREE.Object3D, y = 0) => {
-    const m = new THREE.Mesh(geo, solid);
-    m.castShadow = true;
-    m.receiveShadow = true;
-    m.position.y = y;
-    parent.add(m);
-  };
-
-  return specs().map((spec) => {
+  return GLYPHS.map(({ name, draw }, index) => {
     const root = new THREE.Group();
-    shape(body, root);
-    const belt = new THREE.Mesh(band, kit.glowMat(spec.tone, 1.3));
-    belt.position.y = 0.2;
-    root.add(belt);
 
-    const light = kit.glowMat(spec.tone, 1.9);
-    const head = new THREE.Group();
-    head.position.y = 0.47;
-    root.add(head);
-    shape(bake([...spec.head, visor]), head);
-    head.add(new THREE.Mesh(bake(spec.headGlow), light));
-    const eyes = new THREE.Mesh(eyeGeo, light);
-    eyes.position.set(0, 0.004, 0.128);
-    head.add(eyes);
+    const base = new THREE.Mesh(baseGeo, steel);
+    base.position.y = 0.015;
+    base.castShadow = base.receiveShadow = true;
+    root.add(base);
+    const ring = new THREE.Mesh(ringGeo, trim);
+    ring.position.y = 0.032;
+    root.add(ring);
+    const stem = new THREE.Mesh(stemGeo, steel);
+    stem.position.y = (PANEL_Y - PANEL_H / 2) / 2 + 0.03;
+    root.add(stem);
 
-    // Turned out towards the visitor, who sees the workers from their side.
-    const prop = new THREE.Group();
-    prop.position.set(-0.05, 0.28, 0.22);
-    prop.rotation.y = -0.5;
-    root.add(prop);
-    shape(bake(spec.prop), prop);
-    if (spec.propGlow) prop.add(new THREE.Mesh(bake(spec.propGlow), kit.glowMat(spec.tone, 1.1)));
-    const animate = spec.extra?.(prop, kit, spec.tone);
-    animate?.(0);
+    const panel = new THREE.Group();
+    panel.position.y = PANEL_Y;
+    root.add(panel);
+    const slab = new THREE.Mesh(panelGeo, glass);
+    slab.castShadow = true;
+    panel.add(slab);
+    const screen = new THREE.Mesh(
+      screenGeo,
+      new THREE.MeshBasicMaterial({
+        map: screenTexture(index, draw, kit.fontFamily),
+        toneMapped: false,
+      }),
+    );
+    screen.position.z = 0.0135;
+    panel.add(screen);
+    const edge = new THREE.Mesh(edgeGeo, trim);
+    edge.position.set(0, PANEL_H / 2 + 0.002, 0);
+    panel.add(edge);
+    const scan = new THREE.Mesh(
+      scanGeo,
+      new THREE.MeshBasicMaterial({
+        color: GOLD,
+        transparent: true,
+        opacity: 0.35,
+        toneMapped: false,
+        depthWrite: false,
+      }),
+    );
+    scan.position.z = 0.0145;
+    panel.add(scan);
 
-    const aura = kit.halo(0.55, spec.tone, 0.18);
+    const aura = kit.halo(0.5, GOLD, 0.1);
     aura.position.y = 0.03;
     root.add(aura);
 
-    const label = nameTag(spec.name, spec.tone, kit.fontFamily);
-    label.position.y = 0.86;
+    const label = nameTag(name, kit.fontFamily);
+    label.position.y = 0.96;
     root.add(label);
 
-    return { root, head, eyes, label, animate };
+    // Out of step with each other, so the six never move as one.
+    const phase = index * 1.7;
+    const animate = (t: number) => {
+      const sweep = ((t * 0.16 + index * 0.37) % 1) * 1.2 - 0.1;
+      scan.visible = sweep > 0 && sweep < 1;
+      scan.position.y = SCREEN_H / 2 - sweep * SCREEN_H;
+      panel.position.y = PANEL_Y + Math.sin(t * 1.1 + phase) * 0.008;
+    };
+    animate(0);
+
+    return { root, label, animate };
   });
 }

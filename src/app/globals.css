@@ -571,3 +571,30 @@ html.lenis body {
     visibility: hidden;
   }
 }
+
+/* Hero copy rises in on first paint, before any script has loaded. It never
+   starts fully transparent: browsers skip invisible text when timing the
+   largest paint, which would misreport how fast the page shows its message. */
+.hero-rise > * {
+  animation: hero-rise 0.6s var(--ease-reveal) both;
+}
+.hero-rise > :nth-child(2) {
+  animation-delay: 0.06s;
+}
+.hero-rise > :nth-child(3) {
+  animation-delay: 0.12s;
+}
+.hero-rise > :nth-child(n + 4) {
+  animation-delay: 0.18s;
+}
+@keyframes hero-rise {
+  from {
+    opacity: 0.3;
+    transform: translateY(16px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-rise > * {
+    animation: none;
+  }
+}
