@@ -70,6 +70,28 @@ export const caseStudies: CaseStudy[] = [
         body: "We prioritised invoice capture and marketing because those were the two jobs taking the most owner-hours and losing the most revenue. Shipping the highest-value work first is what turned the product from a clever idea into something businesses use every day.",
       },
     ],
+    gallery: [
+      {
+        src: "/projects/furat-bill.webp",
+        alt: "FURAT turning a spoken sale into an itemised bill",
+        caption: "Say what was sold and the bill is ready to send.",
+      },
+      {
+        src: "/projects/furat-dues.webp",
+        alt: "FURAT customer list with outstanding amounts",
+        caption: "Every credit sale tracked, with a reminder ready.",
+      },
+      {
+        src: "/projects/furat-posts.webp",
+        alt: "FURAT festival calendar with posts to create",
+        caption: "Festival posts made from a product photo.",
+      },
+      {
+        src: "/projects/furat-approve.webp",
+        alt: "FURAT cash memo waiting for the owner's approval",
+        caption: "Nothing goes out until the owner approves it.",
+      },
+    ],
     results: [
       {
         value: "1",
@@ -154,6 +176,34 @@ export const caseStudies: CaseStudy[] = [
         body: "Most operational failures happen between steps. Every handoff is visible, owned and gated, so the order moves forward instead of waiting in someone's inbox.",
       },
     ],
+    tech: {
+      caption: "One typed system, from the screen to the database.",
+      layers: [
+        {
+          label: "Interface",
+          nodes: [
+            "React",
+            "TanStack Start",
+            "TanStack Query",
+            "Role-based views",
+          ],
+        },
+        {
+          label: "API",
+          nodes: [
+            "Elysia on Bun",
+            "Zod validation",
+            "Role and team permissions",
+          ],
+        },
+        { label: "Data", nodes: ["PostgreSQL", "Drizzle ORM", "Audit trail"] },
+        {
+          label: "Documents",
+          nodes: ["Excel import and export", "PDF processing"],
+        },
+        { label: "Delivery", nodes: ["Docker"] },
+      ],
+    },
     results: [
       {
         value: "9",
@@ -241,6 +291,45 @@ export const caseStudies: CaseStudy[] = [
         body: "A conversation product is not just a chat box. Identity, payments and history are part of the experience, so they were designed as first-class services rather than bolted on later.",
       },
     ],
+    contribution: [
+      "Designed and built the whole platform myself: the React front end, the gateway and all four back-end services.",
+      "Wrote the agent as a LangGraph graph that can work with Groq, Gemini or OpenRouter models, search the web and draw on a Qdrant knowledge store.",
+      "Built sign-in on Firebase with sessions held in Redis, and subscriptions on Razorpay with order creation and payment verification.",
+      "Packaged every service in its own Docker container, so each one deploys and scales on its own.",
+    ],
+    tech: {
+      caption: "Every service owns one job, behind one gateway.",
+      layers: [
+        {
+          label: "Client",
+          nodes: ["React", "Redux Toolkit", "Firebase sign-in"],
+        },
+        { label: "Gateway", nodes: ["Express", "Service routing"] },
+        {
+          label: "Services",
+          nodes: [
+            "Chat",
+            "Identity · Redis sessions",
+            "Billing · Razorpay",
+            "Agent · LangGraph",
+          ],
+        },
+        {
+          label: "AI",
+          nodes: [
+            "Groq",
+            "Gemini",
+            "OpenRouter",
+            "Qdrant retrieval",
+            "Tavily web search",
+          ],
+        },
+        {
+          label: "Data",
+          nodes: ["MongoDB", "Amazon S3 files", "Docker per service"],
+        },
+      ],
+    },
     results: [
       {
         value: "Weeks",
@@ -322,6 +411,27 @@ export const caseStudies: CaseStudy[] = [
         body: "Suggestions stream as they are written instead of arriving after a spinner. The agent starts reading immediately, and the customer gets a faster, more thoughtful answer.",
       },
     ],
+    contribution: [
+      "Designed and built all three services myself: the dashboard, the API and the AI service.",
+      "Modelled the data around the organisation, so every ticket, user and conversation belongs to exactly one tenant.",
+      "Built ticket triage and streamed reply drafts on LangChain, running Llama 3.3 70B on Groq.",
+      "Set up accounts, organisations and invitations with BetterAuth, and deployed the live demo.",
+    ],
+    tech: {
+      caption: "Three services, one tenant boundary.",
+      layers: [
+        { label: "Dashboard", nodes: ["Next.js", "Zustand", "Tailwind CSS"] },
+        {
+          label: "API",
+          nodes: ["Elysia", "BetterAuth organisations", "Drizzle ORM"],
+        },
+        {
+          label: "AI service",
+          nodes: ["FastAPI", "LangChain", "Llama 3.3 70B on Groq"],
+        },
+        { label: "Data", nodes: ["PostgreSQL", "Organisation-scoped tables"] },
+      ],
+    },
     results: [
       {
         value: "Instant",
@@ -419,6 +529,32 @@ export const caseStudies: CaseStudy[] = [
         body: "A reorder recommendation is only trusted when the reasoning is visible. The product shows the signal behind every suggestion, so the buying team can act with confidence instead of second-guessing the system.",
       },
     ],
+    contribution: [
+      "Designed and built all three services myself, on Bun and Python.",
+      "Built the four-level role model, owner to member, enforced by the API on every request.",
+      "Built single-product AI insights and organisation-wide procurement reports, streamed to the browser as they are written.",
+      "Added email-matched invitations and automatic SKUs, so a new team and its catalogue are ready in minutes.",
+    ],
+    tech: {
+      caption: "Stock data in, a streamed procurement report out.",
+      layers: [
+        {
+          label: "Web app",
+          nodes: ["Next.js", "React 19", "Zustand", "Tailwind CSS"],
+        },
+        {
+          label: "API",
+          nodes: [
+            "Elysia on Bun",
+            "BetterAuth",
+            "Drizzle ORM",
+            "Server-sent events",
+          ],
+        },
+        { label: "AI service", nodes: ["FastAPI", "LangChain", "Groq"] },
+        { label: "Data", nodes: ["PostgreSQL", "Organisation-scoped data"] },
+      ],
+    },
     results: [
       {
         value: "AI",

@@ -31,7 +31,16 @@ export type CaseStudy = {
     caption: string;
     layers: ArchitectureLayer[];
   };
+  /** What he personally did. Verified facts only: leave it out when unsure. */
+  contribution?: string[];
+  /** The real technology underneath, layer by layer, from the project's own code. */
+  tech?: {
+    caption: string;
+    layers: ArchitectureLayer[];
+  };
   decisions: { title: string; body: string }[];
+  /** More real captures of the product, 1600x1000 each. Never mock-ups. */
+  gallery?: { src: string; alt: string; caption: string }[];
   results: Metric[];
   links?: { label: string; href: string }[];
   /**

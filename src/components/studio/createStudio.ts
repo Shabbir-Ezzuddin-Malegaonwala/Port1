@@ -673,7 +673,7 @@ export function createStudio(o: StudioOptions) {
 
   const agents = createAgents({ glowMat, halo, fontFamily: o.fontFamily });
   agents.forEach((a) => scene.add(a.root));
-  /** Places on the track. Six workers share them, taking turns. */
+  /** Places on the track. Six capability displays share them, taking turns. */
   const AGENT_SLOTS = 3;
 
   // Dust in the light.
@@ -920,7 +920,7 @@ export function createStudio(o: StudioOptions) {
     sky.update(time, camera.position.x, compact());
     sky.applyTo(hemi, key, rim);
 
-    // ---- agents patrol the track around whatever is on screen, keeping to the
+    // ---- capability displays glide along the track around whatever is on screen, keeping to the
     // side clear of the copy on wide screens
     const span = compact() ? 7.5 : 5.4;
     const patrolX = tgt.x - (compact() ? span / 2 : 1.0);
@@ -937,7 +937,7 @@ export function createStudio(o: StudioOptions) {
       const lap = Math.floor(raw / span);
       const u = raw - lap * span;
       // Whoever walks off the end is replaced by the next of the six.
-      const { root, head, eyes, label, animate } =
+      const { root, label, animate } =
         agents[(lap * AGENT_SLOTS + AGENT_SLOTS - 1 - i) % agents.length];
       const x = clamp(patrolX + u, trackX0 + 0.2, trackX1 - 0.2);
       const edge = Math.min(u, span - u);
@@ -945,7 +945,7 @@ export function createStudio(o: StudioOptions) {
       const clearOfPlinth = smooth(clamp(Math.abs(x - STACK_X) - 1.5));
       const z = behindDesk ? AGENT_WINDOW_Z : lerp(frontZ, AGENT_BACK_Z, setBack * clearOfPlinth);
       root.visible = true;
-      root.position.set(x, 0.02 + Math.abs(Math.sin(time * 3 + i)) * 0.012, z);
+      root.position.set(x, 0.02, z);
       root.scale.setScalar(clamp(edge * 2.5) * swap * AGENT_SCALE + 0.0001);
       const depth =
         (x - camera.position.x) * v1.x +
@@ -953,12 +953,9 @@ export function createStudio(o: StudioOptions) {
         (z - camera.position.z) * v1.z;
       const tag = Math.max(0.1, depth) * tagScale;
       label.scale.set(tag * label.userData.aspect, tag, 1);
-      root.rotation.y = 0.95;
-      root.rotation.z = Math.sin(time * 3 + i) * 0.02;
-      const glance = Math.sin(time * 0.7 + i * 2) > 0.45 ? 1 : 0;
-      head.rotation.y += ((glance ? -0.75 : 0) - head.rotation.y) * follow(5);
-      eyes.scale.y = (time + i * 0.8) % 3.4 < 0.11 ? 0.12 : 1;
-      animate?.(time);
+      // Screens turn most of the way towards the visitor as they pass.
+      root.rotation.y = Math.atan2(camera.position.x - x, camera.position.z - z) * 0.85;
+      animate(time);
     }
 
     // ---- two rings of keycaps circle him in opposite directions, one at his
@@ -1131,8 +1128,10 @@ export function createStudio(o: StudioOptions) {
 
   /** Set while the opening covers the scene, which then holds its sunset. */
   let asleep = false;
+  /** False until the room is compiled: drawing before that freezes the page. */
+  let ready = false;
   const start = () => {
-    if (raf || o.reduced || asleep) return;
+    if (raf || o.reduced || asleep || !ready) return;
     last = performance.now();
     raf = requestAnimationFrame(loop);
   };
@@ -1162,8 +1161,33 @@ export function createStudio(o: StudioOptions) {
   window.addEventListener("resize", onResize);
   window.addEventListener("pointermove", onMove, { passive: true });
   document.addEventListener("visibilitychange", onVisibility);
-  update(0, true);
-  start();
+  // The first draw used to compile every shader and upload every texture in
+  // one go, freezing phones for seconds. One object or texture per task leaves
+  // gaps for taps and scrolling while the room gets ready.
+  const yieldToPage = () => new Promise((resolve) => setTimeout(resolve, 0));
+  void (async () => {
+    for (const child of [...scene.children]) {
+      await yieldToPage();
+      if (disposed) return;
+      renderer.compile(child, camera, scene);
+    }
+    const textures = new Set<THREE.Texture>();
+    scene.traverse((obj) => {
+      const { material } = obj as THREE.Mesh;
+      for (const mat of Array.isArray(material) ? material : material ? [material] : [])
+        for (const value of Object.values(mat)) if (value instanceof THREE.Texture) textures.add(value);
+    });
+    for (const texture of textures) {
+      await yieldToPage();
+      if (disposed) return;
+      renderer.initTexture(texture);
+    }
+    await yieldToPage();
+    if (disposed) return;
+    ready = true;
+    update(0, true);
+    start();
+  })();
 
   return {
     /** Reduced motion has no loop: the page asks for a still per section. */
