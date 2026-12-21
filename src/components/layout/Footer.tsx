@@ -3,11 +3,7 @@
 import Link from "next/link";
 import { Mail } from "lucide-react";
 import { motion } from "framer-motion";
-import {
-  GithubIcon,
-  InstagramIcon,
-  LinkedinIcon,
-} from "@/components/ui/BrandIcons";
+import { GithubIcon, LinkedinIcon } from "@/components/ui/BrandIcons";
 import { profile } from "@/content/profile";
 
 const NAV = [
@@ -81,17 +77,6 @@ export function Footer() {
                 </li>
                 <li>
                   <a
-                    href={profile.instagram}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex min-h-11 items-center gap-2 text-sm text-muted transition-colors hover:text-ink"
-                  >
-                    <InstagramIcon className="size-4" />
-                    Instagram
-                  </a>
-                </li>
-                <li>
-                  <a
                     href={profile.ctaHref}
                     className="inline-flex min-h-11 items-center text-sm text-muted transition-colors hover:text-ink"
                   >
@@ -106,7 +91,7 @@ export function Footer() {
         <div className="mt-16 border-t border-hairline pt-6">
           {/* Static HTML can outlive the year it was built in. */}
           <p className="hud" suppressHydrationWarning>
-            © {new Date().getFullYear()} {profile.legalName}
+            © {new Date().getFullYear()} {profile.fullName}
           </p>
         </div>
       </div>

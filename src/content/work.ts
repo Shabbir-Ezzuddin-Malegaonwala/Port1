@@ -100,102 +100,8 @@ export const caseStudies: CaseStudy[] = [
   },
 
   {
-    slug: "jordan-valuation-engine",
-    index: "02",
-    title: "Real-Estate Valuation Intelligence",
-    kicker: "A launch price the board can defend",
-    summary:
-      "A valuation intelligence platform for a Jordanian developer: six marketplaces unified into one clean market view, a comparable-based appraisal engine, and a recommendation that shows its evidence. Built to price a tower launch right the first time.",
-    year: "2026",
-    role: "Design and delivery lead",
-    status: "Delivered to client",
-    featured: true,
-    span: "narrow",
-    stack: [
-      "Market intelligence",
-      "Valuation modelling",
-      "Explainable AI",
-      "Geospatial analytics",
-    ],
-    context:
-      "A developer had a finished tower and one irreversible decision: the launch price. In Jordan a launch price can go up but must never come down, because a public cut destroys buyer confidence. The number had to be right, and it had to survive a board room.",
-    problem:
-      "Jordan publishes no unit-level transaction prices, so there is no perfect dataset to learn from. The only signals are asking prices scattered across six portals, cross-posted and inconsistent. The challenge was to turn that noise into a recommendation a board could trust.",
-    built: [
-      "A unified market view from six portals: 52,647 verified listings after removing duplicates and reconciling conflicting attributes.",
-      "A comparable-based appraisal engine that prices any unit against the closest real market evidence, with every adjustment calculated rather than assumed.",
-      "An evidence trail behind every number, so any recommendation can be traced to the listings and reasoning that produced it.",
-      "An interactive market map and a natural-language analyst that answers board-level questions against the same live data.",
-      "A pricing recommendation bounded by construction cost and rental yield, so the number is ambitious but never detached from reality.",
-    ],
-    architecture: {
-      caption: "Scattered market signals in. One defensible launch price out.",
-      layers: [
-        {
-          label: "Market",
-          nodes: ["6 portals", "52,647 clean listings"],
-        },
-        {
-          label: "Intelligence",
-          nodes: ["Comparable engine", "Evidence on every number"],
-        },
-        {
-          label: "Decision",
-          nodes: ["Board-ready valuation", "Cost and yield guardrails"],
-        },
-        {
-          label: "Experience",
-          nodes: ["Market map", "AI analyst", "Full audit trail"],
-        },
-      ],
-    },
-    decisions: [
-      {
-        title: "Transparency wins the board room",
-        body: "A black-box number cannot be defended when a board member asks why. Every premium, every comparable and every adjustment is visible, so the conversation is about the evidence instead of trust.",
-      },
-      {
-        title: "Price from the market, not from a guess",
-        body: "The engine builds every answer from the closest live comparables and the client's own methodology. It shows its work at every step, so each number arrives with the evidence behind it.",
-      },
-      {
-        title: "Protect the downside",
-        body: "A launch price is hard to reverse. The engine anchors every recommendation between a construction-cost floor and a rent-yield ceiling, so ambition never turns into a number the market can reject.",
-      },
-    ],
-    results: [
-      {
-        value: "6 → 1",
-        label: "Marketplaces unified into one view",
-        note: "clean, deduplicated, current",
-      },
-      {
-        value: "52,647",
-        label: "Market listings analysed",
-        note: "every one traceable",
-      },
-      {
-        value: "1",
-        label: "Launch price, ready for the board",
-        note: "built on evidence, not opinion",
-      },
-      {
-        value: "100%",
-        label: "Recommendations with an audit trail",
-        note: "no black box",
-      },
-    ],
-    links: [
-      {
-        label: "Explore the project",
-        href: "https://github.com/Shabbir-Ezzuddin-Malegaonwala/Real-Estate-Jordan",
-      },
-    ],
-  },
-
-  {
     slug: "dubai-operations-platform",
-    index: "03",
+    index: "02",
     title: "Dubai Operations Platform",
     kicker: "Nine roles. One platform. Zero handoff chaos.",
     summary:
@@ -273,342 +179,99 @@ export const caseStudies: CaseStudy[] = [
   },
 
   {
-    slug: "sse-event-centralisation",
-    index: "04",
-    title: "Real-Time AI Delivery",
-    kicker: "Every answer, instantly, without disruption",
+    slug: "buddyai-platform",
+    index: "03",
+    title: "BuddyAI",
+    kicker: "A conversational AI foundation built to scale",
     summary:
-      "The real-time delivery layer behind an enterprise AI platform. Four AI experiences now stream through one reliable layer, so answers arrive instantly and identically, even as the platform evolves underneath.",
+      "A multi-tenant conversational AI platform that lets a business launch its own AI assistant with conversation history, user accounts, subscriptions and payments built in. Every part scales independently, so the product grows without a rewrite.",
     year: "2026",
-    role: "Real-time platform lead",
-    status: "Live in production",
+    role: "Design and delivery lead",
+    status: "Production-ready",
     featured: true,
     span: "narrow",
-    stack: [
-      "Real-time AI",
-      "Streaming infrastructure",
-      "Reliability engineering",
-    ],
-    context:
-      "An enterprise AI platform streams its answers to users in real time. As the platform grew, four different AI experiences each handled that stream in their own way, which made every improvement slower and riskier than it needed to be.",
-    problem:
-      "The platform could not afford a single broken response. The goal was to rebuild the delivery layer behind four live AI experiences without users noticing anything except a faster, more reliable product.",
-    built: [
-      "One real-time delivery layer behind every AI experience, replacing four separate approaches with a single, consistent standard.",
-      "All four AI agent experiences moved onto the new layer at once, with no visible change for users.",
-      "Guaranteed output fidelity: every answer leaves the platform in exactly the shape the interface expects.",
-      "A foundation that lets the team launch new AI experiences in hours instead of rebuilding the plumbing each time.",
-    ],
-    architecture: {
-      caption: "Four AI experiences. One delivery layer. Zero disruption.",
-      layers: [
-        { label: "Experiences", nodes: ["4 AI agents"] },
-        {
-          label: "Delivery",
-          nodes: ["One real-time layer", "Consistent output"],
-        },
-        {
-          label: "Customer",
-          nodes: ["Instant streaming", "Identical answers"],
-        },
-        { label: "Platform", nodes: ["Faster launches", "Zero disruption"] },
-      ],
-    },
-    decisions: [
-      {
-        title: "Invisible upgrades are the standard",
-        body: "The best infrastructure change is the one nobody has to think about. Every user kept the same experience while the entire delivery layer underneath them changed, which is exactly the point.",
-      },
-      {
-        title: "One standard beats four exceptions",
-        body: "Four different streaming approaches meant four places to fix and four ways to fail. Consolidating on one standard made the product easier to improve and impossible to drift apart.",
-      },
-      {
-        title: "Protect the experience, not just the code",
-        body: "The measure of success was not that the change shipped. It was that not one conversation broke, not one answer changed, and not one user noticed the transition.",
-      },
-    ],
-    results: [
-      {
-        value: "Zero",
-        label: "Interrupted conversations",
-        note: "through a platform-wide upgrade",
-      },
-      {
-        value: "100%",
-        label: "Answer consistency",
-        note: "same output before and after the upgrade",
-      },
-      {
-        value: "4",
-        label: "AI experiences upgraded at once",
-        note: "without a visible change",
-      },
-      {
-        value: "Live",
-        label: "In production",
-        note: "serving real users",
-      },
-    ],
-  },
-
-  {
-    slug: "llm-cost-optimisation",
-    index: "05",
-    title: "AI Cost Reduction",
-    kicker: "Cutting AI spend by 67% without cutting quality",
-    summary:
-      "The platform's AI bill was climbing. I traced every dollar to the prompts and call paths that created it, benchmarked four leading models on real traffic, and turned the findings into a 67% reduction in operating cost.",
-    year: "2026",
-    role: "AI cost and strategy lead",
-    status: "Savings delivered",
-    featured: true,
-    span: "narrow",
-    stack: ["AI cost engineering", "Model strategy", "Production analytics"],
-    context:
-      "AI costs grow quietly. Every new agent, every longer prompt and every extra tool call adds to the bill, and the invoice tells you almost nothing about which decision caused it.",
-    problem:
-      "The question was not how much the platform spent. It was which part of the product was buying the least value per token, and what to do about it without making the AI worse.",
-    built: [
-      "A complete cost map of the platform's live AI traffic, down to the prompt block and call path responsible for each dollar.",
-      "A benchmark of four leading models on identical real workloads, so the comparison reflected the actual product rather than a marketing page.",
-      "The removal of low-value acknowledgement calls that were consuming up to 36% of a heavy conversation's cost.",
-      "A prioritised cost roadmap the team could act on immediately, with the expected saving attached to every move.",
-    ],
-    architecture: {
-      caption:
-        "Live traffic in. The real cost drivers out. A smaller bill on the other side.",
-      layers: [
-        {
-          label: "Traffic",
-          nodes: ["Live AI conversations", "Every call path"],
-        },
-        {
-          label: "Attribution",
-          nodes: ["Prompt-level cost map", "Waste identified"],
-        },
-        {
-          label: "Strategy",
-          nodes: ["4 models benchmarked", "Low-value calls removed"],
-        },
-        { label: "Result", nodes: ["67% lower cost", "No quality sacrifice"] },
-      ],
-    },
-    decisions: [
-      {
-        title: "Measure the bill, not the brochure",
-        body: "A pricing page tells you what a token costs. It does not tell you what your product will spend. Benchmarking on real traffic showed where the money went and which savings were real.",
-      },
-      {
-        title: "Bank the saving that survives",
-        body: "Headline discounts shrink once reasoning tokens and real call patterns are included. We tested every claim against production and built the plan around the 67% that survived.",
-      },
-      {
-        title: "Remove waste before negotiating",
-        body: "The biggest saving was not a cheaper model. It was deleting calls that added nothing to the user's experience. No negotiation can recover money the product should never have spent.",
-      },
-    ],
-    results: [
-      {
-        value: "67%",
-        label: "Lower AI operating cost",
-        note: "measured on live production traffic",
-      },
-      {
-        value: "36%",
-        label: "Of heavy-call cost eliminated",
-        note: "low-value calls removed",
-      },
-      {
-        value: "Zero",
-        label: "Quality lost",
-        note: "same answers, smaller bill",
-      },
-      {
-        value: "Live",
-        label: "Savings on every conversation",
-        note: "measured in production",
-      },
-    ],
-  },
-
-  {
-    slug: "workflow-builder-assistant",
-    index: "06",
-    title: "Agentic Workflow Builder",
-    kicker: "Describe the automation. Get a working workflow.",
-    summary:
-      "The platform's visual builder lets anyone assemble an automation on a canvas, but a blank canvas stops most people before they start. This assistant turns a plain-English description into a complete, valid, running workflow, with 10+ node types, branching logic and a layout anyone can read.",
-    year: "2026",
-    role: "Product and engineering lead",
-    status: "Live in the platform",
-    featured: true,
-    span: "wide",
     stack: [
       "Conversational AI",
-      "No-code automation",
-      "Visual workflow design",
-      "Guardrailed generation",
+      "Scalable platform",
+      "Subscription billing",
+      "Agent orchestration",
     ],
     context:
-      "Automation tools promise to put power in everyone's hands, then hand people a blank canvas and a library of nodes. The gap between an idea and a working workflow is where most automation projects die.",
+      "Most AI chat products start as one application that holds everything: conversation history, login, payments and agent logic. The demo works, then growth turns every new feature into a risky change to the same fragile system.",
     problem:
-      "Generating a workflow is not a writing task. The result has to be a real automation the platform can run: the right nodes, the right connections, every branch resolved, and a layout a non-engineer can understand at a glance.",
+      "The goal was to build the foundation a real conversational product needs from day one: separate concerns, independent scale, and an agent layer that can evolve without dragging authentication or billing along with it.",
     built: [
-      "A plain-English assistant that turns a business requirement into a complete multi-step automation in seconds.",
-      "A library of 10+ node types covering the work most teams need: triggers, actions, decisions, approvals, integrations and more.",
-      "Automatic branching and decision logic, so the workflow handles real business rules instead of a single happy path.",
-      "An auto-arranged canvas with clear colour bands, labelled decisions and visible end points, so the workflow reads like a process map.",
-      "File and document inputs that let the assistant build from the material the user already has.",
-      "Plain-English guidance when something needs changing, so the user can fix it without learning the engine's language.",
+      "A complete conversational experience: history, streaming answers and account management, ready for real users.",
+      "An agent layer where the reasoning flow is a visible graph, so new behaviours are added without rewriting the conversation.",
+      "Subscriptions and payments built in: order creation, payment verification and a full user and session model.",
+      "One front door for every service, with shared context so a conversation never loses the thread.",
+      "Independent services for conversation, identity, payments and agents, so each can scale on its own.",
     ],
     architecture: {
-      caption: "A sentence in. A complete, runnable automation out.",
+      caption: "One front door. Four services. Room to grow.",
       layers: [
-        { label: "Describe", nodes: ["Plain English", "Files and documents"] },
+        { label: "Customer", nodes: ["Web chat", "Conversation history"] },
+        { label: "Gateway", nodes: ["One entry point", "Shared context"] },
         {
-          label: "Design",
-          nodes: ["AI workflow architect", "10+ node types", "Branch logic"],
+          label: "Services",
+          nodes: [
+            "Conversation",
+            "Identity",
+            "Payments",
+            "Agent orchestration",
+          ],
         },
-        {
-          label: "Validate",
-          nodes: ["Every node runnable", "Every path resolved"],
-        },
-        {
-          label: "Visualise",
-          nodes: ["Readable layout", "Clear decisions", "Defined end points"],
-        },
-        { label: "Run", nodes: ["A working automation"] },
-      ],
-    },
-    decisions: [
-      {
-        title: "Guardrails make it trustworthy",
-        body: "The assistant can only build with nodes the platform can run. That constraint is what makes the output reliable: every workflow it creates is a workflow the business can use.",
-      },
-      {
-        title: "A workflow has to be readable",
-        body: "A technically valid graph that looks like a pile of boxes has not solved anyone's problem. The layout, labels and colour bands are part of the product, because a process only gets adopted when people can understand it.",
-      },
-      {
-        title: "Plain English at both ends",
-        body: "The user describes the work in plain English, and the product answers in plain English when something needs attention. No internal vocabulary, no error codes, no support ticket.",
-      },
-    ],
-    results: [
-      {
-        value: "End-to-end",
-        label: "Automation from one sentence",
-        note: "triggers, actions, decisions, approvals",
-      },
-      {
-        value: "10+",
-        label: "Node types, ready to use",
-        note: "the building blocks of real business logic",
-      },
-      {
-        value: "Minutes",
-        label: "From an idea to a working workflow",
-        note: "no technical skill required",
-      },
-      {
-        value: "Zero",
-        label: "Code the user has to write",
-        note: "plain English in, working automation out",
-      },
-    ],
-  },
-
-  {
-    slug: "ingskills",
-    index: "07",
-    title: "InGSkills",
-    kicker: "The playbook behind 100+ production AI capabilities",
-    summary:
-      "A library of 100+ production-ready skills for building agentic AI platforms: orchestration, cost control, retrieval, security, data and integrations. Each one is a self-contained playbook a team can drop into a new build and ship faster.",
-    year: "2026",
-    role: "Creator and systems architect",
-    status: "In active use",
-    featured: false,
-    span: "narrow",
-    stack: [
-      "Agentic AI",
-      "Platform engineering",
-      "Reusable capabilities",
-      "AI security",
-    ],
-    context:
-      "Every serious AI platform relearns the same lessons: how to orchestrate agents, control cost, secure a gateway, index knowledge and keep a multi-tenant system from leaking. That judgment is usually trapped in one engineer's head or one project's code.",
-    problem:
-      "Most technical documentation explains how something works. It does not explain the constraint that forced the design, or how to apply the pattern when the next project looks different. A library that only teaches steps does not make the next build faster.",
-    built: [
-      "100+ production skills covering the full stack of an agentic platform: agent orchestration, LLM cost accounting, retrieval, integrations, security and data architecture.",
-      "A consistent playbook for every skill: when to use it, the outcome it delivers, the constraint behind the design, a complete implementation and the rules that transfer.",
-      "Four priority tiers that put the highest-leverage capabilities first, so a new platform starts with orchestration and cost control instead of niche details.",
-      "Self-contained files with zero shared dependencies, so any capability can be dropped into any project and work on its own.",
-      "Deep coverage of the areas that usually break AI platforms: gateway security, tamper-evident audit trails, partitioned audit data, rate limiting and failure isolation.",
-    ],
-    architecture: {
-      caption:
-        "Hard-won judgment, distilled into capabilities a team can deploy.",
-      layers: [
-        { label: "Experience", nodes: ["Real platform builds"] },
-        {
-          label: "Distil",
-          nodes: ["Pattern + constraint", "Repeatable playbook"],
-        },
-        {
-          label: "Library",
-          nodes: ["100+ capabilities", "Four priority tiers"],
-        },
-        { label: "Deploy", nodes: ["One file", "Zero dependencies"] },
         {
           label: "Outcome",
-          nodes: ["Faster launches", "Fewer repeated mistakes"],
+          nodes: ["Independent scale", "Faster feature launches"],
         },
       ],
     },
     decisions: [
       {
-        title: "Teach the judgment, not the steps",
-        body: "Every pattern exists because something forced it: a cost ceiling, a security risk, a scale limit. Naming that constraint is what lets a team apply the capability correctly when their situation is not identical.",
+        title: "Build for the next ten features",
+        body: "One service would have shipped faster. Four services make the next feature cheaper, because each part of the product can change without putting the whole platform at risk. The extra discipline up front buys years of room to grow.",
       },
       {
-        title: "Make every capability standalone",
-        body: "A library is only useful if a team can take one piece without adopting the whole system. Each skill works on its own, so the value is immediate and the integration cost is zero.",
+        title: "Make the agent visible",
+        body: "Conversation logic buried in conditionals is impossible to improve. A graph makes every step and branch visible, so adding a capability is a design decision rather than a debugging session.",
       },
       {
-        title: "Lead with what matters most",
-        body: "A flat list treats orchestration and a minor style choice as equally important. Priority tiers tell a team exactly what to build first, which is what turns a library into a launch advantage.",
+        title: "Own the whole customer journey",
+        body: "A conversation product is not just a chat box. Identity, payments and history are part of the experience, so they were designed as first-class services rather than bolted on later.",
       },
     ],
     results: [
       {
-        value: "100+",
-        label: "Production-ready capabilities",
-        note: "orchestration, cost, retrieval, security",
+        value: "Weeks",
+        label: "To a launch-ready AI product",
+        note: "chat, accounts, billing and agents included",
+      },
+      {
+        value: "Instant",
+        label: "Streamed answers",
+        note: "users read as the answer is written",
+      },
+      {
+        value: "Ready",
+        label: "For real customers",
+        note: "identity, payments and history built in",
       },
       {
         value: "Zero",
-        label: "Integration work to use one",
-        note: "self-contained by design",
-      },
-      {
-        value: "Day one",
-        label: "A proven starting point",
-        note: "orchestration and cost control first",
-      },
-      {
-        value: "Weeks",
-        label: "Cut from every new platform build",
-        note: "start from a proven playbook",
+        label: "Rewrites needed to grow",
+        note: "add capabilities without rebuilding",
       },
     ],
+    screenshot: {
+      src: "/projects/buddyai-platform.webp",
+      alt: "BuddyAI chat beside the code it generated for a timer page",
+    },
   },
 
   {
     slug: "nexadesk",
-    index: "08",
+    index: "04",
     title: "NexaDesk",
     kicker: "Support that triages itself",
     summary:
@@ -695,7 +358,7 @@ export const caseStudies: CaseStudy[] = [
 
   {
     slug: "stockpilot",
-    index: "09",
+    index: "05",
     title: "StockPilot",
     kicker: "Know what to reorder, and why",
     summary:
@@ -791,94 +454,431 @@ export const caseStudies: CaseStudy[] = [
   },
 
   {
-    slug: "buddyai-platform",
-    index: "10",
-    title: "BuddyAI",
-    kicker: "A conversational AI foundation built to scale",
+    slug: "jordan-valuation-engine",
+    index: "06",
+    title: "Real-Estate Valuation Intelligence",
+    kicker: "A launch price the board can defend",
     summary:
-      "A multi-tenant conversational AI platform that lets a business launch its own AI assistant with conversation history, user accounts, subscriptions and payments built in. Every part scales independently, so the product grows without a rewrite.",
+      "A valuation intelligence platform for a Jordanian developer: six marketplaces unified into one clean market view, a comparable-based appraisal engine, and a recommendation that shows its evidence. Built to price a tower launch right the first time.",
     year: "2026",
     role: "Design and delivery lead",
-    status: "Production-ready",
-    featured: false,
+    status: "Delivered to client",
+    featured: true,
     span: "narrow",
     stack: [
-      "Conversational AI",
-      "Scalable platform",
-      "Subscription billing",
-      "Agent orchestration",
+      "Market intelligence",
+      "Valuation modelling",
+      "Explainable AI",
+      "Geospatial analytics",
     ],
     context:
-      "Most AI chat products start as one application that holds everything: conversation history, login, payments and agent logic. The demo works, then growth turns every new feature into a risky change to the same fragile system.",
+      "A developer had a finished tower and one irreversible decision: the launch price. In Jordan a launch price can go up but must never come down, because a public cut destroys buyer confidence. The number had to be right, and it had to survive a board room.",
     problem:
-      "The goal was to build the foundation a real conversational product needs from day one: separate concerns, independent scale, and an agent layer that can evolve without dragging authentication or billing along with it.",
+      "Jordan publishes no unit-level transaction prices, so there is no perfect dataset to learn from. The only signals are asking prices scattered across six portals, cross-posted and inconsistent. The challenge was to turn that noise into a recommendation a board could trust.",
     built: [
-      "A complete conversational experience: history, streaming answers and account management, ready for real users.",
-      "An agent layer where the reasoning flow is a visible graph, so new behaviours are added without rewriting the conversation.",
-      "Subscriptions and payments built in: order creation, payment verification and a full user and session model.",
-      "One front door for every service, with shared context so a conversation never loses the thread.",
-      "Independent services for conversation, identity, payments and agents, so each can scale on its own.",
+      "A unified market view from six portals: 52,647 verified listings after removing duplicates and reconciling conflicting attributes.",
+      "A comparable-based appraisal engine that prices any unit against the closest real market evidence, with every adjustment calculated rather than assumed.",
+      "An evidence trail behind every number, so any recommendation can be traced to the listings and reasoning that produced it.",
+      "An interactive market map and a natural-language analyst that answers board-level questions against the same live data.",
+      "A pricing recommendation bounded by construction cost and rental yield, so the number is ambitious but never detached from reality.",
     ],
     architecture: {
-      caption: "One front door. Four services. Room to grow.",
+      caption: "Scattered market signals in. One defensible launch price out.",
       layers: [
-        { label: "Customer", nodes: ["Web chat", "Conversation history"] },
-        { label: "Gateway", nodes: ["One entry point", "Shared context"] },
         {
-          label: "Services",
-          nodes: [
-            "Conversation",
-            "Identity",
-            "Payments",
-            "Agent orchestration",
-          ],
+          label: "Market",
+          nodes: ["6 portals", "52,647 clean listings"],
         },
         {
-          label: "Outcome",
-          nodes: ["Independent scale", "Faster feature launches"],
+          label: "Intelligence",
+          nodes: ["Comparable engine", "Evidence on every number"],
+        },
+        {
+          label: "Decision",
+          nodes: ["Board-ready valuation", "Cost and yield guardrails"],
+        },
+        {
+          label: "Experience",
+          nodes: ["Market map", "AI analyst", "Full audit trail"],
         },
       ],
     },
     decisions: [
       {
-        title: "Build for the next ten features",
-        body: "One service would have shipped faster. Four services make the next feature cheaper, because each part of the product can change without putting the whole platform at risk. The extra discipline up front buys years of room to grow.",
+        title: "Transparency wins the board room",
+        body: "A black-box number cannot be defended when a board member asks why. Every premium, every comparable and every adjustment is visible, so the conversation is about the evidence instead of trust.",
       },
       {
-        title: "Make the agent visible",
-        body: "Conversation logic buried in conditionals is impossible to improve. A graph makes every step and branch visible, so adding a capability is a design decision rather than a debugging session.",
+        title: "Price from the market, not from a guess",
+        body: "The engine builds every answer from the closest live comparables and the client's own methodology. It shows its work at every step, so each number arrives with the evidence behind it.",
       },
       {
-        title: "Own the whole customer journey",
-        body: "A conversation product is not just a chat box. Identity, payments and history are part of the experience, so they were designed as first-class services rather than bolted on later.",
+        title: "Protect the downside",
+        body: "A launch price is hard to reverse. The engine anchors every recommendation between a construction-cost floor and a rent-yield ceiling, so ambition never turns into a number the market can reject.",
       },
     ],
     results: [
       {
-        value: "Weeks",
-        label: "To a launch-ready AI product",
-        note: "chat, accounts, billing and agents included",
+        value: "6 → 1",
+        label: "Marketplaces unified into one view",
+        note: "clean, deduplicated, current",
       },
       {
-        value: "Instant",
-        label: "Streamed answers",
-        note: "users read as the answer is written",
+        value: "52,647",
+        label: "Market listings analysed",
+        note: "every one traceable",
       },
       {
-        value: "Ready",
-        label: "For real customers",
-        note: "identity, payments and history built in",
+        value: "1",
+        label: "Launch price, ready for the board",
+        note: "built on evidence, not opinion",
+      },
+      {
+        value: "100%",
+        label: "Recommendations with an audit trail",
+        note: "no black box",
+      },
+    ],
+    links: [
+      {
+        label: "Explore the project",
+        href: "https://github.com/Shabbir-Ezzuddin-Malegaonwala/Real-Estate-Jordan",
+      },
+    ],
+  },
+
+  {
+    slug: "llm-cost-optimisation",
+    index: "07",
+    title: "AI Cost Reduction",
+    kicker: "Cutting AI spend by 67% without cutting quality",
+    summary:
+      "The platform's AI bill was climbing. I traced every dollar to the prompts and call paths that created it, benchmarked four leading models on real traffic, and turned the findings into a 67% reduction in operating cost.",
+    year: "2026",
+    role: "AI cost and strategy lead",
+    status: "Savings delivered",
+    featured: true,
+    span: "narrow",
+    stack: ["AI cost engineering", "Model strategy", "Production analytics"],
+    context:
+      "AI costs grow quietly. Every new agent, every longer prompt and every extra tool call adds to the bill, and the invoice tells you almost nothing about which decision caused it.",
+    problem:
+      "The question was not how much the platform spent. It was which part of the product was buying the least value per token, and what to do about it without making the AI worse.",
+    built: [
+      "A complete cost map of the platform's live AI traffic, down to the prompt block and call path responsible for each dollar.",
+      "A benchmark of four leading models on identical real workloads, so the comparison reflected the actual product rather than a marketing page.",
+      "The removal of low-value acknowledgement calls that were consuming up to 36% of a heavy conversation's cost.",
+      "A prioritised cost roadmap the team could act on immediately, with the expected saving attached to every move.",
+    ],
+    architecture: {
+      caption:
+        "Live traffic in. The real cost drivers out. A smaller bill on the other side.",
+      layers: [
+        {
+          label: "Traffic",
+          nodes: ["Live AI conversations", "Every call path"],
+        },
+        {
+          label: "Attribution",
+          nodes: ["Prompt-level cost map", "Waste identified"],
+        },
+        {
+          label: "Strategy",
+          nodes: ["4 models benchmarked", "Low-value calls removed"],
+        },
+        { label: "Result", nodes: ["67% lower cost", "No quality sacrifice"] },
+      ],
+    },
+    decisions: [
+      {
+        title: "Measure the bill, not the brochure",
+        body: "A pricing page tells you what a token costs. It does not tell you what your product will spend. Benchmarking on real traffic showed where the money went and which savings were real.",
+      },
+      {
+        title: "Bank the saving that survives",
+        body: "Headline discounts shrink once reasoning tokens and real call patterns are included. We tested every claim against production and built the plan around the 67% that survived.",
+      },
+      {
+        title: "Remove waste before negotiating",
+        body: "The biggest saving was not a cheaper model. It was deleting calls that added nothing to the user's experience. No negotiation can recover money the product should never have spent.",
+      },
+    ],
+    results: [
+      {
+        value: "67%",
+        label: "Lower AI operating cost",
+        note: "measured on live production traffic",
+      },
+      {
+        value: "36%",
+        label: "Of heavy-call cost eliminated",
+        note: "low-value calls removed",
       },
       {
         value: "Zero",
-        label: "Rewrites needed to grow",
-        note: "add capabilities without rebuilding",
+        label: "Quality lost",
+        note: "same answers, smaller bill",
+      },
+      {
+        value: "Live",
+        label: "Savings on every conversation",
+        note: "measured in production",
       },
     ],
-    screenshot: {
-      src: "/projects/buddyai-platform.webp",
-      alt: "BuddyAI chat beside the code it generated for a timer page",
+  },
+
+  {
+    slug: "sse-event-centralisation",
+    index: "08",
+    title: "Real-Time AI Delivery",
+    kicker: "Every answer, instantly, without disruption",
+    summary:
+      "The real-time delivery layer behind an enterprise AI platform. Four AI experiences now stream through one reliable layer, so answers arrive instantly and identically, even as the platform evolves underneath.",
+    year: "2026",
+    role: "Real-time platform lead",
+    status: "Live in production",
+    featured: true,
+    span: "narrow",
+    stack: [
+      "Real-time AI",
+      "Streaming infrastructure",
+      "Reliability engineering",
+    ],
+    context:
+      "An enterprise AI platform streams its answers to users in real time. As the platform grew, four different AI experiences each handled that stream in their own way, which made every improvement slower and riskier than it needed to be.",
+    problem:
+      "The platform could not afford a single broken response. The goal was to rebuild the delivery layer behind four live AI experiences without users noticing anything except a faster, more reliable product.",
+    built: [
+      "One real-time delivery layer behind every AI experience, replacing four separate approaches with a single, consistent standard.",
+      "All four AI agent experiences moved onto the new layer at once, with no visible change for users.",
+      "Guaranteed output fidelity: every answer leaves the platform in exactly the shape the interface expects.",
+      "A foundation that lets the team launch new AI experiences in hours instead of rebuilding the plumbing each time.",
+    ],
+    architecture: {
+      caption: "Four AI experiences. One delivery layer. Zero disruption.",
+      layers: [
+        { label: "Experiences", nodes: ["4 AI agents"] },
+        {
+          label: "Delivery",
+          nodes: ["One real-time layer", "Consistent output"],
+        },
+        {
+          label: "Customer",
+          nodes: ["Instant streaming", "Identical answers"],
+        },
+        { label: "Platform", nodes: ["Faster launches", "Zero disruption"] },
+      ],
     },
+    decisions: [
+      {
+        title: "Invisible upgrades are the standard",
+        body: "The best infrastructure change is the one nobody has to think about. Every user kept the same experience while the entire delivery layer underneath them changed, which is exactly the point.",
+      },
+      {
+        title: "One standard beats four exceptions",
+        body: "Four different streaming approaches meant four places to fix and four ways to fail. Consolidating on one standard made the product easier to improve and impossible to drift apart.",
+      },
+      {
+        title: "Protect the experience, not just the code",
+        body: "The measure of success was not that the change shipped. It was that not one conversation broke, not one answer changed, and not one user noticed the transition.",
+      },
+    ],
+    results: [
+      {
+        value: "Zero",
+        label: "Interrupted conversations",
+        note: "through a platform-wide upgrade",
+      },
+      {
+        value: "100%",
+        label: "Answer consistency",
+        note: "same output before and after the upgrade",
+      },
+      {
+        value: "4",
+        label: "AI experiences upgraded at once",
+        note: "without a visible change",
+      },
+      {
+        value: "Live",
+        label: "In production",
+        note: "serving real users",
+      },
+    ],
+  },
+
+  {
+    slug: "workflow-builder-assistant",
+    index: "09",
+    title: "Agentic Workflow Builder",
+    kicker: "Describe the automation. Get a working workflow.",
+    summary:
+      "The platform's visual builder lets anyone assemble an automation on a canvas, but a blank canvas stops most people before they start. This assistant turns a plain-English description into a complete, valid, running workflow, with 10+ node types, branching logic and a layout anyone can read.",
+    year: "2026",
+    role: "Product and engineering lead",
+    status: "Live in the platform",
+    featured: true,
+    span: "wide",
+    stack: [
+      "Conversational AI",
+      "No-code automation",
+      "Visual workflow design",
+      "Guardrailed generation",
+    ],
+    context:
+      "Automation tools promise to put power in everyone's hands, then hand people a blank canvas and a library of nodes. The gap between an idea and a working workflow is where most automation projects die.",
+    problem:
+      "Generating a workflow is not a writing task. The result has to be a real automation the platform can run: the right nodes, the right connections, every branch resolved, and a layout a non-engineer can understand at a glance.",
+    built: [
+      "A plain-English assistant that turns a business requirement into a complete multi-step automation in seconds.",
+      "A library of 10+ node types covering the work most teams need: triggers, actions, decisions, approvals, integrations and more.",
+      "Automatic branching and decision logic, so the workflow handles real business rules instead of a single happy path.",
+      "An auto-arranged canvas with clear colour bands, labelled decisions and visible end points, so the workflow reads like a process map.",
+      "File and document inputs that let the assistant build from the material the user already has.",
+      "Plain-English guidance when something needs changing, so the user can fix it without learning the engine's language.",
+    ],
+    architecture: {
+      caption: "A sentence in. A complete, runnable automation out.",
+      layers: [
+        { label: "Describe", nodes: ["Plain English", "Files and documents"] },
+        {
+          label: "Design",
+          nodes: ["AI workflow architect", "10+ node types", "Branch logic"],
+        },
+        {
+          label: "Validate",
+          nodes: ["Every node runnable", "Every path resolved"],
+        },
+        {
+          label: "Visualise",
+          nodes: ["Readable layout", "Clear decisions", "Defined end points"],
+        },
+        { label: "Run", nodes: ["A working automation"] },
+      ],
+    },
+    decisions: [
+      {
+        title: "Guardrails make it trustworthy",
+        body: "The assistant can only build with nodes the platform can run. That constraint is what makes the output reliable: every workflow it creates is a workflow the business can use.",
+      },
+      {
+        title: "A workflow has to be readable",
+        body: "A technically valid graph that looks like a pile of boxes has not solved anyone's problem. The layout, labels and colour bands are part of the product, because a process only gets adopted when people can understand it.",
+      },
+      {
+        title: "Plain English at both ends",
+        body: "The user describes the work in plain English, and the product answers in plain English when something needs attention. No internal vocabulary, no error codes, no support ticket.",
+      },
+    ],
+    results: [
+      {
+        value: "End-to-end",
+        label: "Automation from one sentence",
+        note: "triggers, actions, decisions, approvals",
+      },
+      {
+        value: "10+",
+        label: "Node types, ready to use",
+        note: "the building blocks of real business logic",
+      },
+      {
+        value: "Minutes",
+        label: "From an idea to a working workflow",
+        note: "no technical skill required",
+      },
+      {
+        value: "Zero",
+        label: "Code the user has to write",
+        note: "plain English in, working automation out",
+      },
+    ],
+  },
+
+  {
+    slug: "ingskills",
+    index: "10",
+    title: "InGSkills",
+    kicker: "The playbook behind 100+ production AI capabilities",
+    summary:
+      "A library of 100+ production-ready skills for building agentic AI platforms: orchestration, cost control, retrieval, security, data and integrations. Each one is a self-contained playbook a team can drop into a new build and ship faster.",
+    year: "2026",
+    role: "Creator and systems architect",
+    status: "In active use",
+    featured: false,
+    span: "narrow",
+    stack: [
+      "Agentic AI",
+      "Platform engineering",
+      "Reusable capabilities",
+      "AI security",
+    ],
+    context:
+      "Every serious AI platform relearns the same lessons: how to orchestrate agents, control cost, secure a gateway, index knowledge and keep a multi-tenant system from leaking. That judgment is usually trapped in one engineer's head or one project's code.",
+    problem:
+      "Most technical documentation explains how something works. It does not explain the constraint that forced the design, or how to apply the pattern when the next project looks different. A library that only teaches steps does not make the next build faster.",
+    built: [
+      "100+ production skills covering the full stack of an agentic platform: agent orchestration, LLM cost accounting, retrieval, integrations, security and data architecture.",
+      "A consistent playbook for every skill: when to use it, the outcome it delivers, the constraint behind the design, a complete implementation and the rules that transfer.",
+      "Four priority tiers that put the highest-leverage capabilities first, so a new platform starts with orchestration and cost control instead of niche details.",
+      "Self-contained files with zero shared dependencies, so any capability can be dropped into any project and work on its own.",
+      "Deep coverage of the areas that usually break AI platforms: gateway security, tamper-evident audit trails, partitioned audit data, rate limiting and failure isolation.",
+    ],
+    architecture: {
+      caption:
+        "Hard-won judgment, distilled into capabilities a team can deploy.",
+      layers: [
+        { label: "Experience", nodes: ["Real platform builds"] },
+        {
+          label: "Distil",
+          nodes: ["Pattern + constraint", "Repeatable playbook"],
+        },
+        {
+          label: "Library",
+          nodes: ["100+ capabilities", "Four priority tiers"],
+        },
+        { label: "Deploy", nodes: ["One file", "Zero dependencies"] },
+        {
+          label: "Outcome",
+          nodes: ["Faster launches", "Fewer repeated mistakes"],
+        },
+      ],
+    },
+    decisions: [
+      {
+        title: "Teach the judgment, not the steps",
+        body: "Every pattern exists because something forced it: a cost ceiling, a security risk, a scale limit. Naming that constraint is what lets a team apply the capability correctly when their situation is not identical.",
+      },
+      {
+        title: "Make every capability standalone",
+        body: "A library is only useful if a team can take one piece without adopting the whole system. Each skill works on its own, so the value is immediate and the integration cost is zero.",
+      },
+      {
+        title: "Lead with what matters most",
+        body: "A flat list treats orchestration and a minor style choice as equally important. Priority tiers tell a team exactly what to build first, which is what turns a library into a launch advantage.",
+      },
+    ],
+    results: [
+      {
+        value: "100+",
+        label: "Production-ready capabilities",
+        note: "orchestration, cost, retrieval, security",
+      },
+      {
+        value: "Zero",
+        label: "Integration work to use one",
+        note: "self-contained by design",
+      },
+      {
+        value: "Day one",
+        label: "A proven starting point",
+        note: "orchestration and cost control first",
+      },
+      {
+        value: "Weeks",
+        label: "Cut from every new platform build",
+        note: "start from a proven playbook",
+      },
+    ],
   },
 
   {

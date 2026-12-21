@@ -50,7 +50,7 @@ export default function OpengraphImage() {
             lineHeight: 1.05,
           }}
         >
-          Shabbir Ezzuddin
+          Shabbir
         </div>
         <div
           style={{
@@ -61,7 +61,7 @@ export default function OpengraphImage() {
             lineHeight: 1.05,
           }}
         >
-          Malegaonwala
+          Ezzuddin
         </div>
         <div
           style={{
