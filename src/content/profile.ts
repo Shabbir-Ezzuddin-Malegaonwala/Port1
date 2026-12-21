@@ -1,13 +1,11 @@
 import type { Capability, Metric } from "@/lib/types";
 
 export const profile = {
-  fullName: "Shabbir Malegaonwala",
-  /** Full legal name, used only in the footer copyright line. */
-  legalName: "Shabbir Shk.Ezzuddin Malegaonwala",
+  /** Public professional name, used everywhere on the site. */
+  fullName: "Shabbir Ezzuddin",
   firstName: "Shabbir",
-  accentName: "Malegaonwala",
   initials: "SEM",
-  role: "AI Engineer",
+  role: "AI Engineer & Forward Deployed Engineer",
   roleLong: "AI Engineer · Generative AI · Agentic AI · Enterprise Automation",
   location: "Dubai, United Arab Emirates",
   timezone: "Asia/Dubai",
@@ -15,9 +13,8 @@ export const profile = {
   availabilityLine:
     "Open to full-time AI Engineer roles, and new projects and consulting work",
 
-  headline: "AI systems that run the work.",
-  subhead:
-    "I'm a Dubai-based AI Engineer working across generative AI, agentic AI and forward deployed engineering. I design and build AI agents, enterprise automation and AI-native software that turn repetitive work into outcomes, live in production and built to scale.",
+  pitch:
+    "From AI agents and enterprise automation to full-stack applications — transforming business requirements into practical technology solutions.",
 
   /** Used for meta description and the about intro. Humanised, first person, no em-dashes. */
   bio: [
@@ -30,7 +27,7 @@ export const profile = {
   email: "shabbirmalegaon786@gmail.com",
   github: "https://github.com/Shabbir-Ezzuddin-Malegaonwala",
   linkedin: "https://www.linkedin.com/in/shabbir-malegaonwala-950546267/",
-  instagram: "https://www.instagram.com/mwshabbir",
+  resume: "/resume.pdf",
   ctaHref:
     "mailto:shabbirmalegaon786@gmail.com?subject=New%20project&body=Hi%20Shabbir%2C%0A%0AHere%20is%20what%20I%20need%3A%0A%0A",
   ctaLabel: "Start a project",

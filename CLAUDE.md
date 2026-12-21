@@ -60,7 +60,7 @@ scrolling moves the camera between them.
   `data-station` order must match it. A new stop also needs a place in the room (the `*_X`
   constants), a case in `markFor` and one in `viewFor`. Look stations up with `stationIndex()`,
   never by number.
-- `studio/character.ts` is him, `studio/agents.ts` the six robot workers (three on the track at a
+- `studio/character.ts` is him, `studio/agents.ts` the six capability robots (three on the track at a
   time, one baked vertex-coloured mesh per solid part), `studio/sky.ts` the window's 60 second
   day. Daylight there is capped, and dimmed on the left, so the copy keeps AA contrast.
 - `sections/Intro.tsx` is the opening flight: WebP frames in `public/intro/{wide,tall}` that play by

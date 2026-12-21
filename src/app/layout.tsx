@@ -79,7 +79,7 @@ const PERSON_SCHEMA = {
     addressLocality: "Dubai",
     addressCountry: "AE",
   },
-  sameAs: [profile.github, profile.linkedin, profile.instagram],
+  sameAs: [profile.github, profile.linkedin],
   alumniOf: [
     { "@type": "CollegeOrUniversity", name: "MIT World Peace University" },
     { "@type": "CollegeOrUniversity", name: "Tilak Maharashtra Vidyapeeth" },

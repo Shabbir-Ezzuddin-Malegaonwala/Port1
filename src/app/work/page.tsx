@@ -12,6 +12,15 @@ export const metadata = pageMetadata({
   path: "/work",
 });
 
+/** The lead case studies, in the order a visitor should meet them. */
+const PRIORITY = 5;
+
+/** An odd last card in the two-column grid sits centred instead of leaving a hole. */
+const lone = (i: number, count: number) =>
+  i === count - 1 && count % 2
+    ? "md:col-span-2 md:mx-auto md:w-[calc(50%-0.625rem)]"
+    : undefined;
+
 export default function WorkPage() {
   return (
     <>
@@ -36,8 +45,28 @@ export default function WorkPage() {
 
       <PageBody>
         <div className="grid gap-5 md:grid-cols-2">
-          {caseStudies.map((study, i) => (
-            <Reveal key={study.slug} delay={i * 0.05}>
+          {caseStudies.slice(0, PRIORITY).map((study, i) => (
+            <Reveal
+              key={study.slug}
+              delay={i * 0.05}
+              className={lone(i, PRIORITY)}
+            >
+              <WorkCard study={study} />
+            </Reveal>
+          ))}
+        </div>
+
+        <div className="mt-20 flex items-center gap-4">
+          <h2 className="hud text-gold">More case studies</h2>
+          <span className="rule-fade flex-1" aria-hidden />
+        </div>
+        <div className="mt-8 grid gap-5 md:grid-cols-2">
+          {caseStudies.slice(PRIORITY).map((study, i) => (
+            <Reveal
+              key={study.slug}
+              delay={i * 0.05}
+              className={lone(i, caseStudies.length - PRIORITY)}
+            >
               <WorkCard study={study} />
             </Reveal>
           ))}
@@ -45,12 +74,12 @@ export default function WorkPage() {
 
         <section className="mt-28">
           <div className="flex items-center gap-4">
-            <span className="hud text-gold">Also</span>
+            <span className="hud text-gold">Archive</span>
             <span className="rule-fade flex-1" aria-hidden />
           </div>
 
           <h2 className="mt-6 text-[clamp(1.75rem,3.6vw,2.5rem)] font-semibold tracking-[-0.03em]">
-            More products and
+            Earlier projects and
             <span className="accent"> experiments</span>
           </h2>
 

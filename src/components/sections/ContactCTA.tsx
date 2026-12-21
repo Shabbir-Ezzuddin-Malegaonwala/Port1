@@ -1,10 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight, Mail } from "lucide-react";
-import {
-  GithubIcon,
-  InstagramIcon,
-  LinkedinIcon,
-} from "@/components/ui/BrandIcons";
+import { GithubIcon, LinkedinIcon } from "@/components/ui/BrandIcons";
 import { Station } from "@/components/studio/Station";
 import { Reveal } from "@/components/ui/Reveal";
 import { profile } from "@/content/profile";
@@ -63,15 +59,6 @@ export function ContactCTA() {
             className="grid size-11 place-items-center text-muted transition-colors hover:bg-ink/8 hover:text-ink"
           >
             <LinkedinIcon className="size-4.5" />
-          </a>
-          <a
-            href={profile.instagram}
-            target="_blank"
-            rel="noreferrer"
-            aria-label="Instagram"
-            className="grid size-11 place-items-center text-muted transition-colors hover:bg-ink/8 hover:text-ink"
-          >
-            <InstagramIcon className="size-4.5" />
           </a>
         </div>
       </Reveal>

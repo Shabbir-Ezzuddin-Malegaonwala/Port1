@@ -61,7 +61,7 @@ export function StatusChip() {
       />
       <span className="overflow-hidden">
         <span className="-ml-6 flex flex-wrap gap-y-1">
-          <Segment className="text-ink/70">Open for projects</Segment>
+          <Segment className="text-ink/70">Available immediately</Segment>
           <Segment>{profile.location}</Segment>
           {/* The clock is decoration: dropped on narrow screens, and
               aria-hidden because a ticking time read aloud is noise. */}
