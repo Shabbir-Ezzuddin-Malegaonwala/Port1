@@ -1,4 +1,6 @@
-/** Explicit per-case-study cover photo, hand-picked to match each product's subject. */
+import { hasAsset, resolveImage } from "@/lib/assets";
+
+/** Stock cover photo per case study, used until its commissioned cover is ready. */
 const COVER_IMAGE_BY_SLUG: Record<string, string> = {
   furat: "furat",
   "jordan-valuation-engine": "jordan",
@@ -14,20 +16,31 @@ const COVER_IMAGE_BY_SLUG: Record<string, string> = {
   "loopr-finance-dashboard": "loopr",
 };
 
-export function coverImagePath(slug: string): string {
-  const file = COVER_IMAGE_BY_SLUG[slug];
-  return `/covers/themed/${file}.jpg`;
-}
+export type Cover = {
+  src: string;
+  /** Stock photos are desaturated to sit in the palette; commissioned covers are graded already. */
+  stock: boolean;
+  className: string;
+};
 
-/**
- * The dubai-ops photo is a real control-room shot with "esa" wall logos
- * visible at the left/right edges of the frame — someone else's logo, used
- * decoratively, not a literal depiction of the client's own control room.
- * A tighter, centred crop (scaled up slightly beyond object-fit: cover's
- * natural crop) keeps both edges out of frame instead of just one.
- */
-export function coverImageClassName(slug: string): string {
-  return slug === "dubai-operations-platform"
-    ? "object-cover object-center scale-125"
-    : "object-cover object-center";
+export function coverImage(slug: string): Cover {
+  const id = `cover-${slug}`;
+  const asset = hasAsset(id) ? resolveImage(id) : null;
+  if (asset?.ready) {
+    return {
+      src: asset.src,
+      stock: false,
+      className: "object-cover object-center",
+    };
+  }
+  return {
+    src: asset?.src ?? `/covers/themed/${COVER_IMAGE_BY_SLUG[slug]}.jpg`,
+    stock: true,
+    // The dubai-ops stock photo shows another company's wall logos at both
+    // edges; a tighter centred crop keeps them out of frame.
+    className:
+      slug === "dubai-operations-platform"
+        ? "object-cover object-center scale-125"
+        : "object-cover object-center",
+  };
 }

@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { motion } from "framer-motion";
-import { coverImageClassName, coverImagePath } from "@/lib/cover";
+import { coverImage } from "@/lib/cover";
 import { cn } from "@/lib/utils";
 import type { CaseStudy } from "@/lib/types";
 
@@ -14,6 +14,7 @@ const MotionLink = motion.create(Link);
 
 /** Grid span is owned by the parent; the card only fills what it is given. */
 export function WorkCard({ study }: { study: CaseStudy }) {
+  const cover = coverImage(study.slug);
   return (
     <MotionLink
       href={`/work/${study.slug}`}
@@ -22,7 +23,7 @@ export function WorkCard({ study }: { study: CaseStudy }) {
     >
       <div className="relative mb-7 aspect-[16/10] overflow-hidden rounded-[calc(var(--radius-card)-8px)] border border-hairline">
         <Image
-          src={study.screenshot?.src ?? coverImagePath(study.slug)}
+          src={study.screenshot?.src ?? cover.src}
           alt={study.screenshot?.alt ?? ""}
           fill
           sizes="(min-width: 1024px) 50vw, 100vw"
@@ -30,8 +31,8 @@ export function WorkCard({ study }: { study: CaseStudy }) {
             study.screenshot
               ? "object-cover object-top"
               : cn(
-                  coverImageClassName(study.slug),
-                  "grayscale contrast-[0.92] brightness-[0.6]",
+                  cover.className,
+                  cover.stock && "grayscale contrast-[0.92] brightness-[0.6]",
                 )
           }
         />

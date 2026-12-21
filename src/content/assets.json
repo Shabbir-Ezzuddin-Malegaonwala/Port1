@@ -1,0 +1,131 @@
+{
+  "about-portrait": {
+    "brief": "A3",
+    "status": "pending",
+    "file": "/assets/portrait/about-portrait.webp",
+    "size": [1080, 1350],
+    "maxKB": 180,
+    "crop": { "aspect": [4, 5], "centerX": 0.68, "centerY": 0.5 },
+    "placement": "About page, story section, right-hand portrait panel (4:5)",
+    "alt": "Shabbir Ezzuddin, AI Engineer, studio portrait",
+    "fallback": {
+      "file": "/portrait-about.webp",
+      "size": [514, 643],
+      "alt": "Shabbir outdoors"
+    }
+  },
+  "share-card": {
+    "brief": "A3",
+    "status": "pending",
+    "file": "/assets/portrait/share-card.jpg",
+    "size": [1200, 630],
+    "maxKB": 250,
+    "crop": { "aspect": [1200, 630], "centerX": 0.5, "centerY": 0.42 },
+    "placement": "Social share card background; text sits on the left 55%, face on the right",
+    "fallback": {
+      "note": "Text-only card; the right 45% stays clear for the portrait"
+    }
+  },
+  "cover-dubai-operations-platform": {
+    "brief": "A9",
+    "status": "pending",
+    "file": "/assets/covers/dubai-operations-platform.webp",
+    "size": [2400, 1500],
+    "maxKB": 220,
+    "crop": { "aspect": [16, 10], "centerX": 0.5, "centerY": 0.5 },
+    "placement": "Work card (16:10) and case-study banner (centre 3:1 band)",
+    "fallback": { "file": "/covers/themed/dubai-ops.jpg", "size": [960, 640] }
+  },
+  "cover-llm-cost-optimisation": {
+    "brief": "A9",
+    "status": "pending",
+    "file": "/assets/covers/llm-cost-optimisation.webp",
+    "size": [2400, 1500],
+    "maxKB": 220,
+    "crop": { "aspect": [16, 10], "centerX": 0.5, "centerY": 0.5 },
+    "placement": "Work card (16:10) and case-study banner (centre 3:1 band)",
+    "fallback": { "file": "/covers/themed/ai-cost.jpg", "size": [960, 640] }
+  },
+  "cover-sse-event-centralisation": {
+    "brief": "A9",
+    "status": "pending",
+    "file": "/assets/covers/sse-event-centralisation.webp",
+    "size": [2400, 1500],
+    "maxKB": 220,
+    "crop": { "aspect": [16, 10], "centerX": 0.5, "centerY": 0.5 },
+    "placement": "Work card (16:10) and case-study banner (centre 3:1 band)",
+    "fallback": { "file": "/covers/themed/realtime-ai.jpg", "size": [960, 640] }
+  },
+  "cover-workflow-builder-assistant": {
+    "brief": "A9",
+    "status": "pending",
+    "file": "/assets/covers/workflow-builder-assistant.webp",
+    "size": [2400, 1500],
+    "maxKB": 220,
+    "crop": { "aspect": [16, 10], "centerX": 0.5, "centerY": 0.5 },
+    "placement": "Work card (16:10) and case-study banner (centre 3:1 band)",
+    "fallback": { "file": "/covers/themed/workflow.jpg", "size": [960, 640] }
+  },
+  "cover-ingskills": {
+    "brief": "A9",
+    "status": "pending",
+    "file": "/assets/covers/ingskills.webp",
+    "size": [2400, 1500],
+    "maxKB": 220,
+    "crop": { "aspect": [16, 10], "centerX": 0.5, "centerY": 0.5 },
+    "placement": "Work card (16:10) and case-study banner (centre 3:1 band)",
+    "fallback": { "file": "/covers/themed/ingskills.jpg", "size": [960, 640] }
+  },
+  "avatar-head": {
+    "brief": "A5",
+    "status": "pending",
+    "file": "/studio/avatar-head.webp",
+    "size": [1536, 1024],
+    "maxKB": 200,
+    "placement": "3D avatar head texture (cylinder unwrap). Built by hand from six reference photos; not cut by the script",
+    "sourceOnly": [
+      "avatar-ref-front",
+      "avatar-ref-left45",
+      "avatar-ref-left90",
+      "avatar-ref-right45",
+      "avatar-ref-right90",
+      "avatar-ref-back"
+    ]
+  },
+  "window-dusk": {
+    "brief": "A2",
+    "status": "pending",
+    "file": "/assets/studio/window-dusk.webp",
+    "size": [4096, 1536],
+    "maxKB": 450,
+    "placement": "3D office window plate behind the desk; centre 1536 square must work on phones",
+    "fallback": { "note": "Skyline drawn in code (sky.ts, textures.ts)" }
+  },
+  "mat-walnut-desk": {
+    "brief": "A7",
+    "status": "pending",
+    "file": "/assets/studio/mat-walnut-desk.webp",
+    "size": [2048, 2048],
+    "maxKB": 350,
+    "placement": "3D desk top, seamless tile",
+    "fallback": { "note": "Flat colour material in createStudio.ts" }
+  },
+  "mat-fluted-oak-wall": {
+    "brief": "A7",
+    "status": "pending",
+    "file": "/assets/studio/mat-fluted-oak-wall.webp",
+    "size": [2048, 2048],
+    "maxKB": 350,
+    "placement": "3D wall slats, seamless tile",
+    "fallback": { "note": "Flat colour material in createStudio.ts" }
+  },
+  "mat-floor-travertine": {
+    "brief": "A7",
+    "status": "pending",
+    "file": "/assets/studio/mat-floor-travertine.webp",
+    "size": [2048, 2048],
+    "maxKB": 350,
+    "placement": "3D floor, seamless tile",
+    "fallback": { "note": "Flat colour material in createStudio.ts" }
+  }
+}
