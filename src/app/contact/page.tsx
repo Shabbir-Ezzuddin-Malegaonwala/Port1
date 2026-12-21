@@ -1,9 +1,5 @@
-import { ArrowUpRight, FileText, Mail } from "lucide-react";
-import {
-  GithubIcon,
-  InstagramIcon,
-  LinkedinIcon,
-} from "@/components/ui/BrandIcons";
+import { ArrowUpRight, Download, FileText, Mail } from "lucide-react";
+import { GithubIcon, LinkedinIcon } from "@/components/ui/BrandIcons";
 import { PageBody, PageHero } from "@/components/studio/PageHero";
 import { CopyEmail } from "@/components/ui/CopyEmail";
 import { Reveal } from "@/components/ui/Reveal";
@@ -33,11 +29,11 @@ const CHANNELS = [
     note: "Profile, updates and recommendations",
   },
   {
-    label: "Instagram",
-    value: "@mwshabbir",
-    href: profile.instagram,
-    Icon: InstagramIcon,
-    note: "Behind the scenes, less filtered",
+    label: "CV",
+    value: "Shabbir Ezzuddin, PDF",
+    href: profile.resume,
+    Icon: Download,
+    note: "The latest version, ready to share",
   },
   {
     label: "Start a project",

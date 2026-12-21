@@ -28,8 +28,8 @@ export const stageContent: Pick<
   ),
   code: [
     profile.fullName,
-    profile.role,
-    "Generative AI",
+    "AI Engineer",
+    "Forward Deployed Engineer",
     "Agentic AI",
     "Enterprise Automation",
     "Dubai, UAE",

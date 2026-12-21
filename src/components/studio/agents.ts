@@ -97,7 +97,7 @@ const tip = (x: number, y: number, r = 0.014): Part => [new THREE.SphereGeometry
 
 const specs = (): Spec[] => [
   {
-    name: "Front-end",
+    name: "AI-native software",
     tone: 0x8fc0ff,
     // A wide, flat head, like a display.
     head: [[rounded(0.31, 0.19, 0.17, 0.035), SHELL, [0, 0, 0]], antenna(0, 0.07)],
@@ -116,7 +116,7 @@ const specs = (): Spec[] => [
     ],
   },
   {
-    name: "Back-end",
+    name: "Systems integration",
     tone: 0x86e3b1,
     // Square and low, with a pair of antennas.
     head: [[rounded(0.25, 0.16, 0.22, 0.02), SHELL, [0, -0.01, 0]], antenna(-0.085, 0.11, 0.07), antenna(0.085, 0.11, 0.07)],
@@ -144,7 +144,7 @@ const specs = (): Spec[] => [
     },
   },
   {
-    name: "Database",
+    name: "Generative AI & LLMs",
     tone: 0xffcf7d,
     // A drum of a head, capped like a storage cylinder.
     head: [
@@ -157,7 +157,7 @@ const specs = (): Spec[] => [
     propGlow: [0, 1].map((i): Part => [cyl(0.097, 0.097, 0.02, 32), 0xffffff, [0, -0.0375 + i * 0.075, 0]]),
   },
   {
-    name: "Data analytics",
+    name: "Data intelligence",
     tone: 0xc4a2ff,
     // A domed head with a row of rising rods.
     head: [
@@ -187,7 +187,7 @@ const specs = (): Spec[] => [
     },
   },
   {
-    name: "Digital marketing",
+    name: "Agentic AI",
     tone: 0xff9d7a,
     // A tall, narrow head under a broadcast ring.
     head: [[new THREE.CapsuleGeometry(0.105, 0.07, 8, 26), SHELL, [0, 0.01, 0]], antenna(0, 0.05, 0.145)],
@@ -204,7 +204,7 @@ const specs = (): Spec[] => [
     propGlow: [[new THREE.TorusGeometry(0.095, 0.007, 8, 32), 0xffffff, [0, 0.02, 0.156]]],
   },
   {
-    name: "Photo & video",
+    name: "Workflow automation",
     tone: 0xfff1d6,
     // A round head wearing headphones.
     head: [
