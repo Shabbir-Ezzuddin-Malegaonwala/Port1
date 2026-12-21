@@ -8,7 +8,7 @@ import { ArchitectureDiagram } from "@/components/work/ArchitectureDiagram";
 import { Reveal } from "@/components/ui/Reveal";
 import { caseStudies, getCaseStudy } from "@/content/work";
 import { profile } from "@/content/profile";
-import { coverImageClassName, coverImagePath } from "@/lib/cover";
+import { coverImage } from "@/lib/cover";
 import { clipDescription, pageMetadata } from "@/lib/metadata";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { PERSON_ID, WEBSITE_ID, breadcrumbSchema } from "@/lib/schema";
@@ -39,6 +39,7 @@ export default async function CaseStudyPage({
   const { slug } = await params;
   const study = getCaseStudy(slug);
   if (!study) notFound();
+  const cover = coverImage(study.slug);
 
   const next =
     caseStudies[(caseStudies.indexOf(study) + 1) % caseStudies.length];
@@ -131,13 +132,13 @@ export default async function CaseStudyPage({
           <div aria-hidden className="panel relative p-3">
             <div className="relative aspect-[3/1] overflow-hidden rounded-[calc(var(--radius-card)-12px)]">
               <Image
-                src={coverImagePath(study.slug)}
+                src={cover.src}
                 alt=""
                 fill
                 sizes="(min-width: 1400px) 1296px, 100vw"
                 className={cn(
-                  coverImageClassName(study.slug),
-                  "grayscale contrast-[0.92] brightness-[1.12]",
+                  cover.className,
+                  cover.stock && "grayscale contrast-[0.92] brightness-[1.12]",
                 )}
                 priority
               />
