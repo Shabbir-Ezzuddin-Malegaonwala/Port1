@@ -5,8 +5,8 @@ import { profile } from "@/content/profile";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
-  title: "Resume",
-  description: `View ${profile.fullName}'s resume.`,
+  title: "Resume: AI Engineer CV",
+  description: `The CV of ${profile.fullName}, AI Engineer and Forward Deployed Engineer in Dubai: experience, projects, skills and education.`,
   path: "/resume",
 });
 

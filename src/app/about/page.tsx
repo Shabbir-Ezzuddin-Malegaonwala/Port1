@@ -8,11 +8,13 @@ import { TapScale } from "@/components/ui/TapScale";
 import { profile } from "@/content/profile";
 import { achievements, education, languages } from "@/content/career";
 import { pageMetadata } from "@/lib/metadata";
+import { JsonLd } from "@/components/ui/JsonLd";
+import { profilePageSchema } from "@/lib/schema";
 
 export const metadata = pageMetadata({
-  title: "About",
+  title: "About: AI Engineer in Dubai",
   description:
-    "My story: a Dubai-based AI Engineer building generative AI, agentic AI and enterprise automation that remove repetitive work and deliver measurable outcomes.",
+    "About Shabbir Ezzuddin, an AI Engineer and Forward Deployed Engineer in Dubai: background, education and how he turns business requirements into working AI.",
   path: "/about",
 });
 
@@ -38,6 +40,7 @@ const PRINCIPLES = [
 export default function AboutPage() {
   return (
     <>
+      <JsonLd data={profilePageSchema("/about", `About ${profile.fullName}`)} />
       <PageHero station="proof">
         <header>
           <div className="flex items-center gap-4">

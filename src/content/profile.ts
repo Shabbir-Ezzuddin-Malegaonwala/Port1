@@ -3,6 +3,13 @@ import type { Capability, Metric } from "@/lib/types";
 export const profile = {
   /** Public professional name, used everywhere on the site. */
   fullName: "Shabbir Ezzuddin",
+  /** Full legal name, for search engines joining up profiles. */
+  alternateName: "Shabbir Ezzuddin Malegaonwala",
+  /** Studio portrait, used in structured data. */
+  photo: "/shabbir-ezzuddin.jpg",
+  /** Home page and site-wide search description, under 160 characters. */
+  metaDescription:
+    "Shabbir Ezzuddin is an AI Engineer and Forward Deployed Engineer in Dubai, building agentic AI, LLM applications, enterprise automation and full-stack software.",
   firstName: "Shabbir",
   initials: "SEM",
   role: "AI Engineer & Forward Deployed Engineer",

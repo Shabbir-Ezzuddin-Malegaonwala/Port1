@@ -3,6 +3,10 @@ import type { CaseStudy, SideProject } from "@/lib/types";
 export const caseStudies: CaseStudy[] = [
   {
     slug: "furat",
+    metaTitle: "FURAT: AI Business Automation Platform",
+    metaDescription:
+      "FURAT runs invoicing, inventory, sales and marketing for small businesses from one Telegram chat, turning photos and voice notes into business records.",
+    updated: "2026-12-21",
     index: "01",
     title: "FURAT",
     kicker: "The whole business, run from one chat",
@@ -123,6 +127,10 @@ export const caseStudies: CaseStudy[] = [
 
   {
     slug: "dubai-operations-platform",
+    metaTitle: "Dubai Operations Platform: Workflow Automation",
+    metaDescription:
+      "A role-based operations platform for a Dubai fabrication business: order-to-billing workflow, approval gates and audit trail on React, Bun and PostgreSQL.",
+    updated: "2026-12-21",
     index: "02",
     title: "Dubai Operations Platform",
     kicker: "Nine roles. One platform. Zero handoff chaos.",
@@ -230,6 +238,10 @@ export const caseStudies: CaseStudy[] = [
 
   {
     slug: "buddyai-platform",
+    metaTitle: "BuddyAI: Agentic AI Platform with LangGraph",
+    metaDescription:
+      "BuddyAI is an agentic AI platform built with LangGraph: streamed chat, web search, user accounts and payments, delivered as Docker microservices.",
+    updated: "2026-12-21",
     index: "03",
     title: "BuddyAI",
     kicker: "A conversational AI foundation built to scale",
@@ -360,14 +372,18 @@ export const caseStudies: CaseStudy[] = [
 
   {
     slug: "nexadesk",
+    metaTitle: "NexaDesk: AI Support Ticket Triage",
+    metaDescription:
+      "NexaDesk is a multi-tenant AI support desk that triages tickets and streams draft replies, built with Next.js, FastAPI and Llama 3.3 on Groq. Live demo.",
+    updated: "2026-12-21",
     index: "04",
     title: "NexaDesk",
     kicker: "Support that triages itself",
     summary:
-      "An AI support desk that reads every incoming ticket, sets its priority and category, and drafts the reply before an agent opens it. Multi-tenant from the ground up, so every organisation's conversations stay private. Live and serving support teams.",
+      "An AI support desk that reads every incoming ticket, sets its priority and category, and drafts the reply before an agent opens it. Multi-tenant from the ground up, so every organisation's conversations stay private. Running as a public live demo.",
     year: "2026",
-    role: "Design and delivery lead",
-    status: "Live SaaS",
+    role: "Sole developer, design to deployment",
+    status: "Live demo",
     featured: true,
     span: "half",
     stack: [
@@ -450,8 +466,8 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         value: "Live",
-        label: "Multi-tenant SaaS",
-        note: "serving support teams",
+        label: "Public demo",
+        note: "multi-tenant, open to try",
       },
     ],
     screenshot: {
@@ -459,6 +475,10 @@ export const caseStudies: CaseStudy[] = [
       alt: "NexaDesk showing a suggested reply to a support ticket",
     },
     links: [
+      {
+        label: "Try the live demo",
+        href: "https://nexadesk-frontend.onrender.com",
+      },
       {
         label: "Explore the project",
         href: "https://github.com/Shabbir-Ezzuddin-Malegaonwala/NexaDesk",
@@ -468,14 +488,18 @@ export const caseStudies: CaseStudy[] = [
 
   {
     slug: "stockpilot",
+    metaTitle: "StockPilot: AI Inventory and Procurement",
+    metaDescription:
+      "StockPilot is a multi-tenant AI inventory prototype with four user roles and streamed procurement reports, built on Next.js, Elysia, FastAPI and PostgreSQL.",
+    updated: "2026-12-21",
     index: "05",
     title: "StockPilot",
     kicker: "Know what to reorder, and why",
     summary:
-      "An AI inventory and procurement platform that tells each role what to reorder, what it will cost and why it matters, before a shortage reaches the customer. Multi-tenant, role-aware and live.",
+      "An AI inventory and procurement platform that tells each role what to reorder, what it will cost and why it matters, before a shortage reaches the customer. Multi-tenant and role-aware, built as a working prototype.",
     year: "2026",
-    role: "Design and delivery lead",
-    status: "Live SaaS",
+    role: "Sole developer, design to build",
+    status: "Working prototype",
     featured: true,
     span: "half",
     stack: [
