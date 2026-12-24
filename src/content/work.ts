@@ -1,8 +1,9 @@
-import type { CaseStudy, SideProject } from "@/lib/types";
+import type { CaseStudy, ProjectCategory, SideProject } from "@/lib/types";
 
 export const caseStudies: CaseStudy[] = [
   {
     slug: "furat",
+    category: "SaaS & Product Development",
     metaTitle: "FURAT: AI Business Automation Platform",
     metaDescription:
       "FURAT runs invoicing, inventory, sales and marketing for small businesses from one Telegram chat, turning photos and voice notes into business records.",
@@ -127,6 +128,7 @@ export const caseStudies: CaseStudy[] = [
 
   {
     slug: "dubai-operations-platform",
+    category: "Enterprise Automation",
     metaTitle: "Dubai Operations Platform: Workflow Automation",
     metaDescription:
       "A role-based operations platform for a Dubai fabrication business: order-to-billing workflow, approval gates and audit trail on React, Bun and PostgreSQL.",
@@ -237,12 +239,158 @@ export const caseStudies: CaseStudy[] = [
   },
 
   {
+    slug: "rfq-purchase-order-automation",
+    category: "Enterprise Automation",
+    metaTitle: "Intelligent RFQ-to-Purchase Order Automation",
+    metaDescription:
+      "A 55-step agentic AI workflow that reads RFQ emails, prices every line, waits for suppliers, routes quotes for approval and issues purchase orders for a maritime supply trader.",
+    updated: "2026-12-24",
+    index: "03",
+    title: "Intelligent RFQ-to-Purchase Order Automation",
+    kicker: "From inbox to purchase order, on autopilot",
+    summary:
+      "A 55-step AI workflow for a maritime supply trading company. It reads every incoming email, recognises what it is, prices each request from stock, history or live supplier replies, and turns a customer's yes into supplier purchase orders, with a person approving every quote.",
+    year: "2026",
+    role: "Enterprise AI platform team",
+    status: "Tested end to end",
+    featured: true,
+    span: "wide",
+    stack: [
+      "Agentic workflow",
+      "Email intelligence",
+      "Procurement automation",
+      "Human-in-the-loop",
+      "Document generation",
+      "Audit trail",
+    ],
+    context:
+      "A maritime supply trader sits between vessel operators who need parts and consumables, and the suppliers who carry them. Every request for quotation arrived by email and was handled by hand: read the message, log it in a spreadsheet, check stock, chase suppliers for prices, build the quote, get it approved, then draft a purchase order for each supplier once the customer said yes.",
+    problem:
+      "Quotes took hours or days, requests slipped through the inbox, and nobody could see where a deal stood. The business needed one system that understands an email the moment it lands, prices every line correctly, waits for suppliers without losing the thread, and still keeps a person in control of every quote that leaves the company.",
+    built: [
+      "Intelligent email classification: every message in the shared inbox is read by an AI agent and routed as a new RFQ, an order confirmation, a supplier response or other mail.",
+      "RFQ processing that extracts each requested item, matches the customer, and checks warehouse stock and recent supplier prices line by line.",
+      "Three pricing paths decided per request: quote straight from stock, quote from a recent supplier price, or send a supplier inquiry and wait for the reply.",
+      "Supplier response handling: replies carry a reference token, so each answer is matched to the exact paused request, prices are stored, and the waiting quote resumes on its own.",
+      "Human-in-the-loop approval: every priced quote, with its margin, stops for a person to approve or reject before it reaches the customer.",
+      "Order confirmation processing that validates the accepted quote, groups the lines by supplier, and issues one numbered purchase order document per supplier, plus an acknowledgement to the customer.",
+      "A full audit trail: every request moves through clear statuses, from received to fulfilled, and every change is recorded for operational visibility.",
+      "End-to-end workflow testing across all four routes, including real emails sent and received through Microsoft 365.",
+    ],
+    architecture: {
+      caption:
+        "One inbox in. Quotes and purchase orders out, with a person in control.",
+      layers: [
+        {
+          label: "Inbox",
+          nodes: ["Customer RFQs", "Order confirmations", "Supplier replies"],
+        },
+        {
+          label: "AI triage",
+          nodes: [
+            "Email classifier",
+            "Line-item extraction",
+            "Reference matching",
+          ],
+        },
+        {
+          label: "Pricing",
+          nodes: [
+            "Stock check",
+            "Recent supplier prices",
+            "Supplier inquiries",
+          ],
+        },
+        {
+          label: "Control",
+          nodes: ["Supplier wait gate", "Margin approval", "Status lifecycle"],
+        },
+        {
+          label: "Output",
+          nodes: [
+            "Customer quotation",
+            "Supplier purchase orders",
+            "Audit trail",
+          ],
+        },
+      ],
+    },
+    tech: {
+      caption: "A 55-step workflow on an enterprise agentic AI platform.",
+      layers: [
+        {
+          label: "Trigger",
+          nodes: ["Microsoft 365 email", "Microsoft Graph webhooks"],
+        },
+        {
+          label: "Workflow engine",
+          nodes: [
+            "Directed workflow graph",
+            "LLM agent steps",
+            "Loops and decisions",
+          ],
+        },
+        {
+          label: "Control",
+          nodes: [
+            "Event-driven wait gate",
+            "Human approval step",
+            "Idempotent actions",
+          ],
+        },
+        {
+          label: "Data",
+          nodes: ["PostgreSQL", "Concurrency-safe numbering", "Audit events"],
+        },
+        { label: "Output", nodes: ["PDF documents", "Outbound email"] },
+      ],
+    },
+    decisions: [
+      {
+        title: "One workflow, four routes",
+        body: "The business described two processes: answer the RFQ, then fulfil the order. Running them as one workflow with a classifier at the front means every email takes the right route, and a supplier reply can wake the exact quote that was waiting for it.",
+      },
+      {
+        title: "People approve, the system prepares",
+        body: "Pricing is where a trader makes or loses money, so automation stops one step short of the customer. The system does the reading, matching and arithmetic; a person approves the margin. Speed without giving up control.",
+      },
+      {
+        title: "Wait without losing the thread",
+        body: "Supplier prices can take hours. Each inquiry carries its own reference, so the paused request resumes the moment the matching reply lands, or after a set time limit, and nothing has to be chased by hand.",
+      },
+    ],
+    results: [
+      {
+        value: "55",
+        label: "Automated workflow steps",
+        note: "from inbox to purchase order",
+      },
+      {
+        value: "4",
+        label: "Email routes handled automatically",
+        note: "RFQ, order, supplier reply, other",
+      },
+      {
+        value: "< 15 min",
+        label: "Quotation turnaround design target",
+        note: "for in-stock requests",
+      },
+      {
+        value: "100%",
+        label: "Quotes approved by a person",
+        note: "before they reach the customer",
+      },
+    ],
+  },
+
+  {
     slug: "buddyai-platform",
+    category: "Artificial Intelligence & Agentic AI",
     metaTitle: "BuddyAI: Agentic AI Platform with LangGraph",
     metaDescription:
       "BuddyAI is an agentic AI platform built with LangGraph: streamed chat, web search, user accounts and payments, delivered as Docker microservices.",
     updated: "2026-12-21",
-    index: "03",
+    index: "04",
     title: "BuddyAI",
     kicker: "A conversational AI foundation built to scale",
     summary:
@@ -372,11 +520,12 @@ export const caseStudies: CaseStudy[] = [
 
   {
     slug: "nexadesk",
+    category: "SaaS & Product Development",
     metaTitle: "NexaDesk: AI Support Ticket Triage",
     metaDescription:
       "NexaDesk is a multi-tenant AI support desk that triages tickets and streams draft replies, built with Next.js, FastAPI and Llama 3.3 on Groq. Live demo.",
     updated: "2026-12-21",
-    index: "04",
+    index: "05",
     title: "NexaDesk",
     kicker: "Support that triages itself",
     summary:
@@ -488,11 +637,12 @@ export const caseStudies: CaseStudy[] = [
 
   {
     slug: "stockpilot",
+    category: "SaaS & Product Development",
     metaTitle: "StockPilot: AI Inventory and Procurement",
     metaDescription:
       "StockPilot is a multi-tenant AI inventory prototype with four user roles and streamed procurement reports, built on Next.js, Elysia, FastAPI and PostgreSQL.",
     updated: "2026-12-21",
-    index: "05",
+    index: "06",
     title: "StockPilot",
     kicker: "Know what to reorder, and why",
     summary:
@@ -615,7 +765,8 @@ export const caseStudies: CaseStudy[] = [
 
   {
     slug: "jordan-valuation-engine",
-    index: "06",
+    category: "Data Analytics & Machine Learning",
+    index: "07",
     title: "Real-Estate Valuation Intelligence",
     kicker: "A launch price the board can defend",
     summary:
@@ -709,7 +860,8 @@ export const caseStudies: CaseStudy[] = [
 
   {
     slug: "llm-cost-optimisation",
-    index: "07",
+    category: "Artificial Intelligence & Agentic AI",
+    index: "08",
     title: "AI Cost Reduction",
     kicker: "A plan to cut AI spend by 67% without cutting quality",
     summary:
@@ -792,7 +944,8 @@ export const caseStudies: CaseStudy[] = [
 
   {
     slug: "sse-event-centralisation",
-    index: "08",
+    category: "Software Engineering & Database Systems",
+    index: "09",
     title: "Real-Time AI Delivery",
     kicker: "Every answer, instantly, without disruption",
     summary:
@@ -872,7 +1025,8 @@ export const caseStudies: CaseStudy[] = [
 
   {
     slug: "workflow-builder-assistant",
-    index: "09",
+    category: "Artificial Intelligence & Agentic AI",
+    index: "10",
     title: "Agentic Workflow Builder",
     kicker: "Describe the automation. Get a working workflow.",
     summary:
@@ -959,7 +1113,8 @@ export const caseStudies: CaseStudy[] = [
 
   {
     slug: "ingskills",
-    index: "10",
+    category: "Artificial Intelligence & Agentic AI",
+    index: "11",
     title: "InGSkills",
     kicker: "The playbook behind 100+ agentic AI capabilities",
     summary:
@@ -1046,7 +1201,8 @@ export const caseStudies: CaseStudy[] = [
 
   {
     slug: "resume-evidence-reconciliation",
-    index: "11",
+    category: "Artificial Intelligence & Agentic AI",
+    index: "12",
     title: "Hiring Intelligence",
     kicker: "Proof, not polish",
     summary:
@@ -1128,7 +1284,8 @@ export const caseStudies: CaseStudy[] = [
 
   {
     slug: "loopr-finance-dashboard",
-    index: "12",
+    category: "Full-Stack Applications",
+    index: "13",
     title: "Loopr Finance",
     kicker: "Every number, one decision-ready view",
     summary:
@@ -1222,30 +1379,612 @@ export const caseStudies: CaseStudy[] = [
       },
     ],
   },
+
+  {
+    slug: "iloveai",
+    category: "SaaS & Product Development",
+    metaTitle: "iLoveAI: SaaS Platform of Specialised AI Agents",
+    metaDescription:
+      "iLoveAI is a SaaS platform of purpose-built AI agents for travel, taxes, careers, wellness and ethical shopping, with deterministic results and a full trace.",
+    updated: "2026-12-24",
+    index: "14",
+    title: "iLoveAI",
+    kicker: "Specialised AI agents for everyday decisions",
+    summary:
+      "A SaaS platform of purpose-built AI agents. Each one solves a single real problem end to end, combining live public data with transparent reasoning, and returns a decision you can act on instead of a wall of text.",
+    year: "2026",
+    role: "Product and engineering",
+    status: "Five agents live in the platform",
+    featured: false,
+    span: "narrow",
+    stack: [
+      "Agentic AI",
+      "Multi-agent SaaS",
+      "Live data integration",
+      "Explainable AI",
+      "Usage-based billing",
+    ],
+    context:
+      "General chatbots answer everything and commit to nothing. People planning a trip, a tax payment or a career move need a specific answer, built from real data, that they can check.",
+    problem:
+      "An AI answer is only useful if it can be trusted. The platform had to ground every result in live data, keep the numbers out of the language model's hands, explain how each conclusion was reached, and keep working when an outside data source is slow or down.",
+    built: [
+      "Travel Budget Planner: live points of interest and a 7-day weather forecast become a weather-aware, day-by-day itinerary with a budget and backup plans.",
+      "Freelancer Tax Planner: 2026 federal, self-employment and state estimates with a quarterly payment schedule.",
+      "Career Coach: upload a resume for role matching, skill-gap analysis, ATS scoring and realistic career-pivot paths.",
+      "The Ethical Brew and Mood & Weather Wellness: an instant ethical rating for any food brand, and personal weather-mood patterns with privacy redaction built in.",
+      "A shared platform underneath: accounts, free starter credits, metered runs and a step-by-step trace saved with every result.",
+    ],
+    architecture: {
+      caption: "A question in. A traceable decision out.",
+      layers: [
+        { label: "User", nodes: ["Goal", "Documents", "Preferences"] },
+        {
+          label: "Agents",
+          nodes: ["Travel", "Tax", "Career", "Wellness", "Ethical shopping"],
+        },
+        {
+          label: "Live data",
+          nodes: ["Maps", "Weather", "Food database", "Tax rates"],
+        },
+        {
+          label: "Reasoning",
+          nodes: ["Deterministic scoring", "Narrative writer", "Run trace"],
+        },
+        { label: "Result", nodes: ["A decision you can act on"] },
+      ],
+    },
+    tech: {
+      caption:
+        "A typed API, a modern web app and guardrails on every model call.",
+      layers: [
+        { label: "Web", nodes: ["Next.js", "React", "TypeScript"] },
+        { label: "API", nodes: ["Python", "FastAPI"] },
+        { label: "AI", nodes: ["Gemini", "Prompt caching", "Output caps"] },
+        { label: "Data", nodes: ["PostgreSQL", "Redis"] },
+        { label: "Delivery", nodes: ["Docker", "GitHub Actions"] },
+      ],
+    },
+    decisions: [
+      {
+        title: "The model writes, the code decides",
+        body: "Every verdict, score and schedule is computed from real data in plain code. The language model only writes the explanation around it, so it can never change a number or a recommendation.",
+      },
+      {
+        title: "Degrade, never fail",
+        body: "Each outside data source has a real-world fallback. When a provider is slow or down, the run completes with a visible note instead of an error.",
+      },
+      {
+        title: "Cost guardrails from day one",
+        body: "Prompts are trimmed, outputs are capped and repeated explanations are served from cache, so the platform stays affordable as usage grows.",
+      },
+    ],
+    results: [
+      {
+        value: "5",
+        label: "Specialised agents live",
+        note: "one more in development",
+      },
+      {
+        value: "100%",
+        label: "Results with a full trace",
+        note: "every source and step shown",
+      },
+      {
+        value: "0",
+        label: "Numbers written by the model",
+        note: "deterministic by design",
+      },
+      {
+        value: "Free",
+        label: "Starter credits for every account",
+        note: "metered runs after that",
+      },
+    ],
+  },
+
+  {
+    slug: "b2b-lead-intelligence",
+    category: "Data Analytics & Machine Learning",
+    metaTitle: "B2B Lead Intelligence Pipeline",
+    metaDescription:
+      "A resumable data pipeline that profiled, restructured and enriched a 51,532-row B2B lead list, with integrity gates and a costed buy-versus-build recommendation.",
+    updated: "2026-12-24",
+    index: "15",
+    title: "B2B Lead Intelligence Pipeline",
+    kicker: "A stale lead list turned into a sales asset",
+    summary:
+      "A resumable enrichment pipeline for a B2B sales team. It profiled a 51,532-row lead list, rebuilt it into a clean, fixed schema, enriched it in quality-checked batches, and ended with a costed recommendation on the fastest route to a complete dataset.",
+    year: "2026",
+    role: "Data engineering and analysis",
+    status: "Pipeline and recommendation delivered",
+    featured: false,
+    span: "narrow",
+    stack: [
+      "Data pipeline",
+      "Data quality",
+      "Lead enrichment",
+      "Web data extraction",
+      "Vendor evaluation",
+    ],
+    context:
+      "A sales team held a large professional-network lead list that had not been refreshed in years. Titles, companies and contact routes had drifted, so the list could not support a new outbound campaign.",
+    problem:
+      "Enriching tens of thousands of records is easy to start and hard to finish. The work needed a reliable structure, checks that stop bad data at the door, batches that can resume after a failure, and an honest measure of what free collection could achieve before weeks were spent on it.",
+    built: [
+      "A column-by-column profile of the source data, showing exactly which fields were complete and which were missing.",
+      "A fixed 92-column target schema with a stable record key, so every downstream step works on the same shape.",
+      "Region-sorted batches of 1,000 records, processed by a resumable orchestrator that picks up where it stopped.",
+      "An integrity gate and a quality validator that block a batch before bad data can spread.",
+      "A measured feasibility study and a costed buy-versus-build vendor shortlist, handed over as a clear decision.",
+    ],
+    architecture: {
+      caption: "A stale list in. A clean, decision-ready dataset out.",
+      layers: [
+        { label: "Source", nodes: ["51,532 leads", "62 raw columns"] },
+        { label: "Profile", nodes: ["Completeness", "Duplicates", "Gaps"] },
+        { label: "Rebuild", nodes: ["92-column schema", "Stable record keys"] },
+        {
+          label: "Enrich",
+          nodes: ["Region batches", "Company lookup", "Resumable runs"],
+        },
+        { label: "Assure", nodes: ["Integrity gate", "Quality validator"] },
+        {
+          label: "Decide",
+          nodes: ["Feasibility measured", "Costed vendor shortlist"],
+        },
+      ],
+    },
+    tech: {
+      caption: "Python end to end, built to stop and resume safely.",
+      layers: [
+        { label: "Processing", nodes: ["Python", "pandas"] },
+        {
+          label: "Collection",
+          nodes: ["Playwright", "Async HTTP", "Text extraction"],
+        },
+        { label: "Quality", nodes: ["Integrity checks", "Validation rules"] },
+        { label: "Output", nodes: ["Formatted Excel workbooks"] },
+      ],
+    },
+    decisions: [
+      {
+        title: "Fix the shape before the content",
+        body: "Enriching a messy table multiplies the mess. Freezing one clean schema first meant every batch, check and export spoke the same language.",
+      },
+      {
+        title: "Gate every batch",
+        body: "A single malformed batch can poison a whole dataset. Each batch passes an integrity gate before it is accepted, so problems are caught at the size of a thousand rows, not fifty thousand.",
+      },
+      {
+        title: "Measure, then decide",
+        body: "Instead of assuming free collection would scale, the pipeline measured it. The result turned an open-ended effort into a clear, costed choice between building further and buying the data.",
+      },
+    ],
+    results: [
+      {
+        value: "51,532",
+        label: "Lead records profiled and restructured",
+        note: "62 columns in",
+      },
+      {
+        value: "92",
+        label: "Columns in the clean target schema",
+        note: "one stable record key",
+      },
+      { value: "52", label: "Resumable batches", note: "1,000 records each" },
+      {
+        value: "1",
+        label: "Costed buy-versus-build recommendation",
+        note: "handed to the decision-maker",
+      },
+    ],
+  },
+
+  {
+    slug: "pulse-uptime-monitoring",
+    category: "Full-Stack Applications",
+    metaTitle: "Pulse: Website Availability Monitoring",
+    metaDescription:
+      "Pulse monitors websites and services on a schedule, confirms real outages before alerting, and gives every organisation its own uptime dashboard. ASP.NET Core and PostgreSQL.",
+    updated: "2026-12-24",
+    index: "16",
+    title: "Pulse",
+    kicker: "Know about the outage before your customers do",
+    summary:
+      "A multi-tenant website availability monitor. It probes websites and services on a schedule, confirms a real outage before anyone is alerted, emails the team when it opens and closes, and shows uptime that reflects real downtime.",
+    year: "2026",
+    role: "Design and development",
+    status: "MVP complete",
+    featured: false,
+    span: "narrow",
+    stack: [
+      "Uptime monitoring",
+      "Alerting",
+      "Multi-tenant SaaS",
+      "Operations dashboard",
+    ],
+    context:
+      "When a website goes down, the first person to notice is too often a customer. Small teams need monitoring that is simple to set up, honest about uptime and quiet until something is genuinely wrong.",
+    problem:
+      "Naive monitors cry wolf: one slow response pages the whole team. The system had to tell a blip from an outage, keep every organisation's data private, and answer the first question at a glance: do I need to worry right now?",
+    built: [
+      "Scheduled checks for websites and network services, with every probe result recorded.",
+      "Outage confirmation: a failure only becomes an outage after it repeats past the check's threshold, so a single blip pages nobody.",
+      "Email alerts to the whole organisation when an outage opens and when it closes.",
+      "A dashboard that leads with what needs attention, and a detail page per check with duration-based uptime and outage history.",
+      "Organisations as tenants, each seeing only its own data, plus a read-only public demo that shows the failure story on every visit.",
+    ],
+    architecture: {
+      caption: "Targets in. Confirmed outages and honest uptime out.",
+      layers: [
+        { label: "Targets", nodes: ["Websites", "Network services"] },
+        { label: "Monitor", nodes: ["Scheduler", "Probes", "Results log"] },
+        {
+          label: "Judgement",
+          nodes: ["Confirmation threshold", "Outage lifecycle"],
+        },
+        { label: "Alert", nodes: ["Opened email", "Closed email"] },
+        { label: "Insight", nodes: ["Status dashboard", "Uptime history"] },
+      ],
+    },
+    tech: {
+      caption:
+        "One .NET application with a background monitor and a web dashboard.",
+      layers: [
+        { label: "Web", nodes: ["ASP.NET Core MVC", "Identity"] },
+        { label: "Engine", nodes: [".NET 10", "Background scheduler"] },
+        { label: "Data", nodes: ["Entity Framework Core", "PostgreSQL"] },
+        { label: "Delivery", nodes: ["Docker", "SMTP email"] },
+      ],
+    },
+    decisions: [
+      {
+        title: "Confirm before you alarm",
+        body: "Alert fatigue makes teams ignore the alert that matters. Requiring a failure to repeat before it becomes an outage keeps every message meaningful.",
+      },
+      {
+        title: "Uptime measured in time, not checks",
+        body: "Counting failed checks flatters the numbers. Measuring the actual duration of each outage gives a figure the business can rely on.",
+      },
+      {
+        title: "Isolation as the foundation",
+        body: "Every organisation is a tenant from the first line of code, so one customer's checks, outages and alerts can never appear in another's view.",
+      },
+    ],
+    results: [
+      {
+        value: "2",
+        label: "Kinds of target monitored",
+        note: "websites and network services",
+      },
+      {
+        value: "0",
+        label: "Alerts from a single blip",
+        note: "outages are confirmed first",
+      },
+      {
+        value: "Per org",
+        label: "Fully isolated workspaces",
+        note: "multi-tenant by design",
+      },
+      {
+        value: "1 glance",
+        label: "To know if anything needs attention",
+        note: "status-first dashboard",
+      },
+    ],
+    links: [
+      {
+        label: "Explore the project",
+        href: "https://github.com/Shabbir-Ezzuddin-Malegaonwala/Pulse",
+      },
+    ],
+  },
+
+  {
+    slug: "skybook-airline-reservation",
+    category: "Software Engineering & Database Systems",
+    metaTitle: "SkyBook: Airline Reservation System",
+    metaDescription:
+      "SkyBook is a flight booking system with live seat maps, multi-passenger booking, cancellations and an admin area, built on Python, Flask and SQLite.",
+    updated: "2026-12-24",
+    index: "17",
+    title: "SkyBook",
+    kicker: "Pick a seat. Nobody else can take it.",
+    summary:
+      "A complete airline reservation system. Travellers search flights, choose seats on a cabin map and book for up to six people; admins manage flights, passenger lists and income. The database itself guarantees a seat can never be sold twice.",
+    year: "2026",
+    role: "Design and development",
+    status: "Working demo",
+    featured: false,
+    span: "narrow",
+    stack: [
+      "Reservation system",
+      "Database integrity",
+      "Accessible UI",
+      "Admin operations",
+    ],
+    context:
+      "Booking is where software meets money and trust. A traveller expects to see real availability, choose a seat and know it is theirs, while the airline needs a clear view of every flight.",
+    problem:
+      "Two people clicking the same seat at the same moment is the classic booking failure. The system had to make double-booking impossible, keep availability accurate after cancellations, and stay usable with a mouse, a finger or a keyboard.",
+    built: [
+      "Flight search by city and date, with live seats left on every result.",
+      "A cabin seat map that works with mouse, touch and keyboard, for up to six passengers per booking.",
+      "Double-booking prevention enforced by the database, not just the page.",
+      "Self-service cancellation up to two hours before departure, which returns the seats to sale.",
+      "An admin area for adding and cancelling flights, passenger lists and income, with hashed passwords and protected forms throughout.",
+    ],
+    architecture: {
+      caption: "A search in. A guaranteed seat out.",
+      layers: [
+        { label: "Traveller", nodes: ["Search", "Seat map", "My trips"] },
+        {
+          label: "Booking",
+          nodes: ["Seat hold", "Passenger details", "Cancellation"],
+        },
+        { label: "Rules", nodes: ["One seat, one booking", "2-hour cut-off"] },
+        { label: "Admin", nodes: ["Flights", "Passenger lists", "Income"] },
+        { label: "Data", nodes: ["Flights", "Seats", "Bookings", "Users"] },
+      ],
+    },
+    tech: {
+      caption: "A lean server-rendered stack with integrity in the database.",
+      layers: [
+        { label: "Web", nodes: ["Flask", "Jinja templates", "HTML and CSS"] },
+        {
+          label: "Security",
+          nodes: ["Hashed passwords", "Form protection", "Admin guard"],
+        },
+        { label: "Data", nodes: ["SQLite", "Unique seat constraint"] },
+      ],
+    },
+    decisions: [
+      {
+        title: "Let the database say no",
+        body: "Checks in the page can race. A uniqueness rule in the database cannot, so two simultaneous bookings for one seat always end with exactly one winner.",
+      },
+      {
+        title: "No JavaScript required",
+        body: "The whole journey works as plain pages, so it loads fast, works everywhere and stays fully usable with a keyboard.",
+      },
+      {
+        title: "Cancellations put seats back",
+        body: "A cancelled seat is revenue only if it can be sold again. Freeing it immediately keeps availability honest for the next traveller.",
+      },
+    ],
+    gallery: [
+      {
+        src: "/projects/skybook-seats.webp",
+        alt: "SkyBook cabin seat map for a Dubai to Mumbai flight",
+        caption: "Choose up to six seats on the cabin map.",
+      },
+    ],
+    results: [
+      {
+        value: "0",
+        label: "Double-booked seats possible",
+        note: "enforced by the database",
+      },
+      {
+        value: "6",
+        label: "Passengers per booking",
+        note: "seats chosen on the map",
+      },
+      {
+        value: "3",
+        label: "Ways to pick a seat",
+        note: "mouse, touch and keyboard",
+      },
+      {
+        value: "2 h",
+        label: "Self-service cancellation cut-off",
+        note: "seats return to sale",
+      },
+    ],
+    screenshot: {
+      src: "/projects/skybook-airline-reservation.webp",
+      alt: "SkyBook flight search showing routes from Dubai with prices and seats left",
+    },
+    links: [
+      {
+        label: "Explore the project",
+        href: "https://github.com/Shabbir-Ezzuddin-Malegaonwala/airline-reservation",
+      },
+    ],
+  },
+
+  {
+    slug: "parksecure",
+    category: "Data Analytics & Machine Learning",
+    metaTitle: "ParkSecure: Number Plate Recognition Gate System",
+    metaDescription:
+      "ParkSecure reads vehicle number plates with computer vision, checks them against registered vehicles and keeps a gate entry log for a housing society.",
+    updated: "2026-12-24",
+    index: "18",
+    title: "ParkSecure",
+    kicker: "The gate that reads the plate",
+    summary:
+      "A gate entry system for a housing society. It reads vehicle number plates from a camera or an uploaded image, checks them against registered vehicles, and keeps a complete entry log, with separate access for admins, managers and security guards.",
+    year: "2025",
+    role: "Project team",
+    status: "Working prototype",
+    featured: false,
+    span: "narrow",
+    stack: ["Computer vision", "OCR", "Access control", "Role-based access"],
+    context:
+      "Most residential gates still run on a paper register. Guards copy plate numbers by hand, unknown vehicles go unrecorded, and nobody can search who came in last Tuesday.",
+    problem:
+      "The system had to turn a photo of a moving car into a reliable plate number, decide in seconds whether the vehicle belongs, and give each role exactly the controls it needs.",
+    built: [
+      "Plate reading from a webcam or an uploaded image, using computer vision to find the plate and OCR to read it.",
+      "Instant matching against registered owners and vehicles.",
+      "An entry log with separate views for registered plates and unknown vehicles.",
+      "Role-based logins for super admin, manager and security guard.",
+      "Owner and vehicle management, so the register stays current without paperwork.",
+    ],
+    architecture: {
+      caption: "A car at the gate. A logged, verified entry.",
+      layers: [
+        { label: "Capture", nodes: ["Webcam", "Image upload"] },
+        { label: "Vision", nodes: ["Plate detection", "Text recognition"] },
+        { label: "Check", nodes: ["Registered vehicles", "Unknown vehicles"] },
+        { label: "Record", nodes: ["Entry log", "Owner register"] },
+        { label: "Access", nodes: ["Admin", "Manager", "Guard"] },
+      ],
+    },
+    tech: {
+      caption: "Python computer vision behind a simple web app.",
+      layers: [
+        { label: "Web", nodes: ["Flask", "HTML templates"] },
+        { label: "Vision", nodes: ["OpenCV", "Tesseract OCR"] },
+        { label: "Data", nodes: ["SQLite", "pandas"] },
+      ],
+    },
+    decisions: [
+      {
+        title: "Log the unknowns",
+        body: "The vehicles that matter most are the ones nobody registered. Recording them separately turns the gate into a security tool, not just a convenience.",
+      },
+      {
+        title: "Roles match the real gate",
+        body: "Guards need speed, managers need the register, admins need control. Three roles keep each screen simple and each permission deliberate.",
+      },
+      {
+        title: "Camera or photo",
+        body: "Supporting both a live camera and an uploaded image means the system works at a staffed gate and as a quick check from a phone photo.",
+      },
+    ],
+    results: [
+      { value: "3", label: "Access roles", note: "admin, manager, guard" },
+      { value: "2", label: "Capture modes", note: "live camera or photo" },
+      {
+        value: "Every",
+        label: "Entry logged automatically",
+        note: "no paper register",
+      },
+      {
+        value: "Instant",
+        label: "Registered or unknown decision",
+        note: "at the gate",
+      },
+    ],
+    links: [
+      {
+        label: "Explore the project",
+        href: "https://github.com/Shabbir-Ezzuddin-Malegaonwala/parksecure",
+      },
+    ],
+  },
+
+  {
+    slug: "learning-management-platform",
+    category: "Full-Stack Applications",
+    metaTitle: "Learning Management Platform (PHP)",
+    metaDescription:
+      "An online learning platform with courses, lessons, quizzes, assessments, live sessions, payments and messaging, with separate admin, instructor and student areas.",
+    updated: "2026-12-24",
+    index: "19",
+    title: "Learning Management Platform",
+    kicker: "Courses, assessments and live classes in one place",
+    summary:
+      "An online learning platform with separate areas for admins, instructors and students. Courses, lessons, quizzes and payments run in one system, extended with assessments, live sessions, user groups, timed courses and message attachments.",
+    year: "2024",
+    role: "Project team",
+    status: "Delivered",
+    featured: false,
+    span: "narrow",
+    stack: [
+      "E-learning",
+      "Role-based platform",
+      "Online payments",
+      "Assessments",
+    ],
+    context:
+      "Institutions moving teaching online need more than video links. They need courses, tests, payments and communication in one place, with each person seeing only what their role requires.",
+    problem:
+      "A catalogue of videos is not a course. The platform had to support structured learning, fair assessment, live teaching and paid enrolment, and stay manageable for staff who are not technical.",
+    built: [
+      "Separate admin, instructor and student areas, each with its own tools.",
+      "Courses built from lessons and quizzes, with payments for paid enrolment.",
+      "Assessments and timed courses and quizzes for structured, fair evaluation.",
+      "Live sessions and user groups for teaching cohorts together.",
+      "Messaging with attachments between students and instructors, plus admin, user and developer guides.",
+    ],
+    architecture: {
+      caption: "One platform for teaching, testing and enrolment.",
+      layers: [
+        { label: "People", nodes: ["Admin", "Instructor", "Student"] },
+        { label: "Learning", nodes: ["Courses", "Lessons", "Live sessions"] },
+        {
+          label: "Evaluation",
+          nodes: ["Quizzes", "Assessments", "Timed tests"],
+        },
+        { label: "Business", nodes: ["Payments", "User groups", "Messaging"] },
+      ],
+    },
+    tech: {
+      caption: "A classic, dependable PHP stack.",
+      layers: [
+        { label: "Web", nodes: ["PHP", "CodeIgniter 3"] },
+        { label: "Data", nodes: ["MySQL"] },
+        { label: "Services", nodes: ["Stripe", "YouTube", "Vimeo"] },
+      ],
+    },
+    decisions: [
+      {
+        title: "Extend a proven core",
+        body: "Rebuilding enrolment, video and payments from scratch adds risk without adding value. Building on a proven learning core left the effort for the features institutions were missing.",
+      },
+      {
+        title: "Assessment needs a clock",
+        body: "An untimed quiz measures patience, not knowledge. Timed courses and quizzes make evaluation fair and comparable.",
+      },
+      {
+        title: "Teach groups, not just individuals",
+        body: "Real classes run in cohorts. User groups and live sessions let an instructor teach a batch together instead of one learner at a time.",
+      },
+    ],
+    results: [
+      {
+        value: "3",
+        label: "Role-based areas",
+        note: "admin, instructor, student",
+      },
+      {
+        value: "5",
+        label: "Capabilities added to the platform",
+        note: "assessments to attachments",
+      },
+      {
+        value: "1",
+        label: "Place for courses, tests and payments",
+        note: "no separate tools",
+      },
+      {
+        value: "Live",
+        label: "Classes alongside recorded lessons",
+        note: "cohort teaching",
+      },
+    ],
+  },
+];
+
+/** The Work page library, in this order. */
+export const projectCategories: ProjectCategory[] = [
+  "Artificial Intelligence & Agentic AI",
+  "Enterprise Automation",
+  "SaaS & Product Development",
+  "Full-Stack Applications",
+  "Data Analytics & Machine Learning",
+  "Software Engineering & Database Systems",
 ];
 
 export const sideProjects: SideProject[] = [
   {
-    name: "BookFlow",
-    blurb:
-      "A complete booking flow for a book-focused store: browse, order and track every purchase in one place.",
-    stack: "TypeScript",
-    href: "https://github.com/Shabbir-Ezzuddin-Malegaonwala/BookFlow",
-  },
-  {
-    name: "Pulse (Elite Infosoft)",
-    blurb:
-      "Website availability monitoring that catches outages before customers do: uptime, multi-check coverage and confirmed alerts. Running in production.",
-    stack: ".NET 10 · ASP.NET Core MVC · EF Core · PostgreSQL",
-  },
-  {
-    name: "ParkSecure",
-    blurb:
-      "A parking system that reads number plates automatically, so vehicles enter and exit without a manual log.",
-    stack: "Python · Flask · OpenCV · SQLite",
-  },
-  {
     name: "Career Coach Agent",
+    category: "Artificial Intelligence & Agentic AI",
     blurb:
       "A personal career strategist that turns a goal into a plan, with an AI agent that guides the next step.",
     stack: "Python · LLM agents",
@@ -1253,33 +1992,94 @@ export const sideProjects: SideProject[] = [
   },
   {
     name: "NLP Resume Screening Engine",
+    category: "Artificial Intelligence & Agentic AI",
     blurb:
       "Ranks candidates against a job description in seconds, reading PDF, DOCX, text and CSV.",
     stack: "Python · Sentence-Transformers · Streamlit · SQLite",
     href: "https://github.com/Shabbir-Ezzuddin-Malegaonwala/AI-Powered-Resume-Screening-System",
   },
   {
+    name: "Resume Keyword Matcher",
+    category: "Artificial Intelligence & Agentic AI",
+    blurb:
+      "Screens PDF and Word resumes against the skills a role needs, so recruiters start with the strongest matches.",
+    stack: "Python · PDF and DOCX parsing",
+    href: "https://github.com/Shabbir-Ezzuddin-Malegaonwala/Resume-Keyword-Matcher",
+  },
+  {
+    name: "BookVerse",
+    category: "Full-Stack Applications",
+    blurb:
+      "A book rental and purchase platform: catalogue by genre, rentals with pickup scheduling, reviews, wishlists and an AI reading assistant. In active development.",
+    stack: "React · TypeScript · Express · PostgreSQL · Drizzle",
+    href: "https://github.com/Shabbir-Ezzuddin-Malegaonwala/BookFlow",
+  },
+  {
     name: "Stock-Market Data Pipeline",
+    category: "Data Analytics & Machine Learning",
     blurb:
       "Turns live market data into clean, analysis-ready intelligence, automatically.",
     stack: "Python · Alpha Vantage · MySQL",
     href: "https://github.com/Shabbir-Ezzuddin-Malegaonwala/Stock-Market-Data-Collector",
   },
   {
-    name: "ML Model Bank",
+    name: "Salary Prediction",
+    category: "Data Analytics & Machine Learning",
     blurb:
-      "Ten-plus deployed predictive models for pricing, lending, healthcare and hiring decisions.",
-    stack: "scikit-learn · TensorFlow · XGBoost · Flask",
-    href: "https://github.com/Shabbir-Ezzuddin-Malegaonwala?tab=repositories",
+      "Estimates employee salaries from role, company and location data, backed by a full exploratory analysis.",
+    stack: "Python · XGBoost · pandas",
+    href: "https://github.com/Shabbir-Ezzuddin-Malegaonwala/Glassdoor-Salary-Prediction",
+  },
+  {
+    name: "Heart Disease Risk Assessment",
+    category: "Data Analytics & Machine Learning",
+    blurb:
+      "Scores heart disease risk with an ensemble of models, served through a simple web form.",
+    stack: "Python · scikit-learn ensemble · Flask",
+    href: "https://github.com/Shabbir-Ezzuddin-Malegaonwala/Heart-Disease-Prediction-System",
+  },
+  {
+    name: "Loan Eligibility Prediction",
+    category: "Data Analytics & Machine Learning",
+    blurb:
+      "Predicts loan eligibility with a voting ensemble, balanced for fair results on uneven data.",
+    stack: "Python · Voting classifier · SMOTE",
+    href: "https://github.com/Shabbir-Ezzuddin-Malegaonwala/Loan-Prediction-ML-Model",
+  },
+  {
+    name: "Rental Price Estimation",
+    category: "Data Analytics & Machine Learning",
+    blurb:
+      "Estimates fair property rents from listing features using ensemble regression.",
+    stack: "Python · Ensemble regression",
+    href: "https://github.com/Shabbir-Ezzuddin-Malegaonwala/House-Rent-Prediction",
+  },
+  {
+    name: "Job Placement Prediction",
+    category: "Data Analytics & Machine Learning",
+    blurb:
+      "Predicts MBA placement outcomes from academic and work history, with a web app for instant answers.",
+    stack: "Python · Logistic regression · Flask",
+    href: "https://github.com/Shabbir-Ezzuddin-Malegaonwala/MBA-Job-Placement-Prediction",
+  },
+  {
+    name: "Car Price Prediction",
+    category: "Data Analytics & Machine Learning",
+    blurb:
+      "Prices used cars from their specifications with an artificial neural network.",
+    stack: "Python · Neural network",
+    href: "https://github.com/Shabbir-Ezzuddin-Malegaonwala/Car-Price-Prediction-ANN",
   },
   {
     name: "Text Sentiment Analysis",
+    category: "Data Analytics & Machine Learning",
     blurb: "Turns public opinion into a measurable sentiment signal, at scale.",
     stack: "Python · NLTK",
     href: "https://github.com/Shabbir-Ezzuddin-Malegaonwala/Text-Sentiment-Analysis",
   },
   {
     name: "Food Delivery DBMS",
+    category: "Software Engineering & Database Systems",
     blurb:
       "The data backbone for a delivery marketplace: orders, riders, restaurants and settlement in one system.",
     stack: "SQL · Database design",
