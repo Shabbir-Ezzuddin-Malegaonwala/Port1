@@ -2,9 +2,13 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { PageBody, PageHero } from "@/components/studio/PageHero";
 import { WorkCard } from "@/components/work/WorkCard";
+import { JsonLd } from "@/components/ui/JsonLd";
 import { Reveal } from "@/components/ui/Reveal";
+import { expertise } from "@/content/expertise";
+import { profile } from "@/content/profile";
 import { caseStudies, projectCategories, sideProjects } from "@/content/work";
 import { pageMetadata } from "@/lib/metadata";
+import { PERSON_ID, WEBSITE_ID, breadcrumbSchema } from "@/lib/schema";
 
 export const metadata = pageMetadata({
   title: "AI Engineering and Automation Case Studies",
@@ -82,9 +86,36 @@ function EntryBody({ entry }: { entry: Entry }) {
   );
 }
 
+const collectionSchema = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "@id": `${profile.siteUrl}/work#page`,
+  url: `${profile.siteUrl}/work`,
+  name: "AI Engineering and Automation Case Studies",
+  isPartOf: { "@id": WEBSITE_ID },
+  about: { "@id": PERSON_ID },
+  inLanguage: "en",
+  mainEntity: {
+    "@type": "ItemList",
+    itemListElement: caseStudies.map((c, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      url: `${profile.siteUrl}/work/${c.slug}`,
+      name: c.title,
+    })),
+  },
+};
+
 export default function WorkPage() {
   return (
     <>
+      <JsonLd data={collectionSchema} />
+      <JsonLd
+        data={breadcrumbSchema([
+          ["Home", ""],
+          ["Work", "/work"],
+        ])}
+      />
       <PageHero station="work">
         <header>
           <div className="flex items-center gap-4">
@@ -98,10 +129,22 @@ export default function WorkPage() {
             <span className="accent"> the real world.</span>
           </h1>
           <p className="mt-6 max-w-2xl text-pretty text-lg leading-relaxed text-muted">
-            Featured work first, then the full library by discipline. Each case
-            study follows the same thread: the opportunity, what the product
-            does, and the difference it made.
+            Case studies in agentic AI, generative AI, enterprise automation and
+            full-stack software. Featured work first, then the full library by
+            discipline, each following the same thread: the opportunity, what
+            the product does, and the difference it made.
           </p>
+          <nav aria-label="Expertise" className="mt-8">
+            <ul className="flex flex-wrap gap-2">
+              {expertise.map((e) => (
+                <li key={e.slug}>
+                  <Link href={`/expertise/${e.slug}`} className="chip">
+                    {e.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </header>
       </PageHero>
 

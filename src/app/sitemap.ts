@@ -1,11 +1,12 @@
 import type { MetadataRoute } from "next";
+import { expertise } from "@/content/expertise";
 import { caseStudies } from "@/content/work";
 import { profile } from "@/content/profile";
 
 /** When each page's content last really changed. Update with the content. */
 const UPDATED: Record<string, string> = {
   "": "2026-12-21",
-  "/work": "2026-12-21",
+  "/work": "2026-12-24",
   "/about": "2026-12-21",
   "/contact": "2026-12-21",
 };
@@ -27,5 +28,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  return [...staticRoutes, ...studyRoutes];
+  const expertiseRoutes = expertise.map((e) => ({
+    url: `${profile.siteUrl}/expertise/${e.slug}`,
+    lastModified: e.updated,
+    changeFrequency: "monthly" as const,
+    priority: 0.8,
+  }));
+
+  return [...staticRoutes, ...expertiseRoutes, ...studyRoutes];
 }

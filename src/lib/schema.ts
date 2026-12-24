@@ -1,3 +1,4 @@
+import { languages } from "@/content/career";
 import { profile } from "@/content/profile";
 
 /** Stable ids, so every page's JSON-LD points at the same person and site. */
@@ -25,7 +26,11 @@ export const siteSchema = {
       name: profile.fullName,
       alternateName: profile.alternateName,
       url: profile.siteUrl,
-      image: absolute(profile.photo),
+      image: {
+        "@type": "ImageObject",
+        url: absolute(profile.photo),
+        caption: `${profile.fullName}, ${profile.role}`,
+      },
       jobTitle: profile.role,
       hasOccupation: {
         "@type": "Occupation",
@@ -37,6 +42,16 @@ export const siteSchema = {
       description: profile.metaDescription,
       email: `mailto:${profile.email}`,
       telephone: profile.phoneHref.slice(4),
+      workLocation: {
+        "@type": "Place",
+        name: profile.location,
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: "Dubai",
+          addressCountry: "AE",
+        },
+      },
+      knowsLanguage: languages,
       address: {
         "@type": "PostalAddress",
         addressLocality: "Dubai",
