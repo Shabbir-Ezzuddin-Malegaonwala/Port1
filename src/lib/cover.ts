@@ -4,11 +4,6 @@ import { hasAsset, resolveImage } from "@/lib/assets";
 const COVER_IMAGE_BY_SLUG: Record<string, string> = {
   furat: "furat",
   "jordan-valuation-engine": "jordan",
-  "dubai-operations-platform": "dubai-ops",
-  "sse-event-centralisation": "realtime-ai",
-  "llm-cost-optimisation": "ai-cost",
-  "workflow-builder-assistant": "workflow",
-  ingskills: "ingskills",
   nexadesk: "nexadesk",
   stockpilot: "stockpilot",
   "buddyai-platform": "buddyai",
@@ -36,11 +31,6 @@ export function coverImage(slug: string): Cover {
   return {
     src: asset?.src ?? `/covers/themed/${COVER_IMAGE_BY_SLUG[slug]}.jpg`,
     stock: true,
-    // The dubai-ops stock photo shows another company's wall logos at both
-    // edges; a tighter centred crop keeps them out of frame.
-    className:
-      slug === "dubai-operations-platform"
-        ? "object-cover object-center scale-125"
-        : "object-cover object-center",
+    className: "object-cover object-center",
   };
 }

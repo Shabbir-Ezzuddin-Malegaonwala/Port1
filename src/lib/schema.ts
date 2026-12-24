@@ -27,6 +27,13 @@ export const siteSchema = {
       url: profile.siteUrl,
       image: absolute(profile.photo),
       jobTitle: profile.role,
+      hasOccupation: {
+        "@type": "Occupation",
+        name: "AI Engineer and Forward Deployed Engineer",
+        occupationLocation: { "@type": "City", name: "Dubai" },
+        skills:
+          "Agentic AI, generative AI, LLM applications, AI automation, enterprise software, system integration",
+      },
       description: profile.metaDescription,
       email: `mailto:${profile.email}`,
       address: {
@@ -49,6 +56,11 @@ export const siteSchema = {
         "Large Language Models",
         "Retrieval-Augmented Generation",
         "Enterprise Automation",
+        "Intelligent Workflow Automation",
+        "AI Solutions Engineering",
+        "AI-Native Software Development",
+        "System Integration",
+        "AI Infrastructure Cost Optimization",
         "Forward Deployed Engineering",
         "Full-Stack Software Development",
       ],

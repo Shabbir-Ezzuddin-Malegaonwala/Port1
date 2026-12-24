@@ -20,7 +20,8 @@ import {
   type ProjectScreen,
 } from "./screens";
 import { createSky } from "./sky";
-import { canvasTexture, floorTexture, glowTexture } from "./textures";
+import { assetFile } from "@/lib/assets";
+import { canvasTexture, glowTexture, photoTexture } from "./textures";
 
 /** Where the camera rests for each part of the page, in scroll order. */
 export const STATIONS = [
@@ -190,20 +191,30 @@ export function createStudio(o: StudioOptions) {
   const len = X1 - X0;
   const mid = (X0 + X1) / 2;
 
-  const floorMap = floorTexture();
-  floorMap.repeat.set(len / 4, 2.4);
-  const floor = mesh(
-    new THREE.PlaneGeometry(len, 10),
-    new THREE.MeshStandardMaterial({
-      map: floorMap,
-      roughnessMap: floorMap,
-      bumpMap: floorMap,
-      bumpScale: 0.6,
-      roughness: 0.75,
-      metalness: 0.1,
-    }),
-    false,
-  );
+  // Photographed materials. Each surface keeps its flat colour until its photo
+  // is in; the warm-up below waits for them so they upload before the first draw.
+  const view = photoTexture(assetFile("window-dusk"));
+  const stone = photoTexture(assetFile("mat-floor-travertine"), true);
+  const walnut = photoTexture(assetFile("mat-walnut-desk"));
+  const oak = photoTexture(assetFile("mat-fluted-oak-wall"), true);
+  const photosReady = Promise.all([view, stone, walnut, oak].map((p) => p.ready));
+  const dress = (
+    mat: THREE.MeshStandardMaterial,
+    photo: ReturnType<typeof photoTexture>,
+    tint: number,
+    extra: Partial<THREE.MeshStandardMaterial> = {},
+  ) =>
+    void photo.ready.then((texture) => {
+      if (!texture) return;
+      Object.assign(mat, { map: texture, ...extra });
+      mat.color.set(tint);
+      mat.needsUpdate = true;
+    });
+
+  stone.texture.repeat.set(len / 3.2, 10 / 3.2);
+  const floorMat = std(0x2a211c, 0.75, { metalness: 0.05 });
+  dress(floorMat, stone, 0x5c5852, { bumpMap: stone.texture, bumpScale: 0.35 });
+  const floor = mesh(new THREE.PlaneGeometry(len, 10), floorMat, false);
   floor.rotation.x = -Math.PI / 2;
   add(floor, mid, 0, 2);
 
@@ -236,9 +247,13 @@ export function createStudio(o: StudioOptions) {
   const slatXs = slatZones.flatMap(([a, b]) =>
     Array.from({ length: Math.round((b - a) / 0.11) }, (_, i) => a + i * 0.11),
   );
+  // Each slat face samples one thin strip of the fluted oak, so it reads as grain.
+  oak.texture.repeat.set(0.08, 1);
+  const slatMat = std(0x5b3d26, 0.65);
+  dress(slatMat, oak, 0xb08c70);
   const slats = new THREE.InstancedMesh(
     new THREE.BoxGeometry(0.055, 4.2, 0.06),
-    std(0x5b3d26, 0.65),
+    slatMat,
     slatXs.length,
   );
   const m4 = new THREE.Matrix4();
@@ -253,7 +268,7 @@ export function createStudio(o: StudioOptions) {
   add(ceiling, mid, 4.5, 2);
 
   // ---------------------------------------------------------------- window
-  const sky = createSky(pool);
+  const sky = createSky(view.texture, view.ready);
   scene.add(sky.root);
 
   const ww = WIN.x1 - WIN.x0;
@@ -299,7 +314,9 @@ export function createStudio(o: StudioOptions) {
   // ---------------------------------------------------------------- desk
   const desk = new THREE.Group();
   add(desk, 0, 0, -0.55);
-  const top = rbox(2.5, 0.06, 1.05, 0.025, std(0x6b4527, 0.45));
+  const deskMat = std(0x6b4527, 0.45);
+  dress(deskMat, walnut, 0xe6c2a6);
+  const top = rbox(2.5, 0.06, 1.05, 0.025, deskMat);
   add(top, 0, 0.77, 0, desk);
   add(rbox(2.5, 0.012, 1.052, 0.005, brass), 0, 0.734, 0, desk);
   [-1, 1].forEach((s) => {
@@ -1171,7 +1188,10 @@ export function createStudio(o: StudioOptions) {
       if (disposed) return;
       renderer.compile(child, camera, scene);
     }
-    const textures = new Set<THREE.Texture>();
+    // Photos arriving late are simply uploaded on the draw that first needs them.
+    await Promise.race([photosReady, new Promise((resolve) => setTimeout(resolve, 4000))]);
+    if (disposed) return;
+    const textures = new Set<THREE.Texture>(view.texture.image ? [view.texture] : []);
     scene.traverse((obj) => {
       const { material } = obj as THREE.Mesh;
       for (const mat of Array.isArray(material) ? material : material ? [material] : [])

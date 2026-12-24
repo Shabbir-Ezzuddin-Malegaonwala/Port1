@@ -142,7 +142,9 @@ export default async function CaseStudyPage({
                 )}
                 priority
               />
-              <div className="cover-photo-overlay absolute inset-0" />
+              {cover.stock && (
+                <div className="cover-photo-overlay absolute inset-0" />
+              )}
             </div>
           </div>
         )}
