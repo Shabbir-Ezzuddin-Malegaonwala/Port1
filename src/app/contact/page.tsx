@@ -1,5 +1,9 @@
-import { ArrowUpRight, Download, FileText, Mail } from "lucide-react";
-import { GithubIcon, LinkedinIcon } from "@/components/ui/BrandIcons";
+import { ArrowUpRight, Download, FileText, Mail, Phone } from "lucide-react";
+import {
+  GithubIcon,
+  LinkedinIcon,
+  WhatsappIcon,
+} from "@/components/ui/BrandIcons";
 import { PageBody, PageHero } from "@/components/studio/PageHero";
 import { CopyEmail } from "@/components/ui/CopyEmail";
 import { Reveal } from "@/components/ui/Reveal";
@@ -14,6 +18,20 @@ export const metadata = pageMetadata({
 });
 
 const CHANNELS = [
+  {
+    label: "WhatsApp",
+    value: profile.phone,
+    href: profile.whatsapp,
+    Icon: WhatsappIcon,
+    note: "Message me directly",
+  },
+  {
+    label: "Call",
+    value: profile.phone,
+    href: profile.phoneHref,
+    Icon: Phone,
+    note: "Dubai, UAE (GST, UTC+4)",
+  },
   {
     label: "GitHub",
     value: "Shabbir-Ezzuddin-Malegaonwala",
@@ -109,7 +127,7 @@ export default function ContactPage() {
             <span className="rule-fade flex-1" aria-hidden />
           </div>
 
-          <ul className="mt-8 grid gap-px overflow-hidden rounded-[var(--radius-card)] border border-hairline bg-hairline sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="mt-8 grid gap-px overflow-hidden rounded-[var(--radius-card)] border border-hairline bg-hairline sm:grid-cols-2 lg:grid-cols-3">
             {CHANNELS.map(({ label, value, href, Icon, note }, i) => (
               <Reveal
                 key={label}

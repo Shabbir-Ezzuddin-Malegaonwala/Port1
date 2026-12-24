@@ -1,9 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { Mail } from "lucide-react";
+import { Mail, Phone } from "lucide-react";
 import { motion } from "framer-motion";
-import { GithubIcon, LinkedinIcon } from "@/components/ui/BrandIcons";
+import {
+  GithubIcon,
+  LinkedinIcon,
+  WhatsappIcon,
+} from "@/components/ui/BrandIcons";
 import { profile } from "@/content/profile";
 import { caseStudies } from "@/content/work";
 
@@ -34,6 +38,15 @@ export function Footer() {
             >
               <Mail className="size-4" />
               {profile.email}
+            </motion.a>
+            <motion.a
+              href={profile.phoneHref}
+              className="flex min-h-11 w-fit items-center gap-2 text-sm text-muted transition-colors hover:text-gold"
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+            >
+              <Phone className="size-4" />
+              {profile.phone}
             </motion.a>
           </div>
 
@@ -93,6 +106,17 @@ export function Footer() {
                   >
                     <LinkedinIcon className="size-4" />
                     LinkedIn
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={profile.whatsapp}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex min-h-11 items-center gap-2 text-sm text-muted transition-colors hover:text-ink"
+                  >
+                    <WhatsappIcon className="size-4" />
+                    WhatsApp
                   </a>
                 </li>
                 <li>
