@@ -2,8 +2,12 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowDown, ArrowUpRight, Download } from "lucide-react";
-import { GithubIcon, LinkedinIcon } from "@/components/ui/BrandIcons";
+import { ArrowDown, ArrowUpRight, Download, Phone } from "lucide-react";
+import {
+  GithubIcon,
+  LinkedinIcon,
+  WhatsappIcon,
+} from "@/components/ui/BrandIcons";
 import { Station } from "@/components/studio/Station";
 import { StatusChip } from "@/components/ui/StatusChip";
 import { profile } from "@/content/profile";
@@ -75,6 +79,22 @@ export function Hero() {
               className="grid size-11 place-items-center text-muted transition-colors hover:text-gold"
             >
               <LinkedinIcon className="size-4.5" />
+            </a>
+            <a
+              href={profile.whatsapp}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="WhatsApp"
+              className="grid size-11 place-items-center text-muted transition-colors hover:text-gold"
+            >
+              <WhatsappIcon className="size-4.5" />
+            </a>
+            <a
+              href={profile.phoneHref}
+              aria-label={`Call ${profile.phone}`}
+              className="grid size-11 place-items-center text-muted transition-colors hover:text-gold"
+            >
+              <Phone className="size-4.5" />
             </a>
           </div>
         </div>

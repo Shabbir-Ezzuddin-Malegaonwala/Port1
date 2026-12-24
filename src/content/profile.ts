@@ -37,6 +37,11 @@ export const profile = {
   ],
 
   email: "shabbirmalegaon786@gmail.com",
+  /** Dubai mobile: shown as written, dialled and messaged without spaces. */
+  phone: "+971 58 917 7873",
+  phoneHref: "tel:+971589177873",
+  whatsapp:
+    "https://wa.me/971589177873?text=Hi%20Shabbir%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20talk.",
   github: "https://github.com/Shabbir-Ezzuddin-Malegaonwala",
   linkedin: "https://www.linkedin.com/in/shabbir-malegaonwala-950546267/",
   resume: "/resume.pdf",

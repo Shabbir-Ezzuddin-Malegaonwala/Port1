@@ -1,6 +1,10 @@
 import Link from "next/link";
-import { ArrowUpRight, Mail } from "lucide-react";
-import { GithubIcon, LinkedinIcon } from "@/components/ui/BrandIcons";
+import { ArrowUpRight, Mail, Phone } from "lucide-react";
+import {
+  GithubIcon,
+  LinkedinIcon,
+  WhatsappIcon,
+} from "@/components/ui/BrandIcons";
 import { Station } from "@/components/studio/Station";
 import { Reveal } from "@/components/ui/Reveal";
 import { profile } from "@/content/profile";
@@ -20,8 +24,8 @@ export function ContactCTA() {
         </h2>
 
         <p className="mt-6 max-w-lg text-pretty text-lg leading-relaxed text-muted">
-          {profile.availabilityLine}. The fastest way to reach me is email. I
-          read every message and reply personally.
+          {profile.availabilityLine}. Email, WhatsApp or call: I read every
+          message and reply personally.
         </p>
 
         <div className="mt-10 flex flex-wrap items-center gap-3">
@@ -59,6 +63,22 @@ export function ContactCTA() {
             className="grid size-11 place-items-center text-muted transition-colors hover:bg-ink/8 hover:text-ink"
           >
             <LinkedinIcon className="size-4.5" />
+          </a>
+          <a
+            href={profile.whatsapp}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="WhatsApp"
+            className="grid size-11 place-items-center text-muted transition-colors hover:bg-ink/8 hover:text-ink"
+          >
+            <WhatsappIcon className="size-4.5" />
+          </a>
+          <a
+            href={profile.phoneHref}
+            aria-label={`Call ${profile.phone}`}
+            className="grid size-11 place-items-center text-muted transition-colors hover:bg-ink/8 hover:text-ink"
+          >
+            <Phone className="size-4.5" />
           </a>
         </div>
       </Reveal>

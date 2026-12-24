@@ -36,6 +36,7 @@ export const siteSchema = {
       },
       description: profile.metaDescription,
       email: `mailto:${profile.email}`,
+      telephone: profile.phoneHref.slice(4),
       address: {
         "@type": "PostalAddress",
         addressLocality: "Dubai",

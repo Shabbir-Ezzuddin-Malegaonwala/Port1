@@ -138,7 +138,8 @@ counts, tests, branches, lines of code, file counts, internal tooling, review st
 self-critique.
 
 **Never add to this site:**
-- CGPA, street address, phone number, certificate drive links, client internals.
+- CGPA, street address, certificate drive links, client internals.
+- Any phone number other than `profile.phone` (the owner chose to publish it for call and WhatsApp).
 - The `$57k/year` saving — a projection, never realised.
 - The `49% → 92%` parity score — self-assessed, not benchmarked.
 
