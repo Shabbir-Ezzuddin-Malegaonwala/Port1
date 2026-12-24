@@ -186,13 +186,13 @@ export default function WorkPage() {
               )}
 
               {entries.length > 0 && (
-                <ul className="mt-5 grid gap-px overflow-hidden rounded-[var(--radius-card)] border border-hairline bg-hairline sm:grid-cols-2 lg:grid-cols-3">
+                <ul className="mt-5 grid gap-px overflow-hidden rounded-[var(--radius-card)] border border-hairline bg-elevated/60 sm:grid-cols-2 lg:grid-cols-3">
                   {entries.map((entry, i) => (
                     <Reveal
                       key={entry.name}
                       as="li"
                       delay={i * 0.04}
-                      className="bg-elevated/60 transition-colors hover:bg-elevated"
+                      className="shadow-[0_0_0_1px_var(--hairline)] transition-colors hover:bg-elevated"
                     >
                       {entry.internal ? (
                         <Link
