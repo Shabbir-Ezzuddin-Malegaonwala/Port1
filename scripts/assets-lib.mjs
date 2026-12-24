@@ -17,12 +17,17 @@ export function publicPath(webPath) {
 /**
  * Largest rectangle of the given aspect inside a width x height image,
  * centred on (centerX, centerY) as fractions, and kept inside the frame.
+ * `scale` below 1 zooms in: the rectangle shrinks to that share of the largest.
  */
-export function cropRect(width, height, { aspect, centerX, centerY }) {
+export function cropRect(
+  width,
+  height,
+  { aspect, centerX, centerY, scale = 1 },
+) {
   const [aw, ah] = aspect;
   const wide = width / height > aw / ah;
-  const w = wide ? Math.round((height * aw) / ah) : width;
-  const h = wide ? height : Math.round((width * ah) / aw);
+  const w = Math.round((wide ? (height * aw) / ah : width) * scale);
+  const h = Math.round((wide ? height : (width * ah) / aw) * scale);
   const clamp = (v, max) => Math.min(Math.max(v, 0), max);
   return {
     left: clamp(Math.round(centerX * width - w / 2), width - w),
