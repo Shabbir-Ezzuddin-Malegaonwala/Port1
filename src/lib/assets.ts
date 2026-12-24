@@ -14,6 +14,8 @@ export type ResolvedImage = {
   alt: string;
   /** True when the commissioned file is live, false while the fallback shows. */
   ready: boolean;
+  /** Vertical focus (0 top, 1 bottom) for a wide crop such as the 3:1 banner. */
+  bannerY?: number;
 };
 
 export function resolveImage(id: AssetId): ResolvedImage {
@@ -22,6 +24,7 @@ export function resolveImage(id: AssetId): ResolvedImage {
     file: string;
     size: number[];
     alt?: string;
+    bannerY?: number;
     fallback?: { file?: string; size?: number[]; alt?: string };
   };
   const fallback = asset.fallback;
@@ -33,6 +36,7 @@ export function resolveImage(id: AssetId): ResolvedImage {
       height,
       alt: asset.alt ?? "",
       ready: asset.status === "ready",
+      bannerY: asset.bannerY,
     };
   }
   const [width, height] = fallback.size;

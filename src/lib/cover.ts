@@ -16,6 +16,8 @@ export type Cover = {
   /** Stock photos are desaturated to sit in the palette; commissioned covers are graded already. */
   stock: boolean;
   className: string;
+  /** `object-position` for the 3:1 banner, so each cover frames its subject. */
+  bannerPosition: string;
 };
 
 export function coverImage(slug: string): Cover {
@@ -26,11 +28,13 @@ export function coverImage(slug: string): Cover {
       src: asset.src,
       stock: false,
       className: "object-cover object-center",
+      bannerPosition: `50% ${(asset.bannerY ?? 0.5) * 100}%`,
     };
   }
   return {
     src: asset?.src ?? `/covers/themed/${COVER_IMAGE_BY_SLUG[slug]}.jpg`,
     stock: true,
     className: "object-cover object-center",
+    bannerPosition: "50% 50%",
   };
 }

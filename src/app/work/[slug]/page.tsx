@@ -53,7 +53,7 @@ export default async function CaseStudyPage({
     name: study.title,
     headline: study.metaTitle ?? study.title,
     description: study.metaDescription ?? clipDescription(study.summary),
-    image: `${profile.siteUrl}${study.screenshot?.src ?? "/opengraph-image"}`,
+    image: `${profile.siteUrl}${study.screenshot?.src ?? (cover.stock ? "/opengraph-image" : cover.src)}`,
     author: { "@id": PERSON_ID },
     isPartOf: { "@id": WEBSITE_ID },
     inLanguage: "en",
@@ -140,6 +140,7 @@ export default async function CaseStudyPage({
                   cover.className,
                   cover.stock && "grayscale contrast-[0.92] brightness-[1.12]",
                 )}
+                style={{ objectPosition: cover.bannerPosition }}
                 priority
               />
               {cover.stock && (
