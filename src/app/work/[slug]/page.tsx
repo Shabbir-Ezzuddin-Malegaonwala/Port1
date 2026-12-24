@@ -6,6 +6,7 @@ import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { PageBody, PageHero } from "@/components/studio/PageHero";
 import { ArchitectureDiagram } from "@/components/work/ArchitectureDiagram";
 import { Reveal } from "@/components/ui/Reveal";
+import { expertiseFor } from "@/content/expertise";
 import { caseStudies, getCaseStudy } from "@/content/work";
 import { profile } from "@/content/profile";
 import { coverImage } from "@/lib/cover";
@@ -40,6 +41,7 @@ export default async function CaseStudyPage({
   const study = getCaseStudy(slug);
   if (!study) notFound();
   const cover = coverImage(study.slug);
+  const related = expertiseFor(study.slug);
 
   const next =
     caseStudies[(caseStudies.indexOf(study) + 1) % caseStudies.length];
@@ -268,8 +270,29 @@ export default async function CaseStudyPage({
           ],
         ])}
 
+        {related.length > 0 && (
+          <nav
+            className="mt-20 border-t border-hairline pt-8"
+            aria-label="Related expertise"
+          >
+            <p className="hud">Expertise behind this work</p>
+            <ul className="mt-4 flex flex-wrap gap-2">
+              {related.map((e) => (
+                <li key={e.slug}>
+                  <Link href={`/expertise/${e.slug}`} className="chip">
+                    {e.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
+
         <nav
-          className="mt-20 border-t border-hairline pt-8"
+          className={cn(
+            "border-t border-hairline pt-8",
+            related.length > 0 ? "mt-12" : "mt-20",
+          )}
           aria-label="Next case study"
         >
           <p className="hud">Next</p>

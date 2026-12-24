@@ -9,7 +9,9 @@ import { CopyEmail } from "@/components/ui/CopyEmail";
 import { Reveal } from "@/components/ui/Reveal";
 import { StatusChip } from "@/components/ui/StatusChip";
 import { profile } from "@/content/profile";
+import { JsonLd } from "@/components/ui/JsonLd";
 import { pageMetadata } from "@/lib/metadata";
+import { PERSON_ID, WEBSITE_ID, breadcrumbSchema } from "@/lib/schema";
 
 export const metadata = pageMetadata({
   title: "Contact: AI Engineer in Dubai",
@@ -72,6 +74,23 @@ const FIT = [
 export default function ContactPage() {
   return (
     <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "ContactPage",
+          "@id": `${profile.siteUrl}/contact#page`,
+          url: `${profile.siteUrl}/contact`,
+          name: `Contact ${profile.fullName}`,
+          isPartOf: { "@id": WEBSITE_ID },
+          mainEntity: { "@id": PERSON_ID },
+        }}
+      />
+      <JsonLd
+        data={breadcrumbSchema([
+          ["Home", ""],
+          ["Contact", "/contact"],
+        ])}
+      />
       <PageHero station="contact">
         <header>
           <div className="flex items-center gap-4">

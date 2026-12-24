@@ -115,6 +115,11 @@ src/lib/                   types, cn()
 Layers do not reach past each other. Adding a seventh case study is a `src/content/work.ts`
 edit and nothing else.
 
+**Expertise pages** (`/expertise/<slug>`) come from `src/content/expertise.ts`. Each names the
+case studies that back it; every claim on the page must be shown by one of them. Case studies
+link back automatically. Add a discipline only with genuinely distinct content, never a keyword
+variation of an existing page.
+
 **Server components by default.** `"use client"` only on genuinely interactive leaves
 (StatusChip, CopyEmail, Navbar, Preloader, Reveal, SmoothScroll, StudioCanvas, WorkTrack, ProofCard, Hero
 for its mount-triggered stagger, WorkCard, which calls `motion.create()` at module scope for its tap micro-interaction, Footer

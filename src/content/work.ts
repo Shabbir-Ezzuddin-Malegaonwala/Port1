@@ -243,7 +243,7 @@ export const caseStudies: CaseStudy[] = [
     category: "Enterprise Automation",
     metaTitle: "Intelligent RFQ-to-Purchase Order Automation",
     metaDescription:
-      "A 55-step agentic AI workflow that reads RFQ emails, prices every line, waits for suppliers, routes quotes for approval and issues purchase orders for a maritime supply trader.",
+      "A 55-step agentic AI workflow for a maritime supply trader: it reads RFQ emails, prices every line, routes quotes for approval and issues purchase orders.",
     updated: "2026-12-24",
     index: "03",
     title: "Intelligent RFQ-to-Purchase Order Automation",
@@ -766,6 +766,8 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "jordan-valuation-engine",
     category: "Data Analytics & Machine Learning",
+    metaTitle: "Real-Estate Valuation Intelligence Platform",
+    updated: "2026-12-24",
     index: "07",
     title: "Real-Estate Valuation Intelligence",
     kicker: "A launch price the board can defend",
@@ -861,6 +863,8 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "llm-cost-optimisation",
     category: "Artificial Intelligence & Agentic AI",
+    metaTitle: "LLM Cost Optimisation for an AI Platform",
+    updated: "2026-12-24",
     index: "08",
     title: "AI Cost Reduction",
     kicker: "A plan to cut AI spend by 67% without cutting quality",
@@ -945,6 +949,8 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "sse-event-centralisation",
     category: "Software Engineering & Database Systems",
+    metaTitle: "Real-Time AI Streaming Delivery Layer",
+    updated: "2026-12-24",
     index: "09",
     title: "Real-Time AI Delivery",
     kicker: "Every answer, instantly, without disruption",
@@ -1026,6 +1032,8 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "workflow-builder-assistant",
     category: "Artificial Intelligence & Agentic AI",
+    metaTitle: "Agentic AI Workflow Builder Assistant",
+    updated: "2026-12-24",
     index: "10",
     title: "Agentic Workflow Builder",
     kicker: "Describe the automation. Get a working workflow.",
@@ -1114,6 +1122,8 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "ingskills",
     category: "Artificial Intelligence & Agentic AI",
+    metaTitle: "InGSkills: Agentic AI Engineering Playbooks",
+    updated: "2026-12-24",
     index: "11",
     title: "InGSkills",
     kicker: "The playbook behind 100+ agentic AI capabilities",
@@ -1202,6 +1212,8 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "resume-evidence-reconciliation",
     category: "Artificial Intelligence & Agentic AI",
+    metaTitle: "Hiring Intelligence: AI Resume Verification",
+    updated: "2026-12-24",
     index: "12",
     title: "Hiring Intelligence",
     kicker: "Proof, not polish",
@@ -1285,6 +1297,8 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "loopr-finance-dashboard",
     category: "Full-Stack Applications",
+    metaTitle: "Loopr Finance: Financial Analytics Dashboard",
+    updated: "2026-12-24",
     index: "13",
     title: "Loopr Finance",
     kicker: "Every number, one decision-ready view",
@@ -1488,7 +1502,7 @@ export const caseStudies: CaseStudy[] = [
     category: "Data Analytics & Machine Learning",
     metaTitle: "B2B Lead Intelligence Pipeline",
     metaDescription:
-      "A resumable data pipeline that profiled, restructured and enriched a 51,532-row B2B lead list, with integrity gates and a costed buy-versus-build recommendation.",
+      "A resumable data pipeline that profiled, rebuilt and enriched a 51,532-row B2B lead list, ending in a costed buy-versus-build recommendation.",
     updated: "2026-12-24",
     index: "15",
     title: "B2B Lead Intelligence Pipeline",
@@ -1586,7 +1600,7 @@ export const caseStudies: CaseStudy[] = [
     category: "Full-Stack Applications",
     metaTitle: "Pulse: Website Availability Monitoring",
     metaDescription:
-      "Pulse monitors websites and services on a schedule, confirms real outages before alerting, and gives every organisation its own uptime dashboard. ASP.NET Core and PostgreSQL.",
+      "Pulse monitors websites and services on a schedule, confirms real outages before alerting, and gives every organisation its own uptime dashboard.",
     updated: "2026-12-24",
     index: "16",
     title: "Pulse",
@@ -1883,7 +1897,7 @@ export const caseStudies: CaseStudy[] = [
     category: "Full-Stack Applications",
     metaTitle: "Learning Management Platform (PHP)",
     metaDescription:
-      "An online learning platform with courses, lessons, quizzes, assessments, live sessions, payments and messaging, with separate admin, instructor and student areas.",
+      "An online learning platform with courses, quizzes, assessments, live sessions and payments, and separate areas for admins, instructors and students.",
     updated: "2026-12-24",
     index: "19",
     title: "Learning Management Platform",
