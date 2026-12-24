@@ -10,8 +10,18 @@ export type ArchitectureLayer = {
   nodes: string[];
 };
 
+/** Where a project sits in the Work page library. */
+export type ProjectCategory =
+  | "Artificial Intelligence & Agentic AI"
+  | "Enterprise Automation"
+  | "SaaS & Product Development"
+  | "Full-Stack Applications"
+  | "Data Analytics & Machine Learning"
+  | "Software Engineering & Database Systems";
+
 export type CaseStudy = {
   slug: string;
+  category: ProjectCategory;
   /** Search title and description, when the display copy is too long. */
   metaTitle?: string;
   metaDescription?: string;
@@ -57,6 +67,7 @@ export type CaseStudy = {
 
 export type SideProject = {
   name: string;
+  category: ProjectCategory;
   blurb: string;
   stack: string;
   href?: string;

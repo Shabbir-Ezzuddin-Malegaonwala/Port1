@@ -159,5 +159,113 @@
     "fallback": {
       "note": "Flat colour material in createStudio.ts"
     }
+  },
+  "cover-rfq-purchase-order-automation": {
+    "brief": "A10",
+    "status": "pending",
+    "file": "/assets/covers/rfq-purchase-order-automation.webp",
+    "size": [1584, 990],
+    "maxKB": 220,
+    "crop": {
+      "aspect": [16, 10],
+      "centerX": 0.5,
+      "centerY": 0.5
+    },
+    "placement": "Work card (16:10) and case-study banner (centre 3:1 band)",
+    "fallback": {
+      "file": "/covers/themed/stockpilot.jpg",
+      "size": [960, 639],
+      "alt": ""
+    }
+  },
+  "cover-iloveai": {
+    "brief": "A10",
+    "status": "pending",
+    "file": "/assets/covers/iloveai.webp",
+    "size": [1584, 990],
+    "maxKB": 220,
+    "crop": {
+      "aspect": [16, 10],
+      "centerX": 0.5,
+      "centerY": 0.5
+    },
+    "placement": "Work card (16:10) and case-study banner (centre 3:1 band)",
+    "fallback": {
+      "file": "/assets/covers/sse-event-centralisation.webp",
+      "size": [1584, 990],
+      "alt": ""
+    }
+  },
+  "cover-b2b-lead-intelligence": {
+    "brief": "A10",
+    "status": "pending",
+    "file": "/assets/covers/b2b-lead-intelligence.webp",
+    "size": [1584, 990],
+    "maxKB": 220,
+    "crop": {
+      "aspect": [16, 10],
+      "centerX": 0.5,
+      "centerY": 0.5
+    },
+    "placement": "Work card (16:10) and case-study banner (centre 3:1 band)",
+    "fallback": {
+      "file": "/assets/covers/ingskills.webp",
+      "size": [1584, 990],
+      "alt": ""
+    }
+  },
+  "cover-pulse-uptime-monitoring": {
+    "brief": "A10",
+    "status": "pending",
+    "file": "/assets/covers/pulse-uptime-monitoring.webp",
+    "size": [1584, 990],
+    "maxKB": 220,
+    "crop": {
+      "aspect": [16, 10],
+      "centerX": 0.5,
+      "centerY": 0.5
+    },
+    "placement": "Work card (16:10) and case-study banner (centre 3:1 band)",
+    "fallback": {
+      "file": "/covers/themed/nexadesk.jpg",
+      "size": [960, 559],
+      "alt": ""
+    }
+  },
+  "cover-parksecure": {
+    "brief": "A10",
+    "status": "pending",
+    "file": "/assets/covers/parksecure.webp",
+    "size": [1584, 990],
+    "maxKB": 220,
+    "crop": {
+      "aspect": [16, 10],
+      "centerX": 0.5,
+      "centerY": 0.5
+    },
+    "placement": "Work card (16:10) and case-study banner (centre 3:1 band)",
+    "fallback": {
+      "file": "/covers/themed/jordan.jpg",
+      "size": [960, 1280],
+      "alt": ""
+    }
+  },
+  "cover-learning-management-platform": {
+    "brief": "A10",
+    "status": "pending",
+    "file": "/assets/covers/learning-management-platform.webp",
+    "size": [1584, 990],
+    "maxKB": 220,
+    "crop": {
+      "aspect": [16, 10],
+      "centerX": 0.5,
+      "centerY": 0.5
+    },
+    "placement": "Work card (16:10) and case-study banner (centre 3:1 band)",
+    "fallback": {
+      "file": "/assets/covers/workflow-builder-assistant.webp",
+      "size": [1584, 990],
+      "alt": ""
+    }
   }
 }
