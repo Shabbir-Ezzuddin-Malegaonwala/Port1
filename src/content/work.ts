@@ -137,7 +137,7 @@ export const caseStudies: CaseStudy[] = [
     summary:
       "An enterprise operations platform that runs an international client's order-to-billing lifecycle end to end. Nine distinct roles, one shared source of truth, and every approval in the right hands.",
     year: "2026",
-    role: "Independent project · delivery lead, concept to launch",
+    role: "Delivery lead · client demos, requirements and end-to-end quality",
     status: "Delivered to client",
     featured: true,
     span: "wide",
@@ -249,7 +249,7 @@ export const caseStudies: CaseStudy[] = [
       "A multi-tenant conversational AI platform that lets a business launch its own AI assistant with conversation history, user accounts, subscriptions and payments built in. Every part scales independently, so the product grows without a rewrite.",
     year: "2026",
     role: "Design and delivery lead",
-    status: "Production-ready",
+    status: "Platform complete",
     featured: true,
     span: "narrow",
     stack: [
@@ -711,12 +711,12 @@ export const caseStudies: CaseStudy[] = [
     slug: "llm-cost-optimisation",
     index: "07",
     title: "AI Cost Reduction",
-    kicker: "Cutting AI spend by 67% without cutting quality",
+    kicker: "A plan to cut AI spend by 67% without cutting quality",
     summary:
-      "The platform's AI bill was climbing. I traced every dollar to the prompts and call paths that created it, benchmarked four leading models on real traffic, and turned the findings into a 67% reduction in operating cost.",
+      "The platform's AI bill was climbing. I traced every dollar to the prompts and call paths that created it, benchmarked four leading models on real traffic, and turned the findings into a cost plan projecting a 67% reduction in operating cost.",
     year: "2026",
     role: "AI cost and strategy lead",
-    status: "Savings delivered",
+    status: "Optimisation plan delivered",
     featured: true,
     span: "narrow",
     stack: ["AI cost engineering", "Model strategy", "Production analytics"],
@@ -746,7 +746,10 @@ export const caseStudies: CaseStudy[] = [
           label: "Strategy",
           nodes: ["4 models benchmarked", "Low-value calls removed"],
         },
-        { label: "Result", nodes: ["67% lower cost", "No quality sacrifice"] },
+        {
+          label: "Result",
+          nodes: ["67% projected saving", "No quality sacrifice"],
+        },
       ],
     },
     decisions: [
@@ -766,8 +769,8 @@ export const caseStudies: CaseStudy[] = [
     results: [
       {
         value: "67%",
-        label: "Lower AI operating cost",
-        note: "measured on live production traffic",
+        label: "Projected cut in AI operating cost",
+        note: "modelled on live production traffic",
       },
       {
         value: "36%",
@@ -958,9 +961,9 @@ export const caseStudies: CaseStudy[] = [
     slug: "ingskills",
     index: "10",
     title: "InGSkills",
-    kicker: "The playbook behind 100+ production AI capabilities",
+    kicker: "The playbook behind 100+ agentic AI capabilities",
     summary:
-      "A library of 100+ production-ready skills for building agentic AI platforms: orchestration, cost control, retrieval, security, data and integrations. Each one is a self-contained playbook a team can drop into a new build and ship faster.",
+      "A library of 100+ engineering skills for building agentic AI platforms: orchestration, cost control, retrieval, security, data and integrations. Each one is a self-contained playbook a team can drop into a new build and ship faster.",
     year: "2026",
     role: "Creator and systems architect",
     status: "In active use",
@@ -977,7 +980,7 @@ export const caseStudies: CaseStudy[] = [
     problem:
       "Most technical documentation explains how something works. It does not explain the constraint that forced the design, or how to apply the pattern when the next project looks different. A library that only teaches steps does not make the next build faster.",
     built: [
-      "100+ production skills covering the full stack of an agentic platform: agent orchestration, LLM cost accounting, retrieval, integrations, security and data architecture.",
+      "100+ engineering skills covering the full stack of an agentic platform: agent orchestration, LLM cost accounting, retrieval, integrations, security and data architecture.",
       "A consistent playbook for every skill: when to use it, the outcome it delivers, the constraint behind the design, a complete implementation and the rules that transfer.",
       "Four priority tiers that put the highest-leverage capabilities first, so a new platform starts with orchestration and cost control instead of niche details.",
       "Self-contained files with zero shared dependencies, so any capability can be dropped into any project and work on its own.",
@@ -1020,7 +1023,7 @@ export const caseStudies: CaseStudy[] = [
     results: [
       {
         value: "100+",
-        label: "Production-ready capabilities",
+        label: "Reusable AI engineering playbooks",
         note: "orchestration, cost, retrieval, security",
       },
       {

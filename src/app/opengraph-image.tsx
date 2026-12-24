@@ -13,9 +13,9 @@ const TEXT_WIDTH = 600;
 const CITY = profile.location.split(",")[0];
 
 const STATS = [
-  ["67%", "lower AI operating cost"],
+  ["67%", "projected AI cost reduction"],
   ["Zero", "users disrupted by an upgrade"],
-  ["100+", "production AI capabilities"],
+  ["100+", "agentic AI engineering playbooks"],
 ];
 
 async function portraitDataUrl(): Promise<string | null> {

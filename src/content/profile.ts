@@ -9,7 +9,7 @@ export const profile = {
   photo: "/shabbir-ezzuddin.jpg",
   /** Home page and site-wide search description, under 160 characters. */
   metaDescription:
-    "Shabbir Ezzuddin is an AI Engineer and Forward Deployed Engineer in Dubai, building agentic AI, LLM applications, enterprise automation and full-stack software.",
+    "Shabbir Ezzuddin is an AI Engineer and Forward Deployed Engineer in Dubai, UAE, delivering agentic AI, generative AI, AI automation and enterprise software.",
   firstName: "Shabbir",
   initials: "SEM",
   role: "AI Engineer & Forward Deployed Engineer",
@@ -51,10 +51,10 @@ export const profile = {
 export const proofMetrics: Metric[] = [
   {
     value: "67%",
-    label: "Lower AI operating cost",
-    note: "proven on live production traffic",
+    label: "Projected cut in AI operating cost",
+    note: "modelled on live production traffic",
     description:
-      "An enterprise AI platform's model and token spend, traced to the exact prompt and call path creating it, then cut by removing the calls adding no value to the user and picking the right model for each job.",
+      "An enterprise AI platform's model and token spend, traced to the exact prompt and call path creating it, then re-engineered on paper and in benchmarks: remove the calls adding no value to the user and match the right model to each job.",
   },
   {
     value: "Zero",
@@ -72,8 +72,8 @@ export const proofMetrics: Metric[] = [
   },
   {
     value: "100+",
-    label: "Production-ready AI capabilities",
-    note: "built, proven and reused",
+    label: "Agentic AI engineering playbooks",
+    note: "built once, reused on every build",
     description:
       "A reusable library covering the hard parts of an AI platform — agent orchestration, cost control, security, data — each piece ready to drop into a new build without starting over.",
   },
@@ -111,7 +111,7 @@ export const capabilities: Capability[] = [
       "Valuation, pricing and forecasting models with explainable outputs",
       "Document, voice and image data turned into structured records",
       "Power BI and Tableau dashboards that put the evidence behind every number in front of decision-makers",
-      "Deployed on AWS, GCP and Azure, containerised with Docker",
+      "Built to run on AWS, GCP or Azure, containerised with Docker",
     ],
   },
 ];
