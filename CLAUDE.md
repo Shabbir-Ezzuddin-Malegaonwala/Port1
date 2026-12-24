@@ -88,6 +88,11 @@ scrolling moves the camera between them.
 For its own illustration, write a draw function in `studio/screens.ts` and add it to `VIEWS`
 under the case study's slug. Take every word from the `ProjectScreen` passed in.
 
+**Commissioned images** (portrait, covers, window view, room materials) are listed in one
+manifest, `src/content/assets.json`. Cut a master with `node scripts/prepare-asset.mjs <id> <file>`,
+set its status to `"ready"`; `prebuild` runs `scripts/check-assets.mjs`, which fails on a missing,
+wrong-size or over-budget file. `npm run test:assets` covers the crop maths.
+
 **Adding a real screenshot:** save it as `public/projects/<slug>.webp`, 1600x1000, and set
 `screenshot: { src: "/projects/<slug>.webp", alt: "…" }` on the case study. It then replaces the
 illustration on the wall screen (title bar kept, cropped from the top) and the stock cover on

@@ -13,10 +13,10 @@ export const experience: ExperienceEntry[] = [
     period: "Jan 2025 – Dec 2026",
     location: "Dubai, United Arab Emirates",
     summary:
-      "Built the AI products and automation behind an enterprise agentic platform, from a sentence-to-workflow assistant to a cost programme that cut AI spend by 67%.",
+      "Built the AI products and automation behind an enterprise agentic platform, from a sentence-to-workflow assistant to an AI cost programme projecting a 67% reduction in spend.",
     highlights: [
       "Built an AI assistant that turns a plain-English requirement into a complete, runnable automation workflow, backed by a library of 10+ node types.",
-      "Cut AI operating costs by 67% by tracing live production traffic and rebuilding how the platform used models.",
+      "Engineered an AI cost programme projecting a 67% cut in operating cost, built on live production traffic analysis and model benchmarking.",
       "Upgraded the real-time delivery layer behind four AI experiences with zero disruption to users.",
       "Raised the platform's Skill Builder to the industry's published specification, strengthening security and portability.",
       "Hardened the platform's AI engineering teammate so agent execution and file handling hold up under real workloads.",

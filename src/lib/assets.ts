@@ -45,6 +45,11 @@ export function resolveImage(id: AssetId): ResolvedImage {
   };
 }
 
+/** The served path of an asset, for code that loads it itself (the 3D room). */
+export function assetFile(id: AssetId): string {
+  return manifest[id].file;
+}
+
 export function hasAsset(id: string): id is AssetId {
   return id in manifest;
 }
