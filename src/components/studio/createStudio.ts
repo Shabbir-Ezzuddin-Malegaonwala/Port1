@@ -118,7 +118,6 @@ export function createStudio(o: StudioOptions) {
     scene.environment = envTarget.texture;
     pmrem.dispose();
   };
-  buildEnvironment();
   scene.environmentIntensity = 0.32;
 
   const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 80);
@@ -1183,10 +1182,13 @@ export function createStudio(o: StudioOptions) {
   // gaps for taps and scrolling while the room gets ready.
   const yieldToPage = () => new Promise((resolve) => setTimeout(resolve, 0));
   void (async () => {
+    await yieldToPage();
+    if (disposed) return;
+    buildEnvironment();
     for (const child of [...scene.children]) {
       await yieldToPage();
       if (disposed) return;
-      renderer.compile(child, camera, scene);
+      await renderer.compileAsync(child, camera, scene);
     }
     // Photos arriving late are simply uploaded on the draw that first needs them.
     await Promise.race([photosReady, new Promise((resolve) => setTimeout(resolve, 4000))]);

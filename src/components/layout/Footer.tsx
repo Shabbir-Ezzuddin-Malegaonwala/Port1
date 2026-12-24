@@ -9,6 +9,7 @@ import {
   WhatsappIcon,
 } from "@/components/ui/BrandIcons";
 import { profile } from "@/content/profile";
+import { expertise } from "@/content/expertise";
 import { caseStudies } from "@/content/work";
 
 /** The lead case studies, linked from every page. */
@@ -77,6 +78,22 @@ export function Footer() {
                       className="inline-flex min-h-11 items-center text-sm text-muted transition-colors hover:text-ink"
                     >
                       {c.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+
+            <nav aria-label="Expertise">
+              <p className="hud">Expertise</p>
+              <ul className="mt-2">
+                {expertise.map((e) => (
+                  <li key={e.slug}>
+                    <Link
+                      href={`/expertise/${e.slug}`}
+                      className="inline-flex min-h-11 items-center text-sm text-muted transition-colors hover:text-ink"
+                    >
+                      {e.label}
                     </Link>
                   </li>
                 ))}

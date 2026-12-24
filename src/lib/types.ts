@@ -110,3 +110,23 @@ export type Capability = {
   body: string;
   points: string[];
 };
+
+/** A discipline page under /expertise, backed by the case studies it names. */
+export type Expertise = {
+  slug: string;
+  /** Short name for links and breadcrumbs. */
+  label: string;
+  metaTitle: string;
+  metaDescription: string;
+  /** Last real content change, YYYY-MM-DD, for the sitemap. */
+  updated: string;
+  /** H1, then its one gold serif phrase. */
+  title: string;
+  accent: string;
+  intro: string;
+  explained: string[];
+  approach: { title: string; body: string }[];
+  applications: string[];
+  /** Case study slugs, strongest evidence first. */
+  studies: string[];
+};

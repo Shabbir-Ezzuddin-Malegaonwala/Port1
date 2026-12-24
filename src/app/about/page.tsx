@@ -9,7 +9,7 @@ import { profile } from "@/content/profile";
 import { achievements, education, languages } from "@/content/career";
 import { pageMetadata } from "@/lib/metadata";
 import { JsonLd } from "@/components/ui/JsonLd";
-import { profilePageSchema } from "@/lib/schema";
+import { breadcrumbSchema, profilePageSchema } from "@/lib/schema";
 import { resolveImage } from "@/lib/assets";
 
 const portrait = resolveImage("about-portrait");
@@ -44,6 +44,12 @@ export default function AboutPage() {
   return (
     <>
       <JsonLd data={profilePageSchema("/about", `About ${profile.fullName}`)} />
+      <JsonLd
+        data={breadcrumbSchema([
+          ["Home", ""],
+          ["About", "/about"],
+        ])}
+      />
       <PageHero station="proof">
         <header>
           <div className="flex items-center gap-4">
