@@ -37,6 +37,19 @@ test("Crop is clamped inside the frame when the centre is near an edge", () => {
   assert.equal(l.left, 0);
 });
 
+test("Scale zooms in around the centre and stays in frame", () => {
+  const r = cropRect(1536, 1024, {
+    aspect: [1200, 630],
+    centerX: 0.578,
+    centerY: 0.35,
+    scale: 0.85,
+  });
+  assert.equal(r.width, 1306);
+  assert.equal(r.height, 685);
+  assert.ok(r.left >= 0 && r.left + r.width <= 1536);
+  assert.ok(r.top >= 0 && r.top + r.height <= 1024);
+});
+
 test("Exact-aspect source is used whole", () => {
   const r = cropRect(2400, 1500, {
     aspect: [16, 10],

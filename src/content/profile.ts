@@ -5,6 +5,11 @@ export const profile = {
   fullName: "Shabbir Ezzuddin",
   /** Full legal name, for search engines joining up profiles. */
   alternateName: "Shabbir Ezzuddin Malegaonwala",
+  /**
+   * Google Search Console "HTML tag" value: only the content="…" part.
+   * Empty means no tag is rendered.
+   */
+  googleSiteVerification: "",
   /** Studio portrait, used in structured data. */
   photo: "/shabbir-ezzuddin.jpg",
   /** Home page and site-wide search description, under 160 characters. */
