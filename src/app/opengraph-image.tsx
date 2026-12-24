@@ -8,15 +8,24 @@ export const alt = `${profile.fullName} · ${profile.role}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-/** Text stays in the left column; the right 45% is reserved for the portrait. */
-const TEXT_WIDTH = 600;
+/**
+ * Safe areas. Square previews (WhatsApp, some chat apps) keep only the centre
+ * 630 x 630, x 285-915, so the name and the face live there. The left band is
+ * a landscape-only bonus: losing it in a square crop loses nothing essential.
+ */
+const SAFE_LEFT = 285;
+const NAME_LEFT = SAFE_LEFT + 28;
+const NAME_WIDTH = 330;
 const CITY = profile.location.split(",")[0];
+const HOST = new URL(profile.siteUrl).host;
 
 const STATS = [
   ["67%", "projected AI cost reduction"],
   ["Zero", "users disrupted by an upgrade"],
   ["100+", "agentic AI engineering playbooks"],
 ];
+
+const MUTED = "rgba(246,242,234,0.68)";
 
 async function portraitDataUrl(): Promise<string | null> {
   const photo = resolveImage("share-card");
@@ -49,45 +58,80 @@ export default async function OpengraphImage() {
           style={{ position: "absolute", inset: 0, objectFit: "cover" }}
         />
       )}
-      {portrait && (
-        // Keeps the text column readable whatever the photo's left side holds.
-        <div
-          style={{
-            position: "absolute",
-            top: 0,
-            left: 0,
-            width: 820,
-            height: "100%",
-            backgroundImage:
-              "linear-gradient(90deg, #0a0b10 0%, #0a0b10 62%, rgba(10,11,16,0) 100%)",
-          }}
-        />
-      )}
-
+      {/* Solid behind the stats and the name, fading out before the face. */}
       <div
         style={{
+          position: "absolute",
+          top: 0,
+          left: 0,
+          width: 680,
+          height: "100%",
+          backgroundImage:
+            "linear-gradient(90deg, #0a0b10 0%, #0a0b10 62%, rgba(10,11,16,0) 100%)",
+        }}
+      />
+
+      {/* Landscape-only band: the stats. */}
+      <div
+        style={{
+          position: "absolute",
+          top: 0,
+          left: 0,
+          width: SAFE_LEFT,
+          height: "100%",
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: "center",
+          gap: 30,
+          padding: "0 32px 0 64px",
+          borderRight: "1px solid rgba(246,242,234,0.12)",
+        }}
+      >
+        {STATS.map(([value, label]) => (
+          <div key={label} style={{ display: "flex", flexDirection: "column" }}>
+            <div style={{ color: "#e7bd6f", fontSize: 34 }}>{value}</div>
+            <div
+              style={{
+                color: MUTED,
+                fontSize: 17,
+                lineHeight: 1.3,
+                marginTop: 4,
+              }}
+            >
+              {label}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* Square-safe column: who, what, where. */}
+      <div
+        style={{
+          position: "absolute",
+          top: 0,
+          left: NAME_LEFT,
+          width: NAME_WIDTH,
+          height: "100%",
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          width: TEXT_WIDTH + 80,
-          height: "100%",
-          padding: "64px 0 64px 80px",
+          padding: "68px 0 60px",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
           <div
             style={{
-              width: 10,
-              height: 10,
+              width: 9,
+              height: 9,
               borderRadius: 999,
               background: "#6f8f6a",
             }}
           />
           <div
             style={{
-              color: "rgba(246,242,234,0.68)",
-              fontSize: 22,
-              letterSpacing: 6,
+              color: MUTED,
+              fontSize: 16,
+              letterSpacing: 3,
               textTransform: "uppercase",
             }}
           >
@@ -104,10 +148,10 @@ export default async function OpengraphImage() {
               key={word}
               style={{
                 color,
-                fontSize: 92,
+                fontSize: 70,
                 fontWeight: 700,
-                letterSpacing: -4,
-                lineHeight: 1.05,
+                letterSpacing: -2.5,
+                lineHeight: 1.04,
               }}
             >
               {word}
@@ -115,42 +159,21 @@ export default async function OpengraphImage() {
           ))}
           <div
             style={{
-              color: "rgba(246,242,234,0.68)",
-              fontSize: 26,
-              lineHeight: 1.35,
-              marginTop: 20,
+              color: "#f6f2ea",
+              fontSize: 25,
+              lineHeight: 1.3,
+              marginTop: 22,
             }}
           >
-            {profile.roleLong}
+            {profile.role}
+          </div>
+          <div style={{ color: MUTED, fontSize: 19, marginTop: 10 }}>
+            Agentic AI · Generative AI · Automation
           </div>
         </div>
 
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            borderTop: "1px solid rgba(246,242,234,0.12)",
-            paddingTop: 28,
-          }}
-        >
-          {STATS.map(([value, label]) => (
-            <div
-              key={label}
-              style={{ display: "flex", flexDirection: "column", width: 180 }}
-            >
-              <div style={{ color: "#e7bd6f", fontSize: 36 }}>{value}</div>
-              <div
-                style={{
-                  color: "rgba(246,242,234,0.68)",
-                  fontSize: 19,
-                  lineHeight: 1.3,
-                  marginTop: 6,
-                }}
-              >
-                {label}
-              </div>
-            </div>
-          ))}
+        <div style={{ color: MUTED, fontSize: 17, letterSpacing: 1 }}>
+          {HOST}
         </div>
       </div>
     </div>,

@@ -71,6 +71,9 @@ export const metadata: Metadata = {
     description: profile.metaDescription,
   },
   robots: { index: true, follow: true },
+  verification: {
+    google: profile.googleSiteVerification || undefined,
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
