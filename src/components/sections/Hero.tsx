@@ -28,13 +28,15 @@ export function Hero() {
           <span className="hud hidden sm:inline">01 / Index</span>
         </div>
 
-        <p className="text-[1.0625rem] font-semibold tracking-[-0.01em] min-[1024px]:text-lg">
-          {profile.role}
-        </p>
-
-        <h1 className="display mt-3 text-balance text-[clamp(2.5rem,3.7vw,4rem)] min-[1024px]:mt-4">
-          Turning complex business challenges into{" "}
-          <span className="accent">intelligent software.</span>
+        {/* The role line belongs to the heading, so search reads who this is. */}
+        <h1>
+          <span className="block text-[1.0625rem] font-semibold tracking-[-0.01em] min-[1024px]:text-lg">
+            {profile.role}
+          </span>
+          <span className="display mt-3 block text-balance text-[clamp(2.5rem,3.7vw,4rem)] min-[1024px]:mt-4">
+            Turning complex business challenges into{" "}
+            <span className="accent">intelligent software.</span>
+          </span>
         </h1>
 
         <p className="mt-4 text-pretty text-[1.0625rem] leading-relaxed text-muted min-[1024px]:mt-6">

@@ -129,4 +129,6 @@ export type Expertise = {
   applications: string[];
   /** Case study slugs, strongest evidence first. */
   studies: string[];
+  /** Real questions recruiters and clients ask, answered from the work. */
+  faq: { q: string; a: string }[];
 };

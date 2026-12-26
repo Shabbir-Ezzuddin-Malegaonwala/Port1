@@ -8,6 +8,7 @@ import { PageBody, PageHero } from "@/components/studio/PageHero";
 import { CopyEmail } from "@/components/ui/CopyEmail";
 import { Reveal } from "@/components/ui/Reveal";
 import { StatusChip } from "@/components/ui/StatusChip";
+import { languages } from "@/content/career";
 import { profile } from "@/content/profile";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { pageMetadata } from "@/lib/metadata";
@@ -69,6 +70,28 @@ const FIT = [
   "Automation that removes a recurring cost from your business",
   "A second opinion on an AI system that is slow, expensive or unreliable",
   "Partnerships where the hard part is making AI dependable at scale",
+];
+
+/** How an engagement works, for recruiters and clients deciding to write. */
+const WORKING = [
+  {
+    term: "Ways to work together",
+    detail: `${profile.availabilityLine}.`,
+  },
+  {
+    term: "Location and hours",
+    detail:
+      "Based in Dubai, on Gulf Standard Time (UTC+4). On site with teams in the UAE, or remote.",
+  },
+  {
+    term: "Languages",
+    detail: `${languages.join(", ")}.`,
+  },
+  {
+    term: "First step",
+    detail:
+      "A short call about the problem and what a win looks like. You get a straight answer on whether I am the right person for it.",
+  },
 ];
 
 export default function ContactPage() {
@@ -192,6 +215,24 @@ export default function ContactPage() {
               </Reveal>
             ))}
           </ul>
+        </section>
+
+        <section className="mt-16">
+          <div className="flex items-center gap-4">
+            <h2 className="hud text-gold">Working together</h2>
+            <span className="rule-fade flex-1" aria-hidden />
+          </div>
+
+          <dl className="mt-8 max-w-3xl">
+            {WORKING.map(({ term, detail }) => (
+              <Reveal key={term} className="ledger-row sm:flex sm:gap-8">
+                <dt className="hud shrink-0 pt-0.5 sm:w-48">{term}</dt>
+                <dd className="mt-2 text-pretty leading-relaxed text-ink/85 sm:mt-0">
+                  {detail}
+                </dd>
+              </Reveal>
+            ))}
+          </dl>
         </section>
       </PageBody>
     </>

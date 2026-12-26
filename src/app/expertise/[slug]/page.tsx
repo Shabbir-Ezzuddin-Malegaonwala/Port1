@@ -70,6 +70,19 @@ export default async function ExpertisePage({
         }}
       />
       <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "@id": `${url}#faq`,
+          url,
+          mainEntity: page.faq.map(({ q, a }) => ({
+            "@type": "Question",
+            name: q,
+            acceptedAnswer: { "@type": "Answer", text: a },
+          })),
+        }}
+      />
+      <JsonLd
         data={breadcrumbSchema([
           ["Home", ""],
           [page.label, path],
@@ -136,6 +149,19 @@ export default async function ExpertisePage({
               <WorkCard key={study.slug} study={study} />
             ))}
           </div>
+        </Section>
+
+        <Section index="05" label="Questions">
+          <dl className="max-w-3xl">
+            {page.faq.map(({ q, a }) => (
+              <div key={q} className="ledger-row">
+                <dt className="font-semibold tracking-[-0.01em]">{q}</dt>
+                <dd className="mt-3 text-pretty leading-relaxed text-ink/85">
+                  {a}
+                </dd>
+              </div>
+            ))}
+          </dl>
         </Section>
 
         <nav
