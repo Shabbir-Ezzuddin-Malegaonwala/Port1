@@ -3,8 +3,12 @@ import type { Capability, Metric } from "@/lib/types";
 export const profile = {
   /** Public professional name, used everywhere on the site. */
   fullName: "Shabbir Ezzuddin",
-  /** Full legal name, for search engines joining up profiles. */
-  alternateName: "Shabbir Ezzuddin Malegaonwala",
+  /** Full legal name first, then the spellings people search for. */
+  alternateName: [
+    "Shabbir Ezzuddin Malegaonwala",
+    "Shabbir Malegaonwala",
+    "Shabbir Malegaon",
+  ],
   /**
    * Google Search Console "HTML tag" value: only the content="…" part.
    * Empty means no tag is rendered.
