@@ -5,10 +5,10 @@ import { profile } from "@/content/profile";
 
 /** When each page's content last really changed. Update with the content. */
 const UPDATED: Record<string, string> = {
-  "": "2026-12-21",
+  "": "2026-12-26",
   "/work": "2026-12-24",
   "/about": "2026-12-21",
-  "/contact": "2026-12-21",
+  "/contact": "2026-12-26",
 };
 /** Case studies without their own `updated` date last changed here. */
 const STUDIES_UPDATED = "2026-12-19";
