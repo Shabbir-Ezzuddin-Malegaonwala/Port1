@@ -12,7 +12,7 @@ export const expertise: Expertise[] = [
     metaTitle: "Agentic AI and Generative AI Engineer, Dubai",
     metaDescription:
       "Agentic AI and generative AI engineering in Dubai: LLM applications, AI agents, RAG and multi-agent products built for production, with case studies.",
-    updated: "2026-12-24",
+    updated: "2026-12-26",
     title: "Agentic and generative AI,",
     accent: "built for production.",
     intro:
@@ -54,6 +54,24 @@ export const expertise: Expertise[] = [
       "llm-cost-optimisation",
       "resume-evidence-reconciliation",
     ],
+    faq: [
+      {
+        q: "What is the difference between generative AI and agentic AI?",
+        a: "Generative AI produces content: text, images or structured data. Agentic AI gives that model tools, memory and a goal, so it can plan, call other systems, check its own work and hand over to a person. Most business value comes from the agentic step, and so does most of the engineering.",
+      },
+      {
+        q: "Which models and frameworks do you work with?",
+        a: "Claude, Llama and other leading models, chosen per task on cost and quality. Orchestration with LangChain and LangGraph, retrieval with embeddings and vector databases such as FAISS and ChromaDB, and evaluation and tracing so behaviour can be measured, not guessed.",
+      },
+      {
+        q: "How do you keep AI agents reliable in production?",
+        a: "By limiting what the model decides. Calculations run in ordinary code, outputs are checked before they are used, every result keeps a trace, and decisions with real risk wait for a person to approve them.",
+      },
+      {
+        q: "Can you reduce the cost of an AI feature we already run?",
+        a: "Yes. The method is to trace spend to the exact prompts and call paths creating it, remove calls that add nothing for the user, and match each job to the right model. On one enterprise platform that produced a plan projecting a 67% cut in AI operating cost.",
+      },
+    ],
   },
   {
     slug: "forward-deployed-engineering",
@@ -61,7 +79,7 @@ export const expertise: Expertise[] = [
     metaTitle: "Forward Deployed Engineer in Dubai, UAE",
     metaDescription:
       "Forward deployed engineering in Dubai: working inside a client's operation to turn real requirements into AI and software that runs in production.",
-    updated: "2026-12-24",
+    updated: "2026-12-26",
     title: "Forward deployed engineering,",
     accent: "inside the business.",
     intro:
@@ -103,6 +121,24 @@ export const expertise: Expertise[] = [
       "sse-event-centralisation",
       "llm-cost-optimisation",
     ],
+    faq: [
+      {
+        q: "What does a forward deployed engineer do?",
+        a: "Works inside a customer's operation to understand how the work really happens, then designs, builds and ships the AI and software that improves it, and stays until it runs in production. It combines scoping, engineering and delivery in one role.",
+      },
+      {
+        q: "How is it different from a consultant or a solutions engineer?",
+        a: "A consultant usually hands over a recommendation, and a solutions engineer often supports the sale. A forward deployed engineer owns the build itself: the code, the integration with the customer's systems and the result after go-live.",
+      },
+      {
+        q: "Where do you start with a new client?",
+        a: "With the workflow as people actually run it, exceptions included, and the one step that costs the most time or money. Automating that step first shows value early and earns the trust needed for the rest.",
+      },
+      {
+        q: "Can you work on site with a team in Dubai?",
+        a: "Yes. I am based in Dubai and open to full-time roles as well as project and consulting work, so sitting with a UAE team where the work happens is straightforward.",
+      },
+    ],
   },
   {
     slug: "enterprise-automation",
@@ -110,7 +146,7 @@ export const expertise: Expertise[] = [
     metaTitle: "Enterprise AI Automation Engineer, Dubai",
     metaDescription:
       "Enterprise AI automation in Dubai: workflow automation, document and email intelligence, approvals and audit trails that take repetitive work off teams.",
-    updated: "2026-12-24",
+    updated: "2026-12-26",
     title: "Enterprise automation",
     accent: "that removes the busywork.",
     intro:
@@ -152,6 +188,24 @@ export const expertise: Expertise[] = [
       "stockpilot",
       "workflow-builder-assistant",
     ],
+    faq: [
+      {
+        q: "Which processes are worth automating first?",
+        a: "The ones that repeat often, follow recognisable rules and cost real time when done by hand: reading and keying in documents, preparing quotations, routing approvals and chasing status updates. One well-chosen process usually pays for the next.",
+      },
+      {
+        q: "Does automation remove our team's control over decisions?",
+        a: "No. Automation prepares the work and people keep the decisions that carry risk. In the RFQ workflow every quotation is priced and drafted automatically, and a person approves each one before it reaches the customer.",
+      },
+      {
+        q: "Can it work with the email, chat and data we already use?",
+        a: "That is the starting point. The RFQ automation works from incoming email and the trader's own stock and pricing history, and FURAT runs a small business from a Telegram chat. The automation fits the team's tools, not the other way round.",
+      },
+      {
+        q: "How is an automated process audited?",
+        a: "Every step records what it received, what it decided and who approved it. Role-based access controls who can see and change what, so an operations lead can answer what happened and why at any time.",
+      },
+    ],
   },
   {
     slug: "ai-native-software-development",
@@ -159,7 +213,7 @@ export const expertise: Expertise[] = [
     metaTitle: "AI-Native Software Developer in Dubai",
     metaDescription:
       "AI-native software development in Dubai: full-stack products built with AI coding agents, with AI features designed in from the first line of code.",
-    updated: "2026-12-24",
+    updated: "2026-12-26",
     title: "AI-native software,",
     accent: "from the first line.",
     intro:
@@ -199,6 +253,24 @@ export const expertise: Expertise[] = [
       "buddyai-platform",
       "pulse-uptime-monitoring",
       "loopr-finance-dashboard",
+    ],
+    faq: [
+      {
+        q: "What does AI-native development mean?",
+        a: "Two things: AI is part of how the software is built, with coding agents working under clear engineering rules, and AI is part of what the software does, designed into the product from the start instead of added later.",
+      },
+      {
+        q: "Do you use Claude Code?",
+        a: "Yes. AI coding agents such as Claude Code are part of my daily workflow, with written project rules, code review and quality gates so the speed does not come at the cost of reliability.",
+      },
+      {
+        q: "Is software built with AI coding agents ready for production?",
+        a: "It is when the engineering discipline around it is. Agents work to written standards, every change is reviewed, and products are checked in a real browser and deployed early so problems surface in use, not after launch.",
+      },
+      {
+        q: "Which technology do you build with?",
+        a: "Python and TypeScript, with FastAPI and Flask on the back end, Next.js and React on the front end, PostgreSQL for data and Docker for deployment, plus the LLM tooling the product needs.",
+      },
     ],
   },
 ];
