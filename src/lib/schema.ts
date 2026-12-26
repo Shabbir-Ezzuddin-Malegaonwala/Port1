@@ -1,11 +1,14 @@
 import { languages } from "@/content/career";
 import { profile } from "@/content/profile";
+import { resolveImage } from "@/lib/assets";
 
 /** Stable ids, so every page's JSON-LD points at the same person and site. */
 export const PERSON_ID = `${profile.siteUrl}/#person`;
 export const WEBSITE_ID = `${profile.siteUrl}/#website`;
 
 const absolute = (path: string) => `${profile.siteUrl}${path}`;
+
+const portrait = resolveImage("about-portrait");
 
 /** Site-wide graph: the site and the person it belongs to. */
 export const siteSchema = {
@@ -26,11 +29,17 @@ export const siteSchema = {
       name: profile.fullName,
       alternateName: profile.alternateName,
       url: profile.siteUrl,
-      image: {
-        "@type": "ImageObject",
-        url: absolute(profile.photo),
-        caption: `${profile.fullName}, ${profile.role}`,
-      },
+      // The portrait shown on the about page first, so search sees one face.
+      image: [
+        {
+          "@type": "ImageObject",
+          url: absolute(portrait.src),
+          width: portrait.width,
+          height: portrait.height,
+          caption: portrait.alt,
+        },
+        absolute(profile.photo),
+      ],
       jobTitle: profile.role,
       hasOccupation: {
         "@type": "Occupation",

@@ -2,12 +2,13 @@ import type { MetadataRoute } from "next";
 import { expertise } from "@/content/expertise";
 import { caseStudies } from "@/content/work";
 import { profile } from "@/content/profile";
+import { resolveImage } from "@/lib/assets";
 
 /** When each page's content last really changed. Update with the content. */
 const UPDATED: Record<string, string> = {
   "": "2026-12-26",
   "/work": "2026-12-24",
-  "/about": "2026-12-21",
+  "/about": "2026-12-26",
   "/contact": "2026-12-26",
 };
 /** Case studies without their own `updated` date last changed here. */
@@ -19,6 +20,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: date,
     changeFrequency: "monthly" as const,
     priority: path === "" ? 1 : 0.8,
+    // The portrait, so image search ties the face to the name.
+    ...((path === "" || path === "/about") && {
+      images: [`${profile.siteUrl}${resolveImage("about-portrait").src}`],
+    }),
   }));
 
   const studyRoutes = caseStudies.map((c) => ({
