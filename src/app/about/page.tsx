@@ -15,7 +15,7 @@ import { resolveImage } from "@/lib/assets";
 const portrait = resolveImage("about-portrait");
 
 export const metadata = pageMetadata({
-  title: `About ${profile.alternateName[0]}`,
+  title: "About: AI Engineer in Dubai",
   description:
     "About Shabbir Ezzuddin, an AI Engineer and Forward Deployed Engineer in Dubai: background, education and how he turns business requirements into working AI.",
   path: "/about",
@@ -62,11 +62,6 @@ export default function AboutPage() {
             I build AI that moves
             <span className="accent"> the business forward.</span>
           </h1>
-          <p className="mt-6 max-w-2xl text-pretty text-lg leading-relaxed text-muted">
-            I&apos;m {profile.alternateName[0]}, known professionally as{" "}
-            {profile.fullName}: an AI Engineer and Forward Deployed Engineer
-            based in Dubai.
-          </p>
         </header>
       </PageHero>
 
