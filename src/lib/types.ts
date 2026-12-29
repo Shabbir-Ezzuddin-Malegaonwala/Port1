@@ -132,3 +132,30 @@ export type Expertise = {
   /** Real questions recruiters and clients ask, answered from the work. */
   faq: { q: string; a: string }[];
 };
+
+/** A technical article under /insights, grounded in the case studies it names. */
+export type Article = {
+  slug: string;
+  /** H1, then its one gold serif phrase. */
+  title: string;
+  accent: string;
+  metaTitle: string;
+  metaDescription: string;
+  /** YYYY-MM-DD. */
+  published: string;
+  updated: string;
+  readingMinutes: number;
+  /** Case study slug whose cover illustrates the article. */
+  cover: string;
+  /** The standfirst under the H1. */
+  summary: string;
+  takeaways: string[];
+  sections: { heading: string; body: string[]; points?: string[] }[];
+  /** Says plainly which figures are measured and which are projected. */
+  evidence: string;
+  /** Case study slugs, strongest evidence first. */
+  studies: string[];
+  /** Expertise slugs this article supports. */
+  expertise: string[];
+  faq: { q: string; a: string }[];
+};

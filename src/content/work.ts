@@ -852,12 +852,6 @@ export const caseStudies: CaseStudy[] = [
         note: "no black box",
       },
     ],
-    links: [
-      {
-        label: "Explore the project",
-        href: "https://github.com/Shabbir-Ezzuddin-Malegaonwala/Real-Estate-Jordan",
-      },
-    ],
   },
 
   {

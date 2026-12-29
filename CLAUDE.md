@@ -120,6 +120,16 @@ case studies that back it; every claim on the page must be shown by one of them.
 link back automatically. Add a discipline only with genuinely distinct content, never a keyword
 variation of an existing page.
 
+**Insights** (`/insights/<slug>`) come from `src/content/insights.ts`. Every figure must come from a
+case study, and `evidence` says plainly which figures are measured and which are projected. Case
+studies and expertise pages link to the articles that cite them automatically. A new article
+needs its `updated` date, which also drives the sitemap and IndexNow.
+
+**Phones on inner pages** (below 1024px, any route but `/`) do not load the 3D room: `PageHero`
+shows a still from `public/stills/<station>.webp`, cut from the live scene at 390px. A new
+station used by an inner page needs its still. The room loads once the visitor reaches the home
+page and then stays, and `html[data-scene="live"]` hides the stills.
+
 **Server components by default.** `"use client"` only on genuinely interactive leaves
 (StatusChip, CopyEmail, Navbar, Preloader, Reveal, SmoothScroll, StudioCanvas, WorkTrack, ProofCard, Hero
 for its mount-triggered stagger, WorkCard, which calls `motion.create()` at module scope for its tap micro-interaction, Footer

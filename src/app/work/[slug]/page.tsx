@@ -7,6 +7,7 @@ import { PageBody, PageHero } from "@/components/studio/PageHero";
 import { ArchitectureDiagram } from "@/components/work/ArchitectureDiagram";
 import { Reveal } from "@/components/ui/Reveal";
 import { expertiseFor } from "@/content/expertise";
+import { articlesFor } from "@/content/insights";
 import { caseStudies, getCaseStudy } from "@/content/work";
 import { profile } from "@/content/profile";
 import { coverImage } from "@/lib/cover";
@@ -42,6 +43,7 @@ export default async function CaseStudyPage({
   if (!study) notFound();
   const cover = coverImage(study.slug);
   const related = expertiseFor(study.slug);
+  const reading = articlesFor(study.slug);
 
   const next =
     caseStudies[(caseStudies.indexOf(study) + 1) % caseStudies.length];
@@ -288,10 +290,31 @@ export default async function CaseStudyPage({
           </nav>
         )}
 
+        {reading.length > 0 && (
+          <nav
+            className={cn(
+              "border-t border-hairline pt-8",
+              related.length > 0 ? "mt-12" : "mt-20",
+            )}
+            aria-label="Further reading"
+          >
+            <p className="hud">Further reading</p>
+            <ul className="mt-4 flex flex-wrap gap-2">
+              {reading.map((a) => (
+                <li key={a.slug}>
+                  <Link href={`/insights/${a.slug}`} className="chip">
+                    {a.metaTitle}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
+
         <nav
           className={cn(
             "border-t border-hairline pt-8",
-            related.length > 0 ? "mt-12" : "mt-20",
+            related.length + reading.length > 0 ? "mt-12" : "mt-20",
           )}
           aria-label="Next case study"
         >

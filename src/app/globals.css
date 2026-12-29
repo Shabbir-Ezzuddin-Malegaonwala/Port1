@@ -598,3 +598,8 @@ html.lenis body {
     animation: none;
   }
 }
+
+/* PageHero's phone still gives way once the live room is behind the page. */
+html[data-scene="live"] .page-still {
+  display: none;
+}
