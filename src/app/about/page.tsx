@@ -175,7 +175,13 @@ export default function AboutPage() {
                 delay={i * 0.06}
                 className="panel flex flex-col gap-6 bg-elevated/60 p-7"
               >
-                {e.logo && <LogoPlate src={e.logo} className="h-36" />}
+                {e.logo && (
+                  <LogoPlate
+                    src={e.logo}
+                    alt={`${e.school} logo`}
+                    className="h-36"
+                  />
+                )}
                 <div>
                   <span className="hud">{e.period}</span>
                   <h3 className="mt-2 text-xl font-semibold leading-snug tracking-[-0.02em]">

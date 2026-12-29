@@ -18,7 +18,13 @@ export function Education() {
             delay={i * 0.08}
             className="panel bg-elevated/90 p-6 sm:p-8"
           >
-            {e.logo && <LogoPlate src={e.logo} className="h-40" />}
+            {e.logo && (
+              <LogoPlate
+                src={e.logo}
+                alt={`${e.school} logo`}
+                className="h-40"
+              />
+            )}
 
             <p className="hud mt-7">{e.period}</p>
             <h3 className="display mt-3 text-balance text-[clamp(1.5rem,2.4vw,2.125rem)] leading-[1.1]">
