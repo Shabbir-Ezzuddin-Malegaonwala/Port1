@@ -8,6 +8,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { TapScale } from "@/components/ui/TapScale";
 import { WorkCard } from "@/components/work/WorkCard";
 import { expertise, getExpertise } from "@/content/expertise";
+import { articlesForExpertise } from "@/content/insights";
 import { profile } from "@/content/profile";
 import { getCaseStudy } from "@/content/work";
 import { pageMetadata } from "@/lib/metadata";
@@ -40,6 +41,7 @@ export default async function ExpertisePage({
     .map(getCaseStudy)
     .filter((s): s is CaseStudy => Boolean(s));
   const others = expertise.filter((e) => e !== page);
+  const reading = articlesForExpertise(page.slug);
   const path = `/expertise/${page.slug}`;
   const url = `${profile.siteUrl}${path}`;
 
@@ -179,6 +181,24 @@ export default async function ExpertisePage({
             ))}
           </ul>
         </nav>
+
+        {reading.length > 0 && (
+          <nav
+            className="mt-12 border-t border-hairline pt-8"
+            aria-label="Further reading"
+          >
+            <p className="hud">Further reading</p>
+            <ul className="mt-4 flex flex-wrap gap-2">
+              {reading.map((a) => (
+                <li key={a.slug}>
+                  <Link href={`/insights/${a.slug}`} className="chip">
+                    {a.metaTitle}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
 
         <Reveal className="mt-12 flex flex-wrap gap-3">
           <TapScale className="inline-block">
