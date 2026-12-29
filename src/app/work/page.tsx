@@ -160,7 +160,7 @@ export default function WorkPage() {
               delay={i * 0.05}
               className={lone(i, featured.length)}
             >
-              <WorkCard study={study} />
+              <WorkCard study={study} heading="h3" />
             </Reveal>
           ))}
         </div>
@@ -222,7 +222,7 @@ export default function WorkPage() {
                       delay={i * 0.05}
                       className={lone(i, cards.length)}
                     >
-                      <WorkCard study={study} />
+                      <WorkCard study={study} heading="h4" />
                     </Reveal>
                   ))}
                 </div>

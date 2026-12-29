@@ -13,7 +13,14 @@ import type { CaseStudy } from "@/lib/types";
 const MotionLink = motion.create(Link);
 
 /** Grid span is owned by the parent; the card only fills what it is given. */
-export function WorkCard({ study }: { study: CaseStudy }) {
+export function WorkCard({
+  study,
+  heading: Heading = "h2",
+}: {
+  study: CaseStudy;
+  /** Keeps the page outline in order; one level below the section heading. */
+  heading?: "h2" | "h3" | "h4";
+}) {
   const cover = coverImage(study.slug);
   return (
     <MotionLink
@@ -45,9 +52,9 @@ export function WorkCard({ study }: { study: CaseStudy }) {
         <span className="hud">{study.status}</span>
       </div>
 
-      <h2 className="mt-6 text-[clamp(1.35rem,2.4vw,1.85rem)] font-semibold leading-tight tracking-[-0.025em]">
+      <Heading className="mt-6 text-[clamp(1.35rem,2.4vw,1.85rem)] font-semibold leading-tight tracking-[-0.025em]">
         {study.title}
-      </h2>
+      </Heading>
       <p className="accent mt-1.5 text-lg">{study.kicker}</p>
 
       <p className="mt-4 max-w-xl flex-1 text-sm leading-relaxed text-muted">
