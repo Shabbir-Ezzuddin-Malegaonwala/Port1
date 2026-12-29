@@ -1,4 +1,5 @@
-# Notifies Bing through IndexNow once Vercel reports a successful production deploy of main.
+# Notifies Bing through IndexNow once Vercel reports a successful production deploy of main's latest commit
+# (status events run on the default branch; preview statuses of older commits are skipped).
 name: IndexNow
 
 on:
@@ -19,7 +20,7 @@ jobs:
       github.event_name == 'workflow_dispatch' ||
       (github.event.state == 'success' &&
        github.event.context == 'Vercel' &&
-       contains(github.event.branches.*.name, 'main'))
+       github.event.sha == github.sha)
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
