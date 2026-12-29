@@ -146,7 +146,7 @@ export default async function ExpertisePage({
         <Section index="04" label="The evidence">
           <div className="grid gap-5 md:grid-cols-2">
             {studies.map((study) => (
-              <WorkCard key={study.slug} study={study} />
+              <WorkCard key={study.slug} study={study} heading="h3" />
             ))}
           </div>
         </Section>
