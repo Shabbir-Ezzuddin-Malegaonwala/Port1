@@ -1,0 +1,30 @@
+# Notifies Bing through IndexNow once Vercel reports a successful production deploy of main.
+name: IndexNow
+
+on:
+  status:
+  workflow_dispatch:
+    inputs:
+      all:
+        description: "Submit every page in the sitemap"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  submit:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.state == 'success' &&
+       github.event.context == 'Vercel' &&
+       contains(github.event.branches.*.name, 'main'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/indexnow.mjs ${{ inputs.all && '--all' || '' }}

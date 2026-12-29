@@ -46,6 +46,7 @@
       "centerX": 0.5,
       "centerY": 0.5
     },
+    "alt": "Glass panel and aluminium profiles with a job tag, the materials behind a fabrication operations workflow",
     "placement": "Work card (16:10) and case-study banner (centre 3:1 band)"
   },
   "cover-llm-cost-optimisation": {
@@ -59,6 +60,7 @@
       "centerX": 0.5,
       "centerY": 0.5
     },
+    "alt": "Brass balance scale weighing gold coins, for cutting LLM spend without cutting quality",
     "placement": "Work card (16:10) and case-study banner (centre 3:1 band)"
   },
   "cover-sse-event-centralisation": {
@@ -72,6 +74,7 @@
       "centerX": 0.5,
       "centerY": 0.5
     },
+    "alt": "Gold light trails streaming down a dark corridor, for real-time AI response streaming",
     "placement": "Work card (16:10) and case-study banner (centre 3:1 band)"
   },
   "cover-workflow-builder-assistant": {
@@ -85,6 +88,7 @@
       "centerX": 0.5,
       "centerY": 0.5
     },
+    "alt": "Workflow diagram sketched on paper beside a pen and ruler, for an agentic AI workflow builder",
     "placement": "Work card (16:10) and case-study banner (centre 3:1 band)"
   },
   "cover-ingskills": {
@@ -98,6 +102,7 @@
       "centerX": 0.5,
       "centerY": 0.5
     },
+    "alt": "Wall of wooden index drawers with brass labels, a library of agentic AI engineering playbooks",
     "placement": "Work card (16:10) and case-study banner (centre 3:1 band)"
   },
   "avatar-head": {
@@ -171,6 +176,7 @@
       "centerX": 0.5,
       "centerY": 0.5
     },
+    "alt": "Sealed envelope, purchase documents and shipping crates on a desk at a night port, for RFQ to purchase order automation",
     "placement": "Work card (16:10) and case-study banner (centre 3:1 band)",
     "bannerY": 0.45
   },
@@ -185,6 +191,7 @@
       "centerX": 0.5,
       "centerY": 0.5
     },
+    "alt": "Brass orrery, leaf and book on a desk, standing for specialised AI agents that guide everyday decisions",
     "placement": "Work card (16:10) and case-study banner (centre 3:1 band)",
     "bannerY": 0.38
   },
@@ -199,6 +206,7 @@
       "centerX": 0.5,
       "centerY": 0.5
     },
+    "alt": "Business cards sorted into trays on a dark desk, a picture of a cleaned and enriched B2B lead list",
     "placement": "Work card (16:10) and case-study banner (centre 3:1 band)",
     "bannerY": 0.5
   },
@@ -213,6 +221,7 @@
       "centerX": 0.5,
       "centerY": 0.5
     },
+    "alt": "Monitor showing a heartbeat line on a desk overlooking the Dubai skyline at night, for uptime monitoring",
     "placement": "Work card (16:10) and case-study banner (centre 3:1 band)",
     "bannerY": 0.55
   },
@@ -227,6 +236,7 @@
       "centerX": 0.5,
       "centerY": 0.5
     },
+    "alt": "Car approaching a residential security gate at night, where number plate recognition checks entry",
     "placement": "Work card (16:10) and case-study banner (centre 3:1 band)",
     "bannerY": 0.55
   },
@@ -241,6 +251,7 @@
       "centerX": 0.5,
       "centerY": 0.5
     },
+    "alt": "Study desk with a tablet showing a graduation cap, an open notebook and a globe, for an online learning platform",
     "placement": "Work card (16:10) and case-study banner (centre 3:1 band)",
     "bannerY": 0.55
   }
