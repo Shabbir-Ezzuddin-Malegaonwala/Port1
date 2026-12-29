@@ -18,6 +18,7 @@ const STUDIES = caseStudies.slice(0, 5);
 const NAV = [
   { href: "/work", label: "Work" },
   { href: "/about", label: "About" },
+  { href: "/insights", label: "Insights" },
   { href: "/contact", label: "Contact" },
 ];
 

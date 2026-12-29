@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { expertise } from "@/content/expertise";
+import { articles } from "@/content/insights";
 import { caseStudies } from "@/content/work";
 import { profile } from "@/content/profile";
 import { resolveImage } from "@/lib/assets";
@@ -10,6 +11,7 @@ const UPDATED: Record<string, string> = {
   "/work": "2026-12-29",
   "/about": "2026-12-29",
   "/contact": "2026-12-26",
+  "/insights": "2026-12-29",
 };
 /** Case studies without their own `updated` date last changed here. */
 const STUDIES_UPDATED = "2026-12-19";
@@ -40,5 +42,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
-  return [...staticRoutes, ...expertiseRoutes, ...studyRoutes];
+  const articleRoutes = articles.map((a) => ({
+    url: `${profile.siteUrl}/insights/${a.slug}`,
+    lastModified: a.updated,
+    changeFrequency: "monthly" as const,
+    priority: 0.7,
+  }));
+
+  return [
+    ...staticRoutes,
+    ...expertiseRoutes,
+    ...articleRoutes,
+    ...studyRoutes,
+  ];
 }

@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import {
   isCovered,
   onOpeningPhase,
@@ -77,10 +78,29 @@ function outOfSight(): boolean {
  */
 export function StudioCanvas() {
   const mountRef = useRef<HTMLDivElement>(null);
+  const pathname = usePathname();
+  // Phones on an inner page show PageHero's still; the room loads once they
+  // reach the home page (or the screen widens), then stays for the session.
+  const [wanted, setWanted] = useState(false);
+
+  useEffect(() => {
+    if (wanted) return;
+    const wide = window.matchMedia("(min-width: 1024px)");
+    const check = () => {
+      if (wide.matches || pathname === "/") setWanted(true);
+    };
+    check();
+    wide.addEventListener("change", check);
+    return () => wide.removeEventListener("change", check);
+  }, [pathname, wanted]);
 
   useEffect(() => {
     const mount = mountRef.current;
     if (!mount) return;
+    if (!wanted) {
+      reportReady("scene", 1);
+      return;
+    }
 
     let cancelled = false;
     let teardown: (() => void) | undefined;
@@ -158,9 +178,12 @@ export function StudioCanvas() {
           ?.getExtension("WEBGL_lose_context")
           ?.loseContext();
         canvas.remove();
+        delete document.documentElement.dataset.scene;
       };
 
       mount.append(canvas);
+      // Hides PageHero's phone still once the live room is behind it.
+      document.documentElement.dataset.scene = "live";
       canvas.animate([{ opacity: 0 }, { opacity: 1 }], {
         duration: reduced ? 0 : 1200,
         easing: EASE_REVEAL,
@@ -177,7 +200,7 @@ export function StudioCanvas() {
       cancelled = true;
       teardown?.();
     };
-  }, []);
+  }, [wanted]);
 
   return (
     <div
