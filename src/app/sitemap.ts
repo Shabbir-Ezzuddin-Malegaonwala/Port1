@@ -6,9 +6,9 @@ import { resolveImage } from "@/lib/assets";
 
 /** When each page's content last really changed. Update with the content. */
 const UPDATED: Record<string, string> = {
-  "": "2026-12-26",
-  "/work": "2026-12-24",
-  "/about": "2026-12-26",
+  "": "2026-12-29",
+  "/work": "2026-12-29",
+  "/about": "2026-12-29",
   "/contact": "2026-12-26",
 };
 /** Case studies without their own `updated` date last changed here. */

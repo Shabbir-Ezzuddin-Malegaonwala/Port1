@@ -31,7 +31,7 @@ export function WorkCard({
       <div className="relative mb-7 aspect-[16/10] overflow-hidden rounded-[calc(var(--radius-card)-8px)] border border-hairline">
         <Image
           src={study.screenshot?.src ?? cover.src}
-          alt={study.screenshot?.alt ?? ""}
+          alt={study.screenshot?.alt ?? cover.alt}
           fill
           sizes="(min-width: 1024px) 50vw, 100vw"
           className={

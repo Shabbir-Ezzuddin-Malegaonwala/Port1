@@ -25,7 +25,13 @@ export function Certifications() {
             delay={i * 0.06}
             className="panel bg-elevated/90 p-6"
           >
-            {c.logo && <LogoPlate src={c.logo} className="h-40" />}
+            {c.logo && (
+              <LogoPlate
+                src={c.logo}
+                alt={`${c.issuer.split(" · ")[0]} logo`}
+                className="h-40"
+              />
+            )}
 
             <div className="mt-6 flex items-center justify-between gap-5">
               <div>

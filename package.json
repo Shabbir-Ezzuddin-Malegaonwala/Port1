@@ -8,7 +8,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test:assets": "node --test scripts/assets.test.mjs"
+    "test:assets": "node --test scripts/assets.test.mjs",
+    "test:indexnow": "node --test scripts/indexnow.test.mjs",
+    "indexnow": "node scripts/indexnow.mjs"
   },
   "dependencies": {
     "framer-motion": "^15.0.2",

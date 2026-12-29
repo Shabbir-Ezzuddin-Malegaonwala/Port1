@@ -3,13 +3,15 @@ import { cn } from "@/lib/utils";
 
 /**
  * A third party's logo, whole and at a readable size, on a light plate. Give it
- * a height; the name always stands beside it as text, so the image is decorative.
+ * a height and the organisation's name for its alt text.
  */
 export function LogoPlate({
   src,
+  alt,
   className,
 }: {
   src: string;
+  alt: string;
   className?: string;
 }) {
   return (
@@ -22,7 +24,7 @@ export function LogoPlate({
       <span className="relative block h-full">
         <Image
           src={src}
-          alt=""
+          alt={alt}
           fill
           sizes="(min-width: 1024px) 500px, 90vw"
           className="object-contain"

@@ -131,11 +131,11 @@ export default async function CaseStudyPage({
             </div>
           </div>
         ) : (
-          <div aria-hidden className="panel relative p-3">
+          <div className="panel relative p-3">
             <div className="relative aspect-[3/1] overflow-hidden rounded-[calc(var(--radius-card)-12px)]">
               <Image
                 src={cover.src}
-                alt=""
+                alt={cover.alt}
                 fill
                 sizes="(min-width: 1400px) 1296px, 100vw"
                 className={cn(
