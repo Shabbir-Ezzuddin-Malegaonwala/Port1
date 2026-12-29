@@ -1812,7 +1812,7 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "parksecure",
     category: "Data Analytics & Machine Learning",
-    metaTitle: "ParkSecure: Number Plate Recognition Gate System",
+    metaTitle: "ParkSecure: Number Plate Recognition Gate",
     metaDescription:
       "ParkSecure reads vehicle number plates with computer vision, checks them against registered vehicles and keeps a gate entry log for a housing society.",
     updated: "2026-12-24",
