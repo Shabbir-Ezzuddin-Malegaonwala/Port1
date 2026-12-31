@@ -336,6 +336,7 @@ export const expertise: Expertise[] = [
       "buddyai-platform",
       "pulse-uptime-monitoring",
       "loopr-finance-dashboard",
+      "portfolio-platform",
     ],
     faq: [
       {
@@ -401,6 +402,7 @@ export const expertise: Expertise[] = [
       "Agentic products and assistants built on Claude and other leading models.",
     ],
     studies: [
+      "portfolio-platform",
       "ingskills",
       "workflow-builder-assistant",
       "sse-event-centralisation",
@@ -424,6 +426,14 @@ export const expertise: Expertise[] = [
       {
         q: "Can you set up Claude Code for our team?",
         a: "Yes: a written rulebook for the codebase, reusable skills for recurring tasks and the review gates that keep output to standard. The same method maintains this portfolio, and InGSkills shows the skills side of it with 100+ engineering playbooks.",
+      },
+      {
+        q: "Is this vibe coding?",
+        a: "No. Vibe coding means accepting whatever an AI writes. I use AI-assisted development the other way round: the agent writes quickly inside written rules, and every change is type-checked, linted, built and reviewed before release. The public source of this portfolio shows the rulebook and the checks.",
+      },
+      {
+        q: "Do you work with MCP (Model Context Protocol)?",
+        a: "Yes, in practice. In my daily Claude Code work I connect the agent to tools through MCP servers, such as GitHub, Vercel, browser automation and documentation search, so it can read and act on real systems. I have not published an MCP server of my own.",
       },
       {
         q: "What have you built with Claude beyond coding?",

@@ -8,6 +8,7 @@ import { Intro } from "@/components/sections/Intro";
 import { StudioCanvas } from "@/components/studio/StudioCanvas";
 import { Aurora } from "@/components/ui/Aurora";
 import { Preloader } from "@/components/ui/Preloader";
+import { SiteAnalytics } from "@/components/ui/SiteAnalytics";
 import { SmoothScroll } from "@/components/ui/SmoothScroll";
 import { profile } from "@/content/profile";
 import { siteSchema } from "@/lib/schema";
@@ -118,6 +119,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </main>
           <Footer />
         </MotionConfig>
+        <SiteAnalytics />
       </body>
     </html>
   );

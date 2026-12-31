@@ -125,6 +125,14 @@ case study, and `evidence` says plainly which figures are measured and which are
 studies and expertise pages link to the articles that cite them automatically. A new article
 needs its `updated` date, which also drives the sitemap and IndexNow.
 
+**Public CV.** `public/resume.pdf` is generated from `src/content` by `npm run build:cv`
+(`scripts/cv/build-cv.mts`): no employment dates, durations or CGPA. Regenerate it after content
+changes that affect the CV. Official and application-specific CVs live outside this repository.
+
+**CI before release.** `.github/workflows/ci.yml` runs types, lint, unit tests and a full build
+(with the SEO check) on every pull request into `staging` or `main`; wait for it and for the Vercel
+preview to pass before merging.
+
 **Search checks on every build.** `postbuild` runs `scripts/check-seo.mjs` over `.next/server/app`:
 robots.txt, sitemap.xml (every page listed except `/resume`), one canonical and one h1 per page,
 parseable JSON-LD, internal links, `llms.txt` and `llms-full.txt`, and the never-publish list
@@ -141,7 +149,8 @@ page and then stays, and `html[data-scene="live"]` hides the stills.
 **Server components by default.** `"use client"` only on genuinely interactive leaves
 (StatusChip, CopyEmail, Navbar, Preloader, Reveal, SmoothScroll, StudioCanvas, WorkTrack, ProofCard, Hero
 for its mount-triggered stagger, WorkCard, which calls `motion.create()` at module scope for its tap micro-interaction, Footer
-and TapScale — both for their `whileHover`/`whileTap` CTAs).
+and TapScale — both for their `whileHover`/`whileTap` CTAs; SiteAnalytics, the Vercel Web Analytics
+beacon, which drops query strings before sending).
 
 **`motion.*` JSX needs a client boundary too, not just hooks.** Accessing any `motion.div` /
 `motion.a` property triggers Framer Motion's client-only `createMotionComponent()`, so a plain
