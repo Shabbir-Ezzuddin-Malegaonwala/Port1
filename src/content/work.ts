@@ -1991,6 +1991,118 @@ export const caseStudies: CaseStudy[] = [
       },
     ],
   },
+  {
+    slug: "portfolio-platform",
+    category: "Software Engineering & Database Systems",
+    metaTitle: "Portfolio: Technical SEO and AI Search",
+    metaDescription:
+      "This portfolio's own engineering: Next.js on Vercel, structured data, IndexNow, llms.txt and SEO checks on every release; phone blocking time cut about 10x.",
+    updated: "2026-12-31",
+    index: "20",
+    title: "Portfolio Platform",
+    kicker: "Technical SEO and AI-search discovery, engineered in",
+    summary:
+      "This website, built and run as a product. A Next.js site on Vercel with a live 3D studio, structured data for search and AI assistants, automatic IndexNow submission, and a release pipeline that checks every page before it reaches production.",
+    year: "2026",
+    role: "Design, engineering and operations",
+    status: "Live",
+    featured: false,
+    span: "narrow",
+    stack: [
+      "Technical SEO",
+      "Web performance",
+      "Structured data",
+      "Website operations",
+    ],
+    context:
+      "A portfolio only helps if the right people find it and can act on it. Recruiters and clients search by name and by skill, increasingly through AI assistants, and they open it on phones as often as on desktops.",
+    problem:
+      "A rich 3D site is heavy on phones, search engines need clean signals to understand who the site is about, and every content change risks breaking a canonical, a link or structured data without anyone noticing.",
+    built: [
+      "A static Next.js site whose every page has one canonical URL, one main heading, Open Graph data and JSON-LD for the person, the site, articles and FAQs.",
+      "Phone visitors on inner pages get a still of the 3D studio instead of loading the scene, which keeps the design and removes most of the weight.",
+      "IndexNow submission to Bing after each production deploy, for exactly the pages that changed.",
+      "/llms.txt and /llms-full.txt generated from the same content as the pages, so AI assistants read the same facts visitors do.",
+      "An SEO check in CI before release and again against the live site after each deploy: robots.txt, sitemap, canonicals, headings, structured data, internal links and text the site must never publish.",
+      "Built and maintained with Claude Code under a written project rulebook that is public in the repository.",
+    ],
+    architecture: {
+      caption: "Content in, checked pages out.",
+      layers: [
+        {
+          label: "Content",
+          nodes: ["Profile", "Case studies", "Expertise", "Articles"],
+        },
+        {
+          label: "Site",
+          nodes: ["Static pages", "3D studio", "Structured data"],
+        },
+        { label: "Discovery", nodes: ["Sitemap", "IndexNow", "llms.txt"] },
+        { label: "Quality", nodes: ["CI checks", "Live checks", "Lighthouse"] },
+      ],
+    },
+    tech: {
+      caption: "A static site with its checks in the pipeline.",
+      layers: [
+        {
+          label: "Web",
+          nodes: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
+        },
+        { label: "Scene", nodes: ["three.js", "WebP stills for phones"] },
+        { label: "Delivery", nodes: ["Vercel", "GitHub Actions", "IndexNow"] },
+        {
+          label: "Quality",
+          nodes: ["Playwright", "Lighthouse", "Node test runner"],
+        },
+      ],
+    },
+    decisions: [
+      {
+        title: "Keep the design, drop the weight",
+        body: "Phones on inner pages show a still cut from the live scene. The room still loads on the home page and on desktop, so nothing a visitor sees is lost.",
+      },
+      {
+        title: "One source for every fact",
+        body: "Pages, structured data, llms.txt and the CV are all built from the same content files, so search engines, AI assistants and people never get different stories.",
+      },
+      {
+        title: "Check before and after release",
+        body: "A pull request cannot reach production with a broken canonical, link or sitemap, and the live site is checked again after every deploy.",
+      },
+    ],
+    results: [
+      {
+        value: "~10x",
+        label: "Less blocking time on phone inner pages",
+        note: "about 10.5 s to 1.1 s, Lighthouse",
+      },
+      {
+        value: "73–77",
+        label: "Lighthouse mobile performance, inner pages",
+        note: "from 68–70",
+      },
+      {
+        value: "100",
+        label: "Lighthouse SEO and accessibility",
+        note: "every page measured",
+      },
+      {
+        value: "36",
+        label: "Pages checked on every release",
+        note: "before and after deploy",
+      },
+    ],
+    links: [
+      {
+        label: "Source on GitHub",
+        href: "https://github.com/Shabbir-Ezzuddin-Malegaonwala/Port1",
+      },
+    ],
+    screenshot: {
+      src: "/projects/portfolio-platform.webp",
+      alt: "The portfolio home page at desktop width: Shabbir Ezzuddin's AI engineer introduction over the illustrated 3D studio",
+    },
+  },
 ];
 
 /** The Work page library, in this order. */

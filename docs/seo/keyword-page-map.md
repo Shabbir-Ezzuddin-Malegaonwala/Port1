@@ -53,6 +53,7 @@ improved in this release), **New** (no page answered a distinct, evidenced inten
 | `/work/skybook-airline-reservation` | Flask reservation system | Strengthened (metadata) |
 | `/work/parksecure` | Number plate recognition, OpenCV OCR | Strengthened (metadata) |
 | `/work/learning-management-platform` | PHP learning platform | Strengthened (metadata) |
+| `/work/portfolio-platform` | Technical SEO, website operations, AI search optimisation, Claude Code in practice | New (31 Dec) |
 
 ## Articles (informational searches)
 
@@ -64,14 +65,22 @@ improved in this release), **New** (no page answered a distinct, evidenced inten
 | `/insights/ai-powered-rfq-to-purchase-order-automation` | RFQ automation, AI quotation generation | Satisfies |
 | `/insights/forward-deployed-engineer-in-enterprise-ai` | Forward deployed engineer meaning | Satisfies |
 
-## Deliberately not targeted
+## Reconsidered on 31 December (evidence, not assumption)
+
+| Keyword | Evidence found | Where it is answered |
+| --- | --- | --- |
+| MCP / Model Context Protocol | Practical use: MCP servers (GitHub, Vercel, browser automation, docs search) inside daily Claude Code work. No repository implements an MCP server. | FAQ on `/expertise/claude-code`, worded as practical use |
+| Claude Code, AI-assisted development | Public `CLAUDE.md` rulebook and CI checks in the Port1 repository; daily workflow | `/expertise/claude-code`, `/work/portfolio-platform` |
+| Vibe coding | The term means accepting unreviewed AI code; the evidence shows the opposite | FAQ "Is this vibe coding?" on `/expertise/claude-code` |
+| Technical SEO, AI search optimisation, GEO, AEO | This portfolio: structured data, IndexNow, llms.txt, pre-release and live SEO checks, measured Lighthouse gains | `/work/portfolio-platform` (own site only; no client SEO claimed) |
+| Website operations | Release pipeline and live checks; Pulse uptime monitoring | `/work/portfolio-platform`, `/work/pulse-uptime-monitoring` |
+| Claude certification | No certificate in the site records | Not claimed. Practical skill described instead |
+
+## Still not targeted
 
 | Keyword | Reason |
 | --- | --- |
-| MCP / Model Context Protocol Developer | No verified MCP project in the repository. Add a page only after real work exists. |
-| Claude certified user, Claude Code certification | No such certificate in the site records. Claude Code is described as a working practice. |
-| SEO Specialist, Technical SEO, GEO, AEO | Only this site's own SEO; no client work to show. |
-| Vibe Coding Developer | Reads to employers as unreviewed AI code; "AI-assisted development" is used. |
+| MCP server developer | No published MCP server. Revisit when one exists. |
 | Junior Software Engineer Dubai | Conflicts with the AI Engineer positioning. |
 | SEMcorp as a discovery term | Brand collides with SEMCORP and Sembcorp; kept only as alternate site name. |
 

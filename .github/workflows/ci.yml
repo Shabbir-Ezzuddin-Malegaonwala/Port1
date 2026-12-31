@@ -1,0 +1,38 @@
+# Gate before a release reaches production: every pull request into staging or main
+# runs types, lint, unit tests and a full production build. The build's postbuild
+# step runs scripts/check-seo.mjs against the built pages (robots, sitemap, llms
+# files, canonicals, h1s, JSON-LD, internal links, never-publish text), so a PR
+# that would ship broken search output fails here. seo-check.yml re-checks the
+# live site after the production deploy as a second layer.
+name: CI
+
+on:
+  pull_request:
+    branches: [staging, main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build and SEO check
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx next typegen
+      - run: npx tsc --noEmit
+      - run: npm run lint
+      - run: npm run test:assets
+      - run: npm run test:indexnow
+      - run: npm run build

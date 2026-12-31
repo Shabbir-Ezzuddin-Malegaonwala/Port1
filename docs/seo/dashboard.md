@@ -13,7 +13,7 @@ Baseline: 31 December 2026.
    - Queries tab: export, then mark recruiter-intent queries (hire, engineer, developer, jobs, CV, Dubai).
 2. **Search Console** → Indexing → Pages: the indexed count.
 3. **Bing Webmaster Tools** → Search Performance: impressions and clicks.
-4. **Vercel Web Analytics** (not enabled yet) or LinkedIn and GitHub insights: referral visits.
+4. **Vercel Web Analytics** (enabled 31 Dec, cookieless, query strings dropped): visits to `/contact` and `/resume` as recruiter-conversion proxies, and referrers such as linkedin.com and github.com. Full routine: `weekly-process.md`; `node scripts/gsc-summary.mjs <export folder>` prints the table row.
 5. **Inbox**: genuine recruiter or client enquiries that mention finding the site.
 6. Keyword coverage: count rows in `master-keyword-research.csv` whose status starts with
    "Implemented".
@@ -22,7 +22,7 @@ Baseline: 31 December 2026.
 
 | Week ending | Impressions (branded / non-branded) | Clicks | CTR | Avg position | UAE impressions | Indexed pages (Google) | Recruiter-intent queries | Referral visits | Genuine enquiries | Keyword coverage |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 31 Dec 2026 (baseline) | unknown / unknown | unknown | unknown | unknown | unknown | unknown (14 in a third-party index) | unknown | unknown (analytics off) | unknown (owner to count) | 101 of 123 terms mapped to a page; 19 deliberately not targeted or blocked |
+| 31 Dec 2026 (baseline) | unknown / unknown | unknown | unknown | unknown | unknown | unknown (14 in a third-party index) | unknown | unknown (Vercel Web Analytics enabled 31 Dec; first data next week) | unknown (owner to count) | 101 of 123 terms mapped to a page; 19 deliberately not targeted or blocked |
 
 ## Performance by target page
 
@@ -54,4 +54,3 @@ Fill from Search Console → Pages. Baseline empty because Search Console data w
 
 - Export Search Console Performance (last 3 months, Queries + Pages + Countries) weekly, or grant
   read access so it can be pulled.
-- Enable Vercel Web Analytics (free tier) to measure referrals from LinkedIn and GitHub.

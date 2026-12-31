@@ -2,6 +2,27 @@
 
 Newest first. Figures are measured unless marked otherwise.
 
+## 31 December 2026 (monitoring phase set up)
+
+### Completed
+- Crawler permissions kept unchanged by owner decision (documented in `ai-visibility-report.md`).
+- Vercel Web Analytics enabled (Hobby plan, no charge; collection pauses at the plan limit).
+  Cookieless; query strings dropped before sending. Recruiter conversion is read from visits to
+  `/contact` and `/resume` (custom events need a paid plan).
+- Pre-release gate: `.github/workflows/ci.yml` runs types, lint, unit tests and a full build with
+  the SEO check on every pull request into `staging` and `main`; the live check after deploy stays.
+- Reconsidered terms on evidence: MCP (practical use, no server published), vibe coding (FAQ on the
+  difference), Claude Code (public rulebook), technical SEO and website operations (new case study
+  `/work/portfolio-platform`, own site only). Claude certification still not claimed.
+- New public CV `public/resume.pdf`, generated from content (`npm run build:cv`): no employment
+  dates, durations or CGPA. Now indexable (the `noindex` header was removed).
+- `external-profile-plan.md`, `weekly-process.md`, `scripts/gsc-summary.mjs` (13 tests), and a fixed
+  monthly AI-visibility checklist (10 queries x 5 platforms).
+
+### From here
+Monitoring and distribution only. Site content changes only when Search Console, analytics or
+AI-visibility data justify them, with the evidence recorded here.
+
 ## 31 December 2026 (recruiter and AI-search discovery)
 
 ### Completed
