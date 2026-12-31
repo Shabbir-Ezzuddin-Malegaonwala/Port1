@@ -1,4 +1,4 @@
-import { languages } from "@/content/career";
+import { certifications, languages } from "@/content/career";
 import { profile } from "@/content/profile";
 import { resolveImage } from "@/lib/assets";
 
@@ -90,7 +90,31 @@ export const siteSchema = {
         "AI Infrastructure Cost Optimization",
         "Forward Deployed Engineering",
         "Full-Stack Software Development",
+        "Python",
+        "FastAPI",
+        "LangChain",
+        "LangGraph",
+        "Next.js",
+        "React",
+        "PostgreSQL",
+        "Vector Databases",
+        "Prompt Engineering",
+        "AI-Assisted Software Development with Claude Code",
+        "Data Analytics",
+        "Business Intelligence",
+        "SQL",
       ],
+      // Only certificates listed on the site; the verify link where one exists.
+      hasCredential: certifications.map((c) => ({
+        "@type": "EducationalOccupationalCredential",
+        name: c.name,
+        credentialCategory: "certificate",
+        recognizedBy: {
+          "@type": "Organization",
+          name: c.issuer.split(" · ")[0],
+        },
+        ...(c.link && { url: c.link }),
+      })),
     },
   ],
 };

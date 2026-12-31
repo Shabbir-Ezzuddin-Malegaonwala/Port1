@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { PageBody, PageHero } from "@/components/studio/PageHero";
 import { ArchitectureDiagram } from "@/components/work/ArchitectureDiagram";
+import { HireBlock } from "@/components/work/HireBlock";
 import { Reveal } from "@/components/ui/Reveal";
 import { expertiseFor } from "@/content/expertise";
 import { articlesFor } from "@/content/insights";
@@ -327,6 +328,10 @@ export default async function CaseStudyPage({
             <ArrowUpRight className="size-5 shrink-0 text-gold transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
           </Link>
         </nav>
+
+        <HireBlock
+          lead={`Need something like ${study.title} built for your business?`}
+        />
       </PageBody>
     </article>
   );

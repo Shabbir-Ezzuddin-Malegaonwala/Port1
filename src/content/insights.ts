@@ -9,7 +9,7 @@ export const articles: Article[] = [
     slug: "designing-ai-agents-for-enterprise-workflow-automation",
     title: "Designing AI agents for",
     accent: "enterprise workflow automation.",
-    metaTitle: "Designing AI Agents for Enterprise Automation",
+    metaTitle: "Designing AI Agents for Automation",
     metaDescription:
       "How to design AI agents that automate real enterprise workflows: narrow tools, visible graphs, human approval and graceful failure, from projects in Dubai.",
     published: "2026-12-29",
@@ -94,7 +94,7 @@ export const articles: Article[] = [
     slug: "building-reliable-rag-systems-for-business-applications",
     title: "Building reliable RAG systems for",
     accent: "business applications.",
-    metaTitle: "Building Reliable RAG Systems for Business",
+    metaTitle: "Reliable RAG Systems for Business",
     metaDescription:
       "Practical guidance on retrieval-augmented generation for business: clean sources, retrieval you can test, cited answers and evaluation before launch.",
     published: "2026-12-29",
@@ -250,7 +250,7 @@ export const articles: Article[] = [
     slug: "ai-powered-rfq-to-purchase-order-automation",
     title: "AI-powered RFQ-to-purchase order",
     accent: "automation.",
-    metaTitle: "AI-Powered RFQ-to-Purchase Order Automation",
+    metaTitle: "How AI Automates RFQ-to-Purchase Orders",
     metaDescription:
       "How an agentic AI workflow turns RFQ emails into priced quotes and supplier purchase orders, with a person approving every quote. A 55-step design.",
     published: "2026-12-29",
@@ -332,7 +332,7 @@ export const articles: Article[] = [
     slug: "forward-deployed-engineer-in-enterprise-ai",
     title: "The role of a forward deployed engineer in",
     accent: "enterprise AI.",
-    metaTitle: "What a Forward Deployed Engineer Does in AI",
+    metaTitle: "What a Forward Deployed AI Engineer Does",
     metaDescription:
       "What a forward deployed engineer does in enterprise AI implementation, how the role differs from consulting and solutions engineering, with UAE examples.",
     published: "2026-12-29",
