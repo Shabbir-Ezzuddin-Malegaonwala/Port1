@@ -46,3 +46,6 @@ next-env.d.ts
 /vercel-recovery-codes.txt
 /Screenshots/
 /temp-3dimage/
+
+# Search Console exports stay local
+docs/seo/gsc/

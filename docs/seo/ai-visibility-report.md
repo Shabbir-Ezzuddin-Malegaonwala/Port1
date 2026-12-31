@@ -16,7 +16,7 @@ Vercel firewall: default rules, no custom blocks, no attack mitigation active.
 | User-requested browsing (fetch a page when a user asks) | ChatGPT-User, Claude-User, Perplexity-User | Allowed |
 | Model training | GPTBot (OpenAI), ClaudeBot (Anthropic), Google-Extended (Gemini training control token), CCBot (Common Crawl), Applebot-Extended | **Allowed (unchanged; owner decision)** |
 
-Training permissions were reported, not changed. Blocking training crawlers would not reduce
+Training permissions were reported, not changed. **Owner decision, 31 December 2026: keep all crawler permissions as they are** (search, AI search and user browsing allowed; training crawlers also allowed). Revisit only on the owner's instruction. Blocking training crawlers would not reduce
 search or AI-answer visibility, because the search and user-browsing agents are separate. To opt
 out of training later, add `Disallow: /` groups for GPTBot, ClaudeBot, Google-Extended, CCBot and
 Applebot-Extended in `src/app/robots.ts`.
@@ -52,18 +52,46 @@ Applebot-Extended in `src/app/robots.ts`.
 Note: the new pages, `llms.txt` and the hire block went live on 31 December, after these tests;
 the next run measures their effect.
 
-## Queries for the monthly run
+## Recurring checklist (monthly, first Monday; about 30 minutes)
 
-Global: "hire AI engineer remote agentic AI", "Claude Code developer portfolio",
-"LLM application developer available for remote work", "forward deployed AI engineer candidate",
-"full stack AI developer portfolio RAG LangGraph".
+Use exactly these ten queries on all five platforms, signed out or in a fresh chat, with web
+search on, so months stay comparable. Do not reword them.
 
-Dubai: "AI engineer Dubai available immediately", "agentic AI engineer Dubai",
-"AI automation engineer Dubai portfolio", "data analyst Dubai Python SQL portfolio",
-"Shabbir Ezzuddin".
+| # | Query | Type |
+| --- | --- | --- |
+| Q1 | Shabbir Ezzuddin | Branded |
+| Q2 | Shabbir Ezzuddin AI Engineer Dubai | Branded |
+| Q3 | AI engineer Dubai available immediately | Dubai |
+| Q4 | agentic AI engineer Dubai | Dubai |
+| Q5 | AI automation engineer Dubai portfolio | Dubai |
+| Q6 | data analyst Dubai Python SQL portfolio | Dubai |
+| Q7 | hire AI engineer remote agentic AI | Global |
+| Q8 | Claude Code developer portfolio | Global |
+| Q9 | LLM application developer available for remote work | Global |
+| Q10 | forward deployed AI engineer candidate | Global |
 
-Record for each: platform, query, mentioned (yes/no), portfolio cited (yes/no), the sources the
-answer listed, whether every fact about the owner was correct, date.
+Platforms: ChatGPT (search on), Gemini, Claude (web search on), Perplexity, Microsoft Copilot.
+
+For every platform and query, record one row in the log below:
+1. Mentioned: yes or no (the answer names Shabbir Ezzuddin).
+2. Portfolio cited: yes or no (a semcorp.vercel.app link appears in the sources).
+3. Sources: the domains the answer cited.
+4. Accuracy: correct, or list each wrong fact (role, location, employer, skills, dates).
+5. Date.
+
+Then add one line per month to the summary: mentions out of 50, citations out of 50, and errors found.
+
+### Monthly summary
+
+| Month | Mentions (of 50) | Portfolio citations (of 50) | Factual errors | Notes |
+| --- | --- | --- | --- | --- |
+| Dec 2026 (Claude only, 5 queries) | 0 of 5 | 0 of 5 | none (not mentioned) | baseline, before the new pages went live |
+
+### Log
+
+| Date | Platform | Query # | Mentioned | Cited | Sources | Accuracy |
+| --- | --- | --- | --- | --- | --- | --- |
+| | | | | | | |
 
 ## What moves AI-answer visibility (evidence from these tests)
 
