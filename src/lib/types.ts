@@ -77,7 +77,6 @@ export type ExperienceEntry = {
   company: string;
   href?: string;
   role: string;
-  period: string;
   location: string;
   summary: string;
   highlights: string[];

@@ -17,8 +17,10 @@ export const siteSchema = {
     {
       "@type": "WebSite",
       "@id": WEBSITE_ID,
+      // Same URL as the home page canonical: Google reads the site name here.
       url: profile.siteUrl,
       name: profile.fullName,
+      alternateName: profile.siteBrand,
       description: profile.metaDescription,
       inLanguage: "en",
       publisher: { "@id": PERSON_ID },
