@@ -22,7 +22,7 @@ export function Hero() {
       <div className="hero-rise">
         {/* Telemetry register above the hero. */}
         <div className="mb-5 flex items-center gap-3 whitespace-nowrap border-b min-[1024px]:mb-7 border-hairline pb-4">
-          <span className="hud text-gold">{profile.fullName}</span>
+          <span className="hud text-gold">Portfolio</span>
           <span className="hud">Dubai, UAE</span>
           <span className="rule flex-1" aria-hidden />
           <span className="hud hidden sm:inline">01 / Index</span>
@@ -31,7 +31,7 @@ export function Hero() {
         {/* The role line belongs to the heading, so search reads who this is. */}
         <h1>
           <span className="block text-[1.0625rem] font-semibold tracking-[-0.01em] min-[1024px]:text-lg">
-            {profile.role}
+            {profile.fullName} · {profile.role}
           </span>
           <span className="display mt-3 block text-balance text-[clamp(2.5rem,3.7vw,4rem)] min-[1024px]:mt-4">
             Turning complex business challenges into{" "}
