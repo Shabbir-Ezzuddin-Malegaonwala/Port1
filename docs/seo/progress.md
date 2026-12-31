@@ -20,6 +20,8 @@ Newest first. Figures are measured unless marked otherwise.
   dates kept.
 - `/resume.pdf` now sends `X-Robots-Tag: noindex`: the PDF CV shows employment dates (and a CGPA),
   so it stays out of search results but can still be opened and downloaded.
+- Home page `<h1>` now starts with "Shabbir Ezzuddin · AI Engineer & Forward Deployed Engineer"
+  (before, the name sat only in a label above the heading).
 - Identity links: "About Shabbir Ezzuddin" label on the About page; article and expertise bylines
   link "Shabbir Ezzuddin" to `/about`.
 
