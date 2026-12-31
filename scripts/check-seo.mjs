@@ -5,10 +5,10 @@
 //   node scripts/check-seo.mjs                 build output in .next (npm postbuild)
 //   node scripts/check-seo.mjs --live <url>    a deployed site, over HTTP
 //
-// After `next build` on Vercel the metadata routes (robots, sitemap, llms) are
-// not always written as files, so a missing one is a warning there; the live
-// run after each production deploy (.github/workflows/seo-check.yml) fetches
-// them for real.
+// Vercel's build machine lays out .next differently (metadata routes and some
+// prerendered pages are not written where `next build` puts them locally), so the
+// build-time run is skipped there; .github/workflows/seo-check.yml runs --live
+// against production after every deploy instead.
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 
@@ -21,8 +21,14 @@ const site = readFileSync(join(root, "src/content/profile.ts"), "utf8").match(
 )[1];
 const TEXTS = ["robots.txt", "sitemap.xml", "llms.txt", "llms-full.txt"];
 
+if (!live && process.env.VERCEL) {
+  console.log(
+    "SEO check skipped on the Vercel build; the live check runs after deploy.",
+  );
+  process.exit(0);
+}
+
 const errors = [];
-const warnings = [];
 const fail = (where, msg) => errors.push(`${where}: ${msg}`);
 
 const walk = (dir) =>
@@ -71,14 +77,10 @@ if (live) {
     if (rel.startsWith("_")) continue; // _not-found, _global-error
     pages.set(rel === "index" ? "/" : `/${rel}`, readFileSync(file, "utf8"));
   }
-  const built = walk(join(root, ".next")).filter((f) => f.endsWith(".body"));
+  const built = walk(out).filter((f) => f.endsWith(".body"));
   for (const name of TEXTS) {
     const file = built.find((f) => f.endsWith(`${sep}${name}.body`));
     if (file) texts.set(name, readFileSync(file, "utf8"));
-    else if (process.env.VERCEL)
-      warnings.push(
-        `${name}: not in the build output, checked live after deploy`,
-      );
     else fail(name, "missing from the build");
   }
 }
@@ -226,7 +228,6 @@ for (const name of ["llms.txt", "llms-full.txt"]) {
 
 // --- Report ----------------------------------------------------------------
 
-for (const w of warnings) console.warn(`SEO check warning: ${w}`);
 if (errors.length) {
   console.error(
     `SEO check failed (${errors.length}):\n- ${errors.join("\n- ")}`,
