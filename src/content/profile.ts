@@ -27,7 +27,7 @@ export const profile = {
   timezone: "Asia/Dubai",
   available: true,
   availabilityLine:
-    "Open to full-time AI Engineer roles, and new projects and consulting work",
+    "Open to full-time AI Engineer roles in Dubai or remote, and new projects and consulting work",
 
   pitch:
     "From AI agents and enterprise automation to full-stack applications — transforming business requirements into practical technology solutions.",

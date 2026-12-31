@@ -2,11 +2,10 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowUpRight } from "lucide-react";
 import { PageBody, PageHero } from "@/components/studio/PageHero";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { Reveal } from "@/components/ui/Reveal";
-import { TapScale } from "@/components/ui/TapScale";
+import { HireBlock } from "@/components/work/HireBlock";
 import { WorkCard } from "@/components/work/WorkCard";
 import { getExpertise } from "@/content/expertise";
 import { articles, getArticle } from "@/content/insights";
@@ -267,17 +266,7 @@ export default async function ArticlePage({
           </ul>
         </nav>
 
-        <Reveal className="mt-12 flex flex-wrap gap-3">
-          <TapScale className="inline-block">
-            <Link
-              href="/contact"
-              className="group inline-flex items-center gap-2 rounded-full bg-gold px-6 py-3 text-sm font-medium text-canvas"
-            >
-              Talk about a role or project
-              <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </Link>
-          </TapScale>
-        </Reveal>
+        <HireBlock lead="The figures in this article come from my own case studies." />
       </PageBody>
     </>
   );

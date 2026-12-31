@@ -129,7 +129,7 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "dubai-operations-platform",
     category: "Enterprise Automation",
-    metaTitle: "Dubai Operations Platform: Workflow Automation",
+    metaTitle: "Dubai Operations: Workflow Automation",
     metaDescription:
       "A role-based operations platform for a Dubai fabrication business: order-to-billing workflow, approval gates and audit trail on React, Bun and PostgreSQL.",
     updated: "2026-12-21",
@@ -241,9 +241,9 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "rfq-purchase-order-automation",
     category: "Enterprise Automation",
-    metaTitle: "Intelligent RFQ-to-Purchase Order Automation",
+    metaTitle: "AI RFQ-to-Purchase Order Automation",
     metaDescription:
-      "A 55-step agentic AI workflow for a maritime supply trader: it reads RFQ emails, prices every line, routes quotes for approval and issues purchase orders.",
+      "A 55-step agentic AI procurement workflow on Microsoft 365 email: it reads RFQs, prices every line, routes quotes for approval and issues purchase orders.",
     updated: "2026-12-24",
     index: "03",
     title: "Intelligent RFQ-to-Purchase Order Automation",
@@ -386,9 +386,9 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "buddyai-platform",
     category: "Artificial Intelligence & Agentic AI",
-    metaTitle: "BuddyAI: Agentic AI Platform with LangGraph",
+    metaTitle: "BuddyAI: LangGraph Agentic AI Platform",
     metaDescription:
-      "BuddyAI is an agentic AI platform built with LangGraph: streamed chat, web search, user accounts and payments, delivered as Docker microservices.",
+      "BuddyAI is an agentic AI platform built with LangGraph and Qdrant retrieval: streamed chat, web search, accounts and payments, run as Docker microservices.",
     updated: "2026-12-21",
     index: "04",
     title: "BuddyAI",
@@ -640,7 +640,7 @@ export const caseStudies: CaseStudy[] = [
     category: "SaaS & Product Development",
     metaTitle: "StockPilot: AI Inventory and Procurement",
     metaDescription:
-      "StockPilot is a multi-tenant AI inventory prototype with four user roles and streamed procurement reports, built on Next.js, Elysia, FastAPI and PostgreSQL.",
+      "StockPilot is an AI inventory management and procurement prototype: four user roles and streamed reorder reports, built on Next.js, FastAPI and PostgreSQL.",
     updated: "2026-12-21",
     index: "06",
     title: "StockPilot",
@@ -766,7 +766,9 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "jordan-valuation-engine",
     category: "Data Analytics & Machine Learning",
-    metaTitle: "Real-Estate Valuation Intelligence Platform",
+    metaTitle: "Real-Estate AI Valuation Platform",
+    metaDescription:
+      "A real-estate valuation platform for a Jordanian developer: six property portals merged into 52,647 clean listings, a comparable engine, explainable prices.",
     updated: "2026-12-24",
     index: "07",
     title: "Real-Estate Valuation Intelligence",
@@ -858,6 +860,8 @@ export const caseStudies: CaseStudy[] = [
     slug: "llm-cost-optimisation",
     category: "Artificial Intelligence & Agentic AI",
     metaTitle: "LLM Cost Optimisation for an AI Platform",
+    metaDescription:
+      "LLM cost optimisation for an enterprise AI platform: each call traced to its prompt, four models benchmarked on live traffic, a plan projecting a 67% saving.",
     updated: "2026-12-24",
     index: "08",
     title: "AI Cost Reduction",
@@ -944,6 +948,8 @@ export const caseStudies: CaseStudy[] = [
     slug: "sse-event-centralisation",
     category: "Software Engineering & Database Systems",
     metaTitle: "Real-Time AI Streaming Delivery Layer",
+    metaDescription:
+      "A real-time streaming layer for an enterprise AI platform: four AI agents stream through one reliable channel, so answers arrive instantly and consistently.",
     updated: "2026-12-24",
     index: "09",
     title: "Real-Time AI Delivery",
@@ -1027,6 +1033,8 @@ export const caseStudies: CaseStudy[] = [
     slug: "workflow-builder-assistant",
     category: "Artificial Intelligence & Agentic AI",
     metaTitle: "Agentic AI Workflow Builder Assistant",
+    metaDescription:
+      "An agentic AI assistant that turns a plain-English request into a complete, runnable automation workflow with 10+ node types and branching logic.",
     updated: "2026-12-24",
     index: "10",
     title: "Agentic Workflow Builder",
@@ -1116,7 +1124,9 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "ingskills",
     category: "Artificial Intelligence & Agentic AI",
-    metaTitle: "InGSkills: Agentic AI Engineering Playbooks",
+    metaTitle: "InGSkills: Agentic AI Engineering Skills",
+    metaDescription:
+      "A library of 100+ agentic AI engineering playbooks covering orchestration, LLM cost control, retrieval, security and integrations, each ready for a new build.",
     updated: "2026-12-24",
     index: "11",
     title: "InGSkills",
@@ -1206,7 +1216,9 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "resume-evidence-reconciliation",
     category: "Artificial Intelligence & Agentic AI",
-    metaTitle: "Hiring Intelligence: AI Resume Verification",
+    metaTitle: "AI Resume Verification for Recruiters",
+    metaDescription:
+      "An AI resume screening engine that checks each candidate claim against public evidence, finds undersold strengths and gives recruiters a cited verdict.",
     updated: "2026-12-24",
     index: "12",
     title: "Hiring Intelligence",
@@ -1291,7 +1303,9 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "loopr-finance-dashboard",
     category: "Full-Stack Applications",
-    metaTitle: "Loopr Finance: Financial Analytics Dashboard",
+    metaTitle: "Loopr: Financial Analytics Dashboard",
+    metaDescription:
+      "A financial analytics dashboard that brings balances, transactions, reporting and alerts into one workspace, with filters, shareable views and custom exports.",
     updated: "2026-12-24",
     index: "13",
     title: "Loopr Finance",
@@ -1391,9 +1405,9 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "iloveai",
     category: "SaaS & Product Development",
-    metaTitle: "iLoveAI: SaaS Platform of Specialised AI Agents",
+    metaTitle: "iLoveAI: Multi-Agent AI SaaS Platform",
     metaDescription:
-      "iLoveAI is a SaaS platform of purpose-built AI agents for travel, taxes, careers, wellness and ethical shopping, with deterministic results and a full trace.",
+      "iLoveAI is a multi-agent AI SaaS platform on Next.js and FastAPI, with specialised agents for travel, tax, careers, wellness and shopping, each traced.",
     updated: "2026-12-24",
     index: "14",
     title: "iLoveAI",
@@ -1496,7 +1510,7 @@ export const caseStudies: CaseStudy[] = [
     category: "Data Analytics & Machine Learning",
     metaTitle: "B2B Lead Intelligence Pipeline",
     metaDescription:
-      "A resumable data pipeline that profiled, rebuilt and enriched a 51,532-row B2B lead list, ending in a costed buy-versus-build recommendation.",
+      "A resumable Python and Playwright pipeline that profiled, rebuilt and enriched a 51,532-row B2B lead list, ending in a costed buy-versus-build recommendation.",
     updated: "2026-12-24",
     index: "15",
     title: "B2B Lead Intelligence Pipeline",
@@ -1594,7 +1608,7 @@ export const caseStudies: CaseStudy[] = [
     category: "Full-Stack Applications",
     metaTitle: "Pulse: Website Availability Monitoring",
     metaDescription:
-      "Pulse monitors websites and services on a schedule, confirms real outages before alerting, and gives every organisation its own uptime dashboard.",
+      "Pulse is an ASP.NET Core uptime monitoring app: scheduled checks on websites and services, outages confirmed before alerting and a dashboard per organisation.",
     updated: "2026-12-24",
     index: "16",
     title: "Pulse",
@@ -1808,7 +1822,7 @@ export const caseStudies: CaseStudy[] = [
     category: "Data Analytics & Machine Learning",
     metaTitle: "ParkSecure: Number Plate Recognition Gate",
     metaDescription:
-      "ParkSecure reads vehicle number plates with computer vision, checks them against registered vehicles and keeps a gate entry log for a housing society.",
+      "ParkSecure reads number plates with OpenCV and Tesseract OCR, checks them against registered vehicles and keeps a gate entry log for a housing society.",
     updated: "2026-12-24",
     index: "18",
     title: "ParkSecure",
@@ -1891,7 +1905,7 @@ export const caseStudies: CaseStudy[] = [
     category: "Full-Stack Applications",
     metaTitle: "Learning Management Platform (PHP)",
     metaDescription:
-      "An online learning platform with courses, quizzes, assessments, live sessions and payments, and separate areas for admins, instructors and students.",
+      "An online learning platform built with PHP, CodeIgniter and MySQL: courses, quizzes, timed assessments, live sessions and Stripe payments for three roles.",
     updated: "2026-12-24",
     index: "19",
     title: "Learning Management Platform",
