@@ -2,6 +2,26 @@
 
 Newest first. Figures are measured unless marked otherwise.
 
+## 31 December 2026 (recruiter and AI-search discovery)
+
+### Completed
+- Keyword research: `master-keyword-research.csv` (141 terms, 13 clusters incl. international and
+  remote). Demand evidence from Google autocomplete (UAE and global); volumes and competition unknown
+  (no Keyword Planner or Search Console access); Bing suggestions returned no data.
+- `keyword-page-map.md`: every page mapped to one intent; terms without evidence (MCP, Claude
+  certification, client SEO) deliberately not targeted.
+- Three new expertise pages: `/expertise/data-analytics`, `/expertise/ai-integration`,
+  `/expertise/claude-code`; the four existing pages strengthened. 36 sitemap URLs.
+- Search titles and descriptions rewritten for 19 case studies and 5 articles (titles 49–60
+  characters with the name suffix, descriptions 145–158).
+- Hire block on every expertise page, case study and article: Dubai, available immediately,
+  Contact, CV, GitHub, LinkedIn. Availability line now says "in Dubai or remote".
+- Person JSON-LD: `hasCredential` for the three listed certificates, wider `knowsAbout`.
+- `/llms.txt` and `/llms-full.txt` generated from content.
+- `postbuild` SEO check (`scripts/check-seo.mjs`); negative-tested against seven planted faults.
+- Docs: `dashboard.md` (weekly baseline), `ai-visibility-report.md`, `linkedin-posts.md`,
+  `cross-posting.md`.
+
 ## 31 December 2026
 
 ### Completed (deployed; Google has not yet shown the results)
