@@ -2,6 +2,52 @@
 
 Newest first. Figures are measured unless marked otherwise.
 
+## 31 December 2026
+
+### Completed (deployed; Google has not yet shown the results)
+- Favicon: the gold SEM logo replaces the old hooded-figure icon. Files in `src/app`:
+  `favicon.ico` (16, 32, 48 px, the original file), `icon.png` (192 px, the original file),
+  `icon1.png` (96 px), `icon2.png` (48 px, the ICO's own 48 px frame), `apple-icon.png` (180 px).
+  Public URLs: `https://semcorp.vercel.app/favicon.ico` and `https://semcorp.vercel.app/icon.png`.
+  Before: the only icon was 256 x 256 (Google requires a multiple of 48 px) and `/favicon.ico`
+  returned 404.
+- Site name: WebSite JSON-LD on the home page has `name` "Shabbir Ezzuddin" and `alternateName`
+  "SEMcorp", with `url` equal to the home canonical. Open Graph `og:site_name` is
+  "Shabbir Ezzuddin"; home title starts with "Shabbir Ezzuddin". One WebSite node, one Person node.
+- Employment dates removed from public pages: the experience entry no longer shows
+  "Jan 2025 – Dec 2026", and the About text no longer says "From January 2025 to December 2026".
+  Company, job title and responsibilities unchanged. Case-study years, article dates and sitemap
+  dates kept.
+- `/resume.pdf` now sends `X-Robots-Tag: noindex`: the PDF CV shows employment dates (and a CGPA),
+  so it stays out of search results but can still be opened and downloaded.
+- Identity links: "About Shabbir Ezzuddin" label on the About page; article and expertise bylines
+  link "Shabbir Ezzuddin" to `/about`.
+
+### Search visibility on 31 December (third-party index, not Google)
+- "Shabbir Ezzuddin": the top 10 are a Miami doctor with a similar name (Ezuddin) and the old
+  student LinkedIn profile (3rd). The portfolio is not in the top 10 of this index.
+- "Shabbir Ezzuddin AI Engineer Dubai": main LinkedIn profile 2nd; portfolio not in the top 8.
+- `site:semcorp.vercel.app`: 14 pages indexed (home, About, 10 case studies, 2 expertise pages).
+- Owner's Google observation: LinkedIn first, portfolio lower, globe favicon, site name "Vercel".
+
+### Findings
+- GitHub profile is correct live (bio, Dubai, UAE, portfolio link). The student bio in Google is an
+  old cached snippet; it updates when Google recrawls github.com.
+- Main LinkedIn profile, public snippet: headline "Data Scientist @ Rubikon Labs" and
+  "AI Engineer at Rubikon Labs, January 2026 – Present". This differs from the portfolio
+  (Generative AI Engineer). The owner should correct it from their records.
+- Search Console live test: production answers 200 in under 0.5 s to Googlebot,
+  Google-InspectionTool and Googlebot-Image user agents; robots.txt allows everything; the Vercel
+  firewall has no custom rules and no attack mitigation active. No server-side block was found.
+- `www.semcorp.com` is attached to the Vercel project but resolves to an unrelated server
+  (47.100.35.50). It does not serve this site.
+
+### Manual actions
+- Search Console: request indexing for `/` once the live test works again, so Google refetches
+  the favicon and site name. Send the exact live-test error text for diagnosis.
+- Replace `public/resume.pdf` with a version without employment dates and CGPA, if wanted.
+- LinkedIn: update the headline and correct the experience entry; set the website to the portfolio.
+
 ## 29 December 2026
 
 ### Completed

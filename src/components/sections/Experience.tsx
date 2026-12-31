@@ -40,7 +40,6 @@ export function Experience() {
                 job.company
               )}
             </h3>
-            <span className="hud">{job.period}</span>
           </div>
 
           <p className="mt-1.5 text-gold">{job.role}</p>
