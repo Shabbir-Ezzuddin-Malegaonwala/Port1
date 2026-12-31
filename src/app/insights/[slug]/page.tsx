@@ -124,7 +124,11 @@ export default async function ArticlePage({
             {article.summary}
           </p>
           <p className="hud mt-6">
-            By {profile.fullName} · {profile.role}
+            By{" "}
+            <Link href="/about" className="link-rule text-ink">
+              {profile.fullName}
+            </Link>{" "}
+            · {profile.role}
           </p>
         </header>
       </PageHero>

@@ -157,6 +157,8 @@ self-critique.
 - Any phone number other than `profile.phone` (the owner chose to publish it for call and WhatsApp).
 - The `$57k/year` saving — a projection, never realised.
 - The `49% → 92%` parity score — self-assessed, not benchmarked.
+- Employment start or end dates, durations or total years of experience (the owner keeps them
+  out of search results). Company, title and responsibilities are fine.
 
 **Do not add an "Honest limitations" block.** A case study ends on the impact. Status copy
 must sound finished ("Live", "Delivered"), never provisional ("feature branch", "written but

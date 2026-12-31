@@ -105,6 +105,12 @@ export default async function ExpertisePage({
           <p className="mt-6 max-w-2xl text-pretty text-lg leading-relaxed text-ink/85">
             {page.intro}
           </p>
+          <p className="hud mt-6">
+            <Link href="/about" className="link-rule text-ink">
+              {profile.fullName}
+            </Link>{" "}
+            · {profile.role}
+          </p>
         </header>
       </PageHero>
 

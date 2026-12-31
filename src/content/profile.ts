@@ -36,7 +36,7 @@ export const profile = {
   bio: [
     "I build AI products and automation that remove repetitive work and give people their time back. My path ran through a Bachelor's in Computer Applications, a completed Master of Computer Applications (MCA) at MIT World Peace University, and into AI and automation as a discipline.",
     "I learned by owning the full data lifecycle: scraping, cleaning, feature engineering, modelling, and turning the results into decisions for people who do not read code. That set my standard. A model in a notebook is a starting point; a system in production is the deliverable.",
-    "From January 2025 to December 2026 I worked as a Generative AI Engineer at Rubikon Labs, building on an enterprise agentic AI platform with Claude at the core. My focus is making models answer correctly, cheaply and consistently at scale. Getting an agent to respond once is a demo; keeping it reliable, fast and cost-efficient under real demand is the engineering I own.",
+    "At Rubikon Labs I worked as a Generative AI Engineer, building on an enterprise agentic AI platform with Claude at the core. My focus is making models answer correctly, cheaply and consistently at scale. Getting an agent to respond once is a demo; keeping it reliable, fast and cost-efficient under real demand is the engineering I own.",
     "I also build independent products on the same mission: AI agents, automation and software that take repetitive work off people's desks. One touch or one voice, and the result simply appears.",
   ],
 
@@ -53,6 +53,8 @@ export const profile = {
     "mailto:shabbirmalegaon786@gmail.com?subject=New%20project&body=Hi%20Shabbir%2C%0A%0AHere%20is%20what%20I%20need%3A%0A%0A",
   ctaLabel: "Start a project",
   siteUrl: "https://semcorp.vercel.app",
+  /** Alternate site name for search results; the preferred one is fullName. */
+  siteBrand: "SEMcorp",
 } as const;
 
 /** Section 02: numbers before claims. */

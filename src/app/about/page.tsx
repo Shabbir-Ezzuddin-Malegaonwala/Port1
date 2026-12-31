@@ -53,7 +53,7 @@ export default function AboutPage() {
       <PageHero station="proof">
         <header>
           <div className="flex items-center gap-4">
-            <span className="hud text-gold">About</span>
+            <span className="hud text-gold">About {profile.fullName}</span>
             <span className="rule-fade flex-1" aria-hidden />
             <span className="hud">{profile.location}</span>
           </div>
